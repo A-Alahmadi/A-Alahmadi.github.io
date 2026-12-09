@@ -2945,6 +2945,37 @@ window.SITE_DATA = {
   window.addEventListener("hashchange", followAddress);
   followAddress();
 
+  /* ---------- a film stops when it leaves the screen ----------
+     A playing film pauses by itself once most of it is off the screen: scrolled past, or its
+     project window closed. It does not start again by itself; the visitor presses play again. */
+  if ("IntersectionObserver" in window) {
+    var filmOnTop = function (v) {
+      var f = document.fullscreenElement || document.webkitFullscreenElement;
+      return !!(f && (f === v || f.contains(v))) || v.webkitDisplayingFullscreen === true ||
+        document.pictureInPictureElement === v;
+    };
+    var filmWatch = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var v = entries[i].target, r = entries[i].intersectionRatio, last = v._filmLast;
+        v._filmLast = r;
+        if (!v.isConnected) { filmWatch.unobserve(v); v._filmWatched = false; continue; }
+        /* only on the way out: from mostly seen to mostly gone, or to wholly gone. The first report
+           comes as the film starts, so a film started while partly off the screen keeps playing
+           until it is wholly off it, and a film coming into view is never stopped */
+        var leaving = last === undefined ? r === 0 : (r < 0.25 && last >= 0.25) || (r === 0 && last > 0);
+        if (leaving && !v.paused && !filmOnTop(v)) v.pause();
+      }
+    }, { threshold: [0, 0.25] });
+    /* "play" does not bubble, but it passes the document on its way down: one listener sees every
+       film, also those a project window or the Eyar sample writes later */
+    document.addEventListener("play", function (e) {
+      var v = e.target;
+      if (!v || v.tagName !== "VIDEO" || v._filmWatched) return;
+      v._filmWatched = true; v._filmLast = undefined;
+      filmWatch.observe(v);
+    }, true);
+  }
+
   /* ---------- hero load ---------- */
   function onLoaded() {
     document.querySelector(".hero").classList.add("loaded");
