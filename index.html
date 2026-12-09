@@ -642,6 +642,7 @@ h2.section-title {
 }
 
 .exp-detail p { color: var(--text-body); max-width: 62ch; }
+.exp-detail .exp-duties { margin-top: 16px; }
 
 .chip-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .chip {
@@ -1266,7 +1267,7 @@ footer .wrap span:first-child::before {
         </div>
         <div class="exp-detail" data-reveal style="--d:2">
           <p id="exp-intro"></p>
-          <div class="chip-row" id="exp-duties"></div>
+          <p class="exp-duties" id="exp-duties"></p>
           <p class="exp-foot" id="exp-foot"></p>
         </div>
       </div>
@@ -1280,7 +1281,7 @@ footer .wrap span:first-child::before {
   <section id="credentials">
     <div class="wrap">
       <p class="sheet-label" data-reveal><b>S.04</b> Credentials</p>
-      <h2 class="section-title" data-reveal style="--d:1">Education and certified training.</h2>
+      <h2 class="section-title" data-reveal style="--d:1">Education and training.</h2>
       <div class="edu-grid" id="edu-grid"></div>
       <div class="cert-grid" id="cert-grid"></div>
     </div>
@@ -1418,7 +1419,7 @@ window.SITE_DATA = {
         context: "The Qatif Temporary Construction Facility: the support buildings and infrastructure a major operation runs on. Three principal buildings, the Aramco PMT office, the consultant PID office and the Petroleum Vision contractor office, alongside a clinic, a guard house and site services including a fire alarm system built to Aramco standard.",
         role: "Project Manager with complete ownership of the project, from the first decision through to handover. Scope, procurement, logistics, site execution, quality and stakeholder management all sat with the same person, across every discipline on site rather than one function of it.",
         delivery: "A turnkey scope from design through fabrication, supply, installation, testing and commissioning. Long lead items were procured early, multidisciplinary site teams were coordinated daily, and specification and documentation standards were enforced through to handover.",
-        result: "Closed on schedule to Aramco specification and to a satisfied client, part of a 97 percent on time and on budget record across the portfolio.",
+        result: "Closed on schedule to Aramco specification and to a satisfied client.",
       },
       gallery: [
         { src: "assets/img/02_Aramco_PetroV/qatif_services_excavation.jpg", cap: "Underground services excavation supervised on the ground, route and depth confirmed against the approved layout before backfill" },
@@ -1489,7 +1490,7 @@ window.SITE_DATA = {
       client: "KAUST",
       logos: ["assets/img/logos/kaust.png"],
       year: "2023",
-      meta: [["Location", "Thuwal"], ["Scope", "1,000 sqm"], ["Program", "30 days"], ["Power feed", "500 m of 240 sqmm cable"]],
+      meta: [["Location", "Thuwal"], ["Scope", "1,000 sqm"], ["Program", "30 days"], ["Power feed", "About 500 m of 240 sqmm cable"]],
       card: "A 1,000 sqm laboratory brought to KAUST's quality bar in 30 days.",
       film: {
         src: "media/kaust-showreel.mp4",
@@ -1501,13 +1502,13 @@ window.SITE_DATA = {
       story: {
         context: "A laboratory and research facility for KAUST, a client whose specification, compliance and site access requirements are among the strictest in the Kingdom. The scope ran from the building itself to the research equipment inside it and the power that feeds it all.",
         role: "Project Manager for execution and quality assurance, certified as a KAUST Work Permit Receiver during the engagement. Requirements came straight from the researchers and doctors who would use the facility, captured on the lab floor and translated into clear objectives for the company and every stakeholder, then held against each delivered item.",
-        delivery: "500 meters of 240 sqmm feeder cable was pulled in two runs to power the site, Paddle Wheel research units were fabricated, supplied and wired across the full lay down area, and terminations, testing and commissioning closed out the electrical scope. Laboratory equipment, tools and furniture followed, supplied to exact research specifications through KAUST's line by line review.",
+        delivery: "About 500 meters of 240 sqmm feeder cable was pulled in two runs to power the site, Paddle Wheel research units were fabricated, supplied and wired across the full lay down area, and terminations, testing and commissioning closed out the electrical scope. Laboratory equipment, tools and furniture followed, supplied to exact research specifications through KAUST's line by line review.",
         safety: "KAUST holds one of the strictest safety regimes in the Kingdom, and every activity was run to it: permits, method statements, access control and daily compliance on site. Confined space entry is one example, with the manhole perimeter taped off and the atmosphere cleared by calibrated gas detector before anyone went down. Every step documented, no exceptions.",
         result: "1,000 sqm delivered to KAUST standard, powered, equipped and commissioned as one accountable scope.",
       },
       gallery: [
         { src: "assets/img/04_KAUST_Laboratory/kaust_paddlewheels_laydown.jpg", cap: "Paddle wheel research units built inside Saudi Arabia under supervision, staged for installation across the lay down area" },
-        { src: "assets/img/04_KAUST_Laboratory/kaust_cablepull_room.jpg", cap: "The main feeder pull in progress: 500 meters of 240 sqmm cable in two runs" },
+        { src: "assets/img/04_KAUST_Laboratory/kaust_cablepull_room.jpg", cap: "The main feeder pull in progress: about 500 meters of 240 sqmm cable in two runs" },
         { src: "assets/img/04_KAUST_Laboratory/kaust_lab_fitted.jpg", cap: "The laboratory equipped and arranged to the researchers' specifications" },
         { src: "assets/img/04_KAUST_Laboratory/kaust_pm_lab.jpg", cap: "The project manager capturing requirements with the research team on the lab floor" },
         { src: "assets/img/04_KAUST_Laboratory/kaust_terminations.jpg", cap: "Feeder terminations completed and inspected before energization" },
@@ -1592,7 +1593,7 @@ window.SITE_DATA = {
       logoNameAr: "شركة إنشاءات الآفاق المتقدمة للمقاولات",
       logoName: "Advanced Horizons Contracting Company",
       year: "2026",
-      meta: [["Scope", "800 sqm"], ["Facility", "Contractor and consultant offices"]],
+      meta: [["Location", "Makkah"], ["Scope", "800 sqm"], ["Facility", "Contractor and consultant offices"]],
       card: "The most recent delivery: 800 sqm of contractor and consultant offices.",
       hero: { src: "assets/img/08_Masar_AHC/masar1.jpg", alt: "Erection of the program offices in progress at the Masar development" },
       story: {
@@ -1780,10 +1781,10 @@ window.SITE_DATA = {
     role: "Project Manager",
     period: "January 2017 to Present",
     location: "Jeddah, Saudi Arabia",
-    intro: "Design, fabrication, transport, supply and installation of prefabricated buildings, steel structures and MEP infrastructure for government, energy, water, healthcare and research sector clients. One accountable function from scope definition to handover: no handoff gaps between the commercial side and the field.",
-    duties: ["Project lifecycle ownership", "Procurement and vendor negotiation", "Logistics and transportation planning", "Site execution supervision", "Quality assurance and control", "Planning and programs analysis", "Stakeholder and consultant interface", "Contract and submittal documentation", "Collections and commercial follow up"],
+    intro: "Design, fabrication, transport, supply and installation of prefabricated buildings, steel structures and MEP infrastructure, plus supply of industrial materials, power generators and tanks. From scope definition to handover: no handoff gaps between the commercial side and the field.",
+    duties: "Carried functional responsibility across site execution, procurement, sales, logistics, quality control, planning and collections.",
     sectors: ["Energy", "Water", "Healthcare", "Defense", "Research", "Government housing", "Giga projects", "Ports and marine"],
-    footnote: "The seven area scoped engagements on this page total 7,431 sqm of delivered facility space, with the IMC and Khurais programs scoped by duration.",
+    footnote: "The seven selected projects on the map total 7,431 sqm of delivered facility space.",
   },
 
   education: [
@@ -1795,20 +1796,20 @@ window.SITE_DATA = {
     { title: "Strategic Planning Management", org: "Exclusive Technology Training Center, TVTC accredited", detail: "12 contact hours", year: "2025" },
     { title: "Marketing, Sales and After Sales Services Specialist", org: "King Abdulaziz University", detail: "40 contact hours", year: "2025" },
     { title: "Project Management Professional (PMP) Course", org: "Exclusive Technology Training Center, TVTC accredited", detail: "35 contact hours", year: "2025" },
-    { title: "STEP English Proficiency, 85 of 100", org: "Education and Training Evaluation Commission", detail: "Professional working proficiency", year: "2023" },
+    { title: "STEP English Proficiency, 85 of 100", org: "Education and Training Evaluation Commission", detail: "Professional working proficiency, TOEFL equivalence 506", year: "2023" },
     { title: "Work Permit Receiver", org: "KAUST", detail: "Site safety qualification", year: "2022" },
     { title: "Steel Structural Design Diploma", org: "Engineering Tracks", detail: "35 contact hours", year: "2021" },
   ],
 
   skills: [
-    { group: "Management", items: ["Project lifecycle management", "Planning and scheduling", "Scope, cost and schedule control", "Budgeting and cost control", "Stakeholder management", "Contractor and subcontractor management", "Risk assessment and mitigation"] },
-    { group: "Operations and supply", items: ["Procurement and vendor negotiation", "Logistics and transportation planning", "Supply chain coordination", "Operations control"] },
-    { group: "Technical", items: ["Site execution and QA/QC", "Materials and specifications compliance", "MEP systems", "Fire alarm, detection and suppression coordination", "Low current systems (ELV)", "Safety system approvals", "Contract and submittal documentation"] },
-    { group: "Tools and languages", items: ["Microsoft Excel (Advanced)", "Microsoft Office: Word and PowerPoint", "AI agents and workflow automation, daily working use", "Arabic, native", "English, professional working proficiency (STEP 85 of 100)"] },
+    { group: "Management", items: ["Project lifecycle management", "Planning, scope, schedule and cost control", "Budgeting", "Stakeholder, client and consultant management", "Contractor and subcontractor management", "Risk assessment and mitigation"] },
+    { group: "Operations and supply", items: ["Procurement and vendor negotiation", "Logistics and supply chain coordination", "Operations control", "Sales management and collections"] },
+    { group: "Technical", items: ["Site execution and QA/QC", "Materials and specifications compliance", "MEP systems", "Fire alarm, detection and suppression coordination", "Low current systems (ELV)", "Safety system approvals", "Material, design and work plan approvals", "Contract and submittal documentation"] },
+    { group: "Tools and languages", items: ["Microsoft Excel (Advanced)", "Microsoft Office: Word and PowerPoint", "Applied AI: automation, data analysis, decision support and digital design", "Arabic, native", "English, professional working proficiency"] },
   ],
 
   ai: {
-    lead: "AI applied across the project lifecycle, from planning and procurement through execution, control and closeout, governed by the same discipline as every other part of delivery.",
+    lead: "Applied AI: automation, data analysis, decision support and digital design.",
     /* Work samples a visitor can operate. Each one is real work, named and worded with Ahmad's word.
        Eyar: the film and its poster are Eyar's own files, unchanged; the wording of the checks and the karat table is
        the wording of Eyar's own About page; the counts are Eyar's measured figures (docs/STATUS.md, 19 November 2026). */
@@ -2313,7 +2314,7 @@ window.SITE_DATA = {
   document.getElementById("exp-intro").textContent = ex.intro;
   document.getElementById("exp-foot").textContent = ex.footnote;
   ex.sectors.forEach(function (s) { document.getElementById("exp-sectors").appendChild(el("span", "chip", esc(s))); });
-  ex.duties.forEach(function (s) { document.getElementById("exp-duties").appendChild(el("span", "chip", esc(s))); });
+  document.getElementById("exp-duties").textContent = ex.duties;
   /* the selected projects: a row and its place on the map light together */
   var sitesBox = document.querySelector(".sites");
   if (sitesBox) {
