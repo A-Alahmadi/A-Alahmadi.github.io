@@ -123,9 +123,10 @@ a { color: var(--text-1); text-decoration: none; }
 
 .site-head {
   position: sticky; top: 0; z-index: 80;
-  background: color-mix(in srgb, var(--bg-0) 92%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* medium transparency while scrolling (10 December 2026): the page's colours show through, the name stays clear */
+  background: color-mix(in srgb, var(--bg-0) 50%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   border-bottom: 1px solid var(--line-soft);
 }
 
