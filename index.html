@@ -561,11 +561,12 @@ h2.section-title {
   object-fit: cover; border: 1px solid var(--line-soft);
 }
 /* width: 0 keeps the caption out of the figure's intrinsic sizing, so the
-   image alone sets the column width; narrow shots still get a readable
-   caption measure via the clamp floor */
+   image alone sets the column width; the caption then takes the photo's own
+   width (at most 520px). No floor: a floor wider than a narrow photo ran the
+   caption under the next photo on iPhone (10 December 2026) */
 .gallery figcaption {
   font-size: 12.5px; color: var(--text-2); margin-top: 9px; line-height: 1.5;
-  width: 0; min-width: clamp(280px, 100%, 520px);
+  width: 0; min-width: min(100%, 520px);
   text-wrap: balance;
 }
 

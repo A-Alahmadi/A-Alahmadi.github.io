@@ -593,9 +593,11 @@ h2.section-title {
   height: 340px; width: auto; max-width: 84vw;
   object-fit: cover; border: 1px solid var(--line-soft);
 }
+/* the caption takes its photo's own width (at most 520px); no floor, which ran
+   captions under the next photo on iPhone (10 December 2026) */
 .gallery figcaption {
   font-size: 14px; color: var(--text-2); margin-top: 9px; line-height: 1.7;
-  width: 0; min-width: clamp(280px, 100%, 520px);
+  width: 0; min-width: min(100%, 520px);
   text-wrap: balance;
 }
 
