@@ -173,7 +173,8 @@ ul.chip-row { list-style: none; }
   background: color-mix(in srgb, var(--bg-0) 28%, transparent);
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  border-bottom: 1px solid var(--line-soft);
+  /* no bottom line: over dark parts of the page it read as a white line (10 December 2026) */
+  border-bottom: 0;
 }
 
 .site-head .bar {
@@ -194,7 +195,8 @@ ul.chip-row { list-style: none; }
 .nav-toggle {
   display: none; flex-direction: column; justify-content: center; gap: 5px;
   width: 42px; height: 40px; padding: 0 10px;
-  background: transparent; border: 1px solid var(--line); cursor: pointer;
+  /* no frame (10 December 2026): the three lines alone, as the frame read as white over dark parts */
+  background: transparent; border: 0; cursor: pointer;
 }
 .nav-toggle span {
   display: block; height: 2px; width: 100%; background: var(--text-1);
