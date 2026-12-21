@@ -993,6 +993,13 @@ h2.section-title {
 .oc-bar i { display: block; min-width: 3px; }
 @media (max-width: 719px) { .oc-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 
+/* The illustration film above the project cards (21 December 2026) */
+.unit-film { max-width: 720px; margin: 6px 0 44px; }
+.unit-film .film { margin: 0; background: var(--bg-1); }
+.unit-film video { background: var(--bg-1); }
+.unit-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.unit-film figcaption b { color: var(--accent); font-weight: 600; margin-inline-end: 8px; }
+
 /* ---------- contact ---------- */
 
 .contact { text-align: left; }
@@ -1268,6 +1275,10 @@ footer .wrap span:first-child::before {
       <p class="sheet-label" data-reveal><b>S.02</b> Selected projects</p>
       <h2 class="section-title" data-reveal style="--d:1">Nine sites. Nine deadlines. Nine handovers.</h2>
       <p class="section-sub" data-reveal style="--d:2">A curated selection from more than 100 delivered projects. Open any case for the full story, the role, and the photographs from site.</p>
+      <figure class="unit-film" data-reveal style="--d:3">
+        <div class="film"><video muted playsinline preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="Illustration: a two-storey prefab site office being assembled"><source src="media/unit_build.mp4" type="video/mp4"></video></div>
+        <figcaption><b>Illustration</b>How a two-storey prefab site office is assembled: pads, base frame, wall panels and roof, the upper module set on top, then the steel stair.</figcaption>
+      </figure>
       <div class="projects-grid" id="projects-grid"></div>
       <div class="more-wrap" data-reveal>
         <button class="btn more-btn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-grid">
@@ -2369,6 +2380,27 @@ window.SITE_DATA = {
       n.addEventListener("blur", function () { siteMark(key, false); });
     });
   }
+
+  /* ---------- the illustration film above the project cards (21 December 2026) ----------
+     Plays once when it comes into view and stays on its last frame. With reduced motion, or without
+     IntersectionObserver, it shows the poster (the last frame) with the player controls. */
+  (function () {
+    var v = document.querySelector(".unit-film video");
+    if (!v) return;
+    function controls() { v.setAttribute("controls", ""); }
+    if (reduced || !("IntersectionObserver" in window)) { controls(); return; }
+    v.addEventListener("ended", controls);
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        v.preload = "auto";
+        var p = v.play();
+        if (p && p.catch) p.catch(controls);
+      });
+    }, { threshold: 0.5 });
+    io.observe(v);
+  })();
 
   /* ---------- credentials ---------- */
   var eduGrid = document.getElementById("edu-grid");

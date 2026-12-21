@@ -1190,6 +1190,14 @@ footer .wrap > span:first-child::before {
 .oc-bar i { display: block; min-width: 3px; }
 @media (max-width: 719px) { .oc-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 
+/* The illustration film above the project cards (21 December 2026) */
+.unit-film { max-width: 720px; margin: 6px 0 44px; }
+.unit-film .film { margin: 0; background: var(--bg-1); }
+.unit-film video { background: var(--bg-1); }
+.unit-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.unit-film figcaption b { color: var(--accent); font-weight: 600; margin-inline-end: 8px; }
+
+
 </style>
 </head>
 <body>
@@ -1265,6 +1273,10 @@ footer .wrap > span:first-child::before {
       <p class="sheet-label" data-reveal><b class="ltr code" dir="ltr">S.02</b> <span>مشاريع مختارة</span></p>
       <h2 class="section-title" data-reveal style="--d:1">تسعة مواقع، وتسعة مواعيد نهائية، وتسعة مشاريع سُلّمت.</h2>
       <p class="section-sub" data-reveal style="--d:2">مختارات من أكثر من 100 مشروع منجز. افتح أي مشروع لتطّلع على قصته كاملة، ودور أحمد فيه، وصوره من الموقع.</p>
+      <figure class="unit-film" data-reveal style="--d:3">
+        <div class="film"><video muted playsinline preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="توضيح: تجميع وحدة مكاتب موقع جاهزة من دورين"><source src="https://a-alahmadi.github.io/media/unit_build.mp4" type="video/mp4"></video></div>
+        <figcaption><b>توضيح</b>كيف تُجمَّع وحدة مكاتب موقع جاهزة من دورين: القواعد، ثم الهيكل، ثم ألواح الجدران والسقف، ثم يُنزَل الدور الثاني فوقها، وآخرها الدرج الحديدي.</figcaption>
+      </figure>
       <div class="projects-grid" id="projects-grid">
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2026</span></span><img src="assets/img/08_Masar_AHC/masar1.jpg" alt="أعمال تركيب مكاتب البرنامج جارية في وجهة مسار" width="1200" height="1600" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/masar_mark.png" alt="" width="91" height="34" loading="lazy" decoding="async"><span class="card-lockup"><b lang="ar">شركة إنشاءات الآفاق المتقدمة للمقاولات</b><i lang="en" dir="ltr">Advanced Horizons Contracting Company</i></span></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="masar-ahc" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب برنامج مسار، 2026">مكاتب برنامج مسار</button></h3><div class="client">مسار (AHC)</div><p>أحدث مشروع مُسلَّم: مكاتب للمقاول والاستشاري بمساحة 800 م<sup>2</sup>.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2025</span></span><img src="assets/img/02_Aramco_PetroV/aramco1petrov.jpg" alt="اجتماع نهاية اليوم مع فريق الموقع: التحقق من الأعمال المنجزة، ومناقشة المعوقات وخطط تعويض التأخير، والاتفاق على برنامج اليوم التالي" width="1280" height="960" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/aramco.png" alt="" width="107" height="30" loading="lazy" decoding="async"><img class="card-logo" src="assets/img/logos/petrov.png" alt="" width="33" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="aramco-petro-v" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المرافق الإنشائية المؤقتة في القطيف، 2025">المرافق الإنشائية المؤقتة في القطيف</button></h3><div class="client">أرامكو السعودية وشركة الرؤية النفطية (Petroleum Vision)</div><p>مبانٍ مساندة وبنية تحتية بمساحة 1,800 م<sup>2</sup> لموقع تشغيلي كبير تابع لأرامكو، نُفّذت بنظام تسليم مفتاح من التصميم حتى التشغيل.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
@@ -2055,6 +2067,27 @@ footer .wrap > span:first-child::before {
     }, { threshold: 0.4 });
     cio.observe(statsBox);
   }
+
+  /* ---------- the illustration film above the project cards (21 December 2026) ----------
+     Plays once when it comes into view and stays on its last frame. With reduced motion, or without
+     IntersectionObserver, it shows the poster (the last frame) with the player controls. */
+  (function () {
+    var v = document.querySelector(".unit-film video");
+    if (!v) return;
+    function controls() { v.setAttribute("controls", ""); }
+    if (reduced || !("IntersectionObserver" in window)) { controls(); return; }
+    v.addEventListener("ended", controls);
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        v.preload = "auto";
+        var p = v.play();
+        if (p && p.catch) p.catch(controls);
+      });
+    }, { threshold: 0.5 });
+    io.observe(v);
+  })();
 
   /* ---------- scroll progress ---------- */
   var bar = doc.querySelector(".progress");
