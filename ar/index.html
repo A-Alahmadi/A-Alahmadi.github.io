@@ -1193,7 +1193,10 @@ footer .wrap > span:first-child::before {
 /* The illustration film above the project cards (21 December 2026) */
 .unit-film { max-width: 720px; margin: 6px 0 44px; }
 .unit-film .film { margin: 0; background: var(--bg-1); }
-.unit-film video { background: var(--bg-1); }
+.unit-film video { background: var(--bg-1); pointer-events: none; }
+/* a screen, not a player: no start button where a phone refuses to play it */
+.unit-film video::-webkit-media-controls,
+.unit-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .unit-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
 .unit-film figcaption b { color: var(--accent); font-weight: 600; margin-inline-end: 8px; }
 
@@ -1274,7 +1277,7 @@ footer .wrap > span:first-child::before {
       <h2 class="section-title" data-reveal style="--d:1">تسعة مواقع، وتسعة مواعيد نهائية، وتسعة مشاريع سُلّمت.</h2>
       <p class="section-sub" data-reveal style="--d:2">مختارات من أكثر من 100 مشروع منجز. افتح أي مشروع لتطّلع على قصته كاملة، ودور أحمد فيه، وصوره من الموقع.</p>
       <figure class="unit-film" data-reveal style="--d:3">
-        <div class="film"><video muted playsinline preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="توضيح: تجميع وحدة مكاتب موقع جاهزة من دورين"><source src="https://a-alahmadi.github.io/media/unit_build.mp4" type="video/mp4"></video></div>
+        <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="توضيح: تجميع وحدة مكاتب موقع جاهزة من دورين"><source src="https://a-alahmadi.github.io/media/unit_build.mp4" type="video/mp4"></video></div>
         <figcaption><b>توضيح</b>كيف تُجمَّع وحدة مكاتب موقع جاهزة من دورين: القواعد، ثم الهيكل، ثم ألواح الجدران والسقف، ثم يُنزَل الدور الثاني فوقها، وآخرها الدرج الحديدي.</figcaption>
       </figure>
       <div class="projects-grid" id="projects-grid">
@@ -2069,24 +2072,24 @@ footer .wrap > span:first-child::before {
   }
 
   /* ---------- the illustration film above the project cards (21 December 2026) ----------
-     Plays once when it comes into view and stays on its last frame. With reduced motion, or without
-     IntersectionObserver, it shows the poster (the last frame) with the player controls. */
+     A silent screen that loops with no controls (Ahmad, 21 December 2026). It plays whenever any part
+     of it is on the screen and rests while it is off the screen. It plays for every visitor, reduced motion included.
+     If the browser refuses to play it (a phone in power saving), the poster stays. */
   (function () {
     var v = document.querySelector(".unit-film video");
     if (!v) return;
-    function controls() { v.setAttribute("controls", ""); }
-    if (reduced || !("IntersectionObserver" in window)) { controls(); return; }
-    v.addEventListener("ended", controls);
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        v.preload = "auto";
-        var p = v.play();
-        if (p && p.catch) p.catch(controls);
-      });
-    }, { threshold: 0.5 });
-    io.observe(v);
+    v.muted = true; v.loop = true; v.removeAttribute("controls");
+    function still() { return false; }
+    function go() {
+      if (still()) { v.pause(); return; }
+      v.preload = "auto";
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    if (!("IntersectionObserver" in window)) { go(); return; }
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+    }, { rootMargin: "120px 0px" }).observe(v);
   })();
 
   /* ---------- scroll progress ---------- */
@@ -2196,7 +2199,8 @@ footer .wrap > span:first-child::before {
        film, also those a project window or the Eyar sample writes later */
     doc.addEventListener("play", function (e) {
       var v = e.target;
-      if (!v || v.tagName !== "VIDEO" || v._filmWatched) return;
+      /* the looping screen above the project cards rests and resumes by itself (21 December 2026) */
+      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".unit-film")) return;
       v._filmWatched = true; v._filmLast = undefined;
       filmWatch.observe(v);
     }, true);
