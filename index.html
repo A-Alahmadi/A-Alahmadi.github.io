@@ -994,14 +994,28 @@ h2.section-title {
 @media (max-width: 719px) { .oc-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 
 /* The illustration film above the project cards (21 December 2026) */
-.unit-film { max-width: 720px; margin: 6px 0 44px; }
-.unit-film .film { margin: 0; background: var(--bg-1); }
-.unit-film video { background: var(--bg-1); pointer-events: none; }
+/* the row of project screens above the project cards (22 December 2026) */
+.screens-film { max-width: 960px; margin: 28px 0 44px; }
+.screens-film .film { margin: 0; background: var(--bg-1); }
+.screens-film video { background: var(--bg-1); pointer-events: none; object-fit: cover; }
 /* a screen, not a player: no start button where a phone refuses to play it */
-.unit-film video::-webkit-media-controls,
-.unit-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-.unit-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
-.unit-film figcaption b { color: var(--accent); font-weight: 600; margin-inline-end: 8px; }
+.screens-film video::-webkit-media-controls,
+.screens-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.screens-film figcaption { margin-top: 14px; }
+/* the twelve names share one place, so the page never moves when the name changes; all of them stay in the text */
+.scr-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.scr-list li { grid-area: 1 / 1; display: flex; align-items: baseline; gap: 14px; opacity: 0; transition: opacity 0.35s ease; }
+.scr-list li.on { opacity: 1; }
+.scr-list b { color: var(--accent); font-weight: 700; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.scr-name { flex: 1; min-width: 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--text-1); }
+.scr-name small { display: block; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--text-2); }
+.scr-year { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.scr-note { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+/* on a phone the picture is cropped to its middle, so the screens are large enough to see */
+@media (max-width: 719px) {
+  .screens-film video { aspect-ratio: 1 / 1; }
+  .scr-name { font-size: 16px; }
+}
 
 /* ---------- contact ---------- */
 
@@ -1278,9 +1292,25 @@ footer .wrap span:first-child::before {
       <p class="sheet-label" data-reveal><b>S.02</b> Selected projects</p>
       <h2 class="section-title" data-reveal style="--d:1">Nine sites. Nine deadlines. Nine handovers.</h2>
       <p class="section-sub" data-reveal style="--d:2">A curated selection from more than 100 delivered projects. Open any case for the full story, the role, and the photographs from site.</p>
-      <figure class="unit-film" data-reveal style="--d:3">
-        <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="Illustration: a two-storey prefab site office being assembled"><source src="media/unit_build.mp4" type="video/mp4"></video></div>
-        <figcaption><b>Illustration</b>How a two-storey prefab site office is assembled: pads, base frame, wall panels and roof, the upper module set on top, then the steel stair.</figcaption>
+      <figure class="screens-film" data-reveal style="--d:3">
+        <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/projects_reel_poster.jpg" aria-label="Twelve screens in a row, each playing footage or photos of one project"><source src="media/projects_reel.mp4" type="video/mp4"></video></div>
+        <figcaption>
+          <ol class="scr-list">
+            <li class="on"><b>01</b><span class="scr-name">ENPPI Safaniyah Warehouses<small>Saudi Aramco (ENPPI)</small></span><span class="scr-year">2020 to 2021</span></li>
+            <li><b>02</b><span class="scr-name">Jeddah Islamic Port Offices and Clinic<small>Archirodon</small></span><span class="scr-year">2021</span></li>
+            <li><b>03</b><span class="scr-name">Research Laboratory<small>KAUST, Thuwal</small></span><span class="scr-year">2023</span></li>
+            <li><b>04</b><span class="scr-name">Circular Economy Facility<small>NEOM Community 1</small></span><span class="scr-year">2022</span></li>
+            <li><b>05</b><span class="scr-name">King Abdulaziz International Airport Project Offices<small>China Railway 18th Bureau Group (CRCC), Jeddah</small></span><span class="scr-year">2023</span></li>
+            <li><b>06</b><span class="scr-name">Isolation Facility<small>International Medical Center, Jeddah</small></span><span class="scr-year">2020</span></li>
+            <li><b>07</b><span class="scr-name">Qatif Temporary Construction Facility<small>Saudi Aramco and Petroleum Vision</small></span><span class="scr-year">2025</span></li>
+            <li><b>08</b><span class="scr-name">Qiddiya Site Offices<small>Saudi Bauer Foundation Contractors Co., Riyadh</small></span><span class="scr-year">2024</span></li>
+            <li><b>09</b><span class="scr-name">Amaala Site Offices<small>Al Sayed Contracting Co, Red Sea</small></span><span class="scr-year">2024</span></li>
+            <li><b>10</b><span class="scr-name">Umluj Chemical Laboratory and Offices<small>ACES, Red Sea Project</small></span><span class="scr-year">2020</span></li>
+            <li><b>11</b><span class="scr-name">Serenity</span></li>
+            <li><b>12</b><span class="scr-name">King Abdullah Economic City Hangar<small>SEMBOL Construction, Rabigh</small></span><span class="scr-year">2023 to 2024</span></li>
+          </ol>
+          <p class="scr-note">Real footage and photos from the projects. The screens and the ground are drawn.</p>
+        </figcaption>
       </figure>
       <div class="projects-grid" id="projects-grid"></div>
       <div class="more-wrap" data-reveal>
@@ -2384,14 +2414,22 @@ window.SITE_DATA = {
     });
   }
 
-  /* ---------- the illustration film above the project cards (21 December 2026) ----------
+  /* ---------- the row of project screens above the project cards (22 December 2026) ----------
      A silent screen that loops with no controls (Ahmad, 21 December 2026). It plays whenever any part
      of it is on the screen and rests while it is off the screen. It plays for every visitor, reduced motion included.
      If the browser refuses to play it (a phone in power saving), the poster stays. */
   (function () {
-    var v = document.querySelector(".unit-film video");
+    var v = document.querySelector(".screens-film video");
     if (!v) return;
     v.muted = true; v.loop = true; v.removeAttribute("controls");
+    /* the line under the film names the screen in the middle of the picture: the first until 3 s, then a new
+       one every 53.333 / 12 s, and the first again for the end of the loop */
+    var names = document.querySelectorAll(".screens-film .scr-list li"), shown = 0;
+    v.addEventListener("timeupdate", function () {
+      var k = v.currentTime < 3 ? 0 : (1 + Math.floor((v.currentTime - 3) / (1600 / 30 / 12))) % names.length;
+      if (k === shown) return;
+      names[shown].classList.remove("on"); names[k].classList.add("on"); shown = k;
+    });
     function still() { return false; }
     function go() {
       if (still()) { v.pause(); return; }
@@ -3069,7 +3107,7 @@ window.SITE_DATA = {
     document.addEventListener("play", function (e) {
       var v = e.target;
       /* the looping screen above the project cards rests and resumes by itself (21 December 2026) */
-      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".unit-film")) return;
+      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".screens-film")) return;
       v._filmWatched = true; v._filmLast = undefined;
       filmWatch.observe(v);
     }, true);

@@ -1191,14 +1191,28 @@ footer .wrap > span:first-child::before {
 @media (max-width: 719px) { .oc-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 
 /* The illustration film above the project cards (21 December 2026) */
-.unit-film { max-width: 720px; margin: 6px 0 44px; }
-.unit-film .film { margin: 0; background: var(--bg-1); }
-.unit-film video { background: var(--bg-1); pointer-events: none; }
+/* the row of project screens above the project cards (22 December 2026) */
+.screens-film { max-width: 960px; margin: 28px 0 44px; }
+.screens-film .film { margin: 0; background: var(--bg-1); }
+.screens-film video { background: var(--bg-1); pointer-events: none; object-fit: cover; }
 /* a screen, not a player: no start button where a phone refuses to play it */
-.unit-film video::-webkit-media-controls,
-.unit-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-.unit-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
-.unit-film figcaption b { color: var(--accent); font-weight: 600; margin-inline-end: 8px; }
+.screens-film video::-webkit-media-controls,
+.screens-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.screens-film figcaption { margin-top: 14px; }
+/* the twelve names share one place, so the page never moves when the name changes; all of them stay in the text */
+.scr-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.scr-list li { grid-area: 1 / 1; display: flex; align-items: baseline; gap: 14px; opacity: 0; transition: opacity 0.35s ease; }
+.scr-list li.on { opacity: 1; }
+.scr-list b { color: var(--accent); font-weight: 700; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.scr-name { flex: 1; min-width: 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--text-1); }
+.scr-name small { display: block; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--text-2); }
+.scr-year { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.scr-note { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+/* on a phone the picture is cropped to its middle, so the screens are large enough to see */
+@media (max-width: 719px) {
+  .screens-film video { aspect-ratio: 1 / 1; }
+  .scr-name { font-size: 16px; }
+}
 
 
 </style>
@@ -1276,9 +1290,25 @@ footer .wrap > span:first-child::before {
       <p class="sheet-label" data-reveal><b class="ltr code" dir="ltr">S.02</b> <span>مشاريع مختارة</span></p>
       <h2 class="section-title" data-reveal style="--d:1">تسعة مواقع، وتسعة مواعيد نهائية، وتسعة مشاريع سُلّمت.</h2>
       <p class="section-sub" data-reveal style="--d:2">مختارات من أكثر من 100 مشروع منجز. افتح أي مشروع لتطّلع على قصته كاملة، ودور أحمد فيه، وصوره من الموقع.</p>
-      <figure class="unit-film" data-reveal style="--d:3">
-        <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/unit_build_poster.jpg" aria-label="توضيح: تجميع وحدة مكاتب موقع جاهزة من دورين"><source src="https://a-alahmadi.github.io/media/unit_build.mp4" type="video/mp4"></video></div>
-        <figcaption><b>توضيح</b>كيف تُجمَّع وحدة مكاتب موقع جاهزة من دورين: القواعد، ثم الهيكل، ثم ألواح الجدران والسقف، ثم يُنزَل الدور الثاني فوقها، وآخرها الدرج الحديدي.</figcaption>
+      <figure class="screens-film" data-reveal style="--d:3">
+        <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/projects_reel_poster.jpg" aria-label="12 شاشة في صف واحد، وكل شاشة تعرض لقطات أو صوراً من مشروع"><source src="https://a-alahmadi.github.io/media/projects_reel.mp4" type="video/mp4"></video></div>
+        <figcaption>
+          <ol class="scr-list">
+            <li class="on"><b>01</b><span class="scr-name">مستودعات ENPPI في السفانية<small>أرامكو السعودية (ENPPI)</small></span><span class="scr-year">2020 إلى 2021</span></li>
+            <li><b>02</b><span class="scr-name">مكاتب وعيادة في ميناء جدة الإسلامي<small>أركيرودون</small></span><span class="scr-year">2021</span></li>
+            <li><b>03</b><span class="scr-name">المختبر البحثي<small>جامعة الملك عبدالله للعلوم والتقنية (كاوست)، ثول</small></span><span class="scr-year">2023</span></li>
+            <li><b>04</b><span class="scr-name">منشأة الاقتصاد الدائري<small><bdi dir="ltr">Community 1</bdi>، نيوم</small></span><span class="scr-year">2022</span></li>
+            <li><b>05</b><span class="scr-name">مكاتب المشروع في مطار الملك عبدالعزيز الدولي<small><bdi dir="ltr">China Railway 18th Bureau Group (CRCC)</bdi>، جدة</small></span><span class="scr-year">2023</span></li>
+            <li><b>06</b><span class="scr-name">منشأة العزل<small>المركز الطبي الدولي، جدة</small></span><span class="scr-year">2020</span></li>
+            <li><b>07</b><span class="scr-name">المرافق الإنشائية المؤقتة في القطيف<small>أرامكو السعودية وشركة الرؤية النفطية (Petroleum Vision)</small></span><span class="scr-year">2025</span></li>
+            <li><b>08</b><span class="scr-name">مكاتب الموقع في القدية<small><bdi dir="ltr">Saudi Bauer Foundation Contractors Co.</bdi>، الرياض</small></span><span class="scr-year">2024</span></li>
+            <li><b>09</b><span class="scr-name">مكاتب الموقع في أمالا<small><bdi dir="ltr">Al Sayed Contracting Co</bdi>، البحر الأحمر</small></span><span class="scr-year">2024</span></li>
+            <li><b>10</b><span class="scr-name">المختبر الكيميائي والمكاتب في أملج<small><bdi dir="ltr">ACES</bdi>، مشروع البحر الأحمر</small></span><span class="scr-year">2020</span></li>
+            <li><b>11</b><span class="scr-name"><bdi dir="ltr">Serenity</bdi></span></li>
+            <li><b>12</b><span class="scr-name">هنجر في مدينة الملك عبدالله الاقتصادية<small><bdi dir="ltr">SEMBOL Construction</bdi>، رابغ</small></span><span class="scr-year">2023 إلى 2024</span></li>
+          </ol>
+          <p class="scr-note">لقطات وصور حقيقية من المشاريع، والشاشات والأرضية مرسومة.</p>
+        </figcaption>
       </figure>
       <div class="projects-grid" id="projects-grid">
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2026</span></span><img src="assets/img/08_Masar_AHC/masar1.jpg" alt="أعمال تركيب مكاتب البرنامج جارية في وجهة مسار" width="1200" height="1600" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/masar_mark.png" alt="" width="91" height="34" loading="lazy" decoding="async"><span class="card-lockup"><b lang="ar">شركة إنشاءات الآفاق المتقدمة للمقاولات</b><i lang="en" dir="ltr">Advanced Horizons Contracting Company</i></span></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="masar-ahc" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب برنامج مسار، 2026">مكاتب برنامج مسار</button></h3><div class="client">مسار (AHC)</div><p>أحدث مشروع مُسلَّم: مكاتب للمقاول والاستشاري بمساحة 800 م<sup>2</sup>.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
@@ -2071,14 +2101,22 @@ footer .wrap > span:first-child::before {
     cio.observe(statsBox);
   }
 
-  /* ---------- the illustration film above the project cards (21 December 2026) ----------
+  /* ---------- the row of project screens above the project cards (22 December 2026) ----------
      A silent screen that loops with no controls (Ahmad, 21 December 2026). It plays whenever any part
      of it is on the screen and rests while it is off the screen. It plays for every visitor, reduced motion included.
      If the browser refuses to play it (a phone in power saving), the poster stays. */
   (function () {
-    var v = document.querySelector(".unit-film video");
+    var v = document.querySelector(".screens-film video");
     if (!v) return;
     v.muted = true; v.loop = true; v.removeAttribute("controls");
+    /* the line under the film names the screen in the middle of the picture: the first until 3 s, then a new
+       one every 53.333 / 12 s, and the first again for the end of the loop */
+    var names = document.querySelectorAll(".screens-film .scr-list li"), shown = 0;
+    v.addEventListener("timeupdate", function () {
+      var k = v.currentTime < 3 ? 0 : (1 + Math.floor((v.currentTime - 3) / (1600 / 30 / 12))) % names.length;
+      if (k === shown) return;
+      names[shown].classList.remove("on"); names[k].classList.add("on"); shown = k;
+    });
     function still() { return false; }
     function go() {
       if (still()) { v.pause(); return; }
@@ -2200,7 +2238,7 @@ footer .wrap > span:first-child::before {
     doc.addEventListener("play", function (e) {
       var v = e.target;
       /* the looping screen above the project cards rests and resumes by itself (21 December 2026) */
-      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".unit-film")) return;
+      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".screens-film")) return;
       v._filmWatched = true; v._filmLast = undefined;
       filmWatch.observe(v);
     }, true);
