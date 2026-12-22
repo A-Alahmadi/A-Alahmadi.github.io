@@ -620,6 +620,8 @@ h2.section-title {
 .pin-lbl[data-site="duba"] { transform: translate(12px, -65%); }
 .pin-lbl[data-site="amaala"] { transform: translate(12px, -20%); }
 .pin-lbl[data-site="kaec"] { transform: translate(14px, -62%); }
+/* above its dot, so the name stays off the east coast line */
+.pin-lbl[data-site="khurais"] { transform: translate(-50%, calc(-100% - 7px)); }
 .map-key { position: absolute; left: 0; bottom: 3%; display: grid; gap: 7px; font-size: 12.5px; line-height: 1.2; color: var(--text-1); }
 .map-key span { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .map-key span::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-fill); }
@@ -1124,7 +1126,7 @@ footer .wrap span:first-child::before {
 
 @media (max-width: 719px) {
   .sites { margin-top: 40px; padding-top: 32px; }
-  .map-key { bottom: -3%; font-size: 11.5px; gap: 5px; }
+  .map-key { top: 100%; bottom: auto; grid-auto-flow: column; gap: 18px; font-size: 12px; }
   .pin-lbl { font-size: 12px; }
   .sites-list a { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; padding: 10px 4px; }
   .sites-list .nm { font-size: 14.5px; }
