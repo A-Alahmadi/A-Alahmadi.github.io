@@ -1232,6 +1232,34 @@ footer .wrap > span:first-child::before {
   .scr-name { font-size: 16px; }
 }
 
+/* v64: before and after slider in the cases, and the row of four doors under the projects */
+.ba-fig { margin: 0 0 30px; }
+.ba-fig figcaption { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+.ba { --at: 50%; position: relative; aspect-ratio: 4 / 3; max-height: 70vh; width: 100%; overflow: hidden; border: 1px solid var(--line); background: var(--bg-1); }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba .ba-top { clip-path: inset(0 0 0 var(--at)); }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--at); width: 4px; margin-left: -2px; background: var(--accent-fill); pointer-events: none; }
+.ba-line::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); font: 700 22px/46px system-ui, sans-serif; text-align: center; }
+.ba b { position: absolute; bottom: 12px; padding: 4px 12px; background: #fff; color: var(--text-1); font-size: 14px; font-weight: 600; pointer-events: none; }
+.ba-l { left: 12px; } .ba-r { right: 12px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ba:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.doors { margin-top: 64px; }
+.doors .sheet-label { margin-bottom: 22px; }
+.doors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.door { display: block; border: 1px solid var(--line); background: var(--bg-0); color: inherit; text-decoration: none; transition: border-color 0.2s; }
+.door:hover, .door:focus-visible { border-color: var(--accent-deep); }
+.door img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+.door > span { display: block; padding: 14px 16px 16px; }
+.door b { display: block; font-size: 16.5px; font-weight: 650; color: var(--text-1); margin-bottom: 4px; }
+.door em { font-style: normal; font-size: 14px; color: var(--text-2); }
+@media (max-width: 960px) { .doors-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .doors { margin-top: 44px; }
+  .doors-grid { grid-template-columns: 1fr; gap: 10px; }
+  .door { display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+  .door img { height: 100%; aspect-ratio: auto; min-height: 84px; border-bottom: 0; border-inline-end: 1px solid var(--line); }
+}
 
 </style>
 </head>
@@ -1345,13 +1373,22 @@ footer .wrap > span:first-child::before {
       <div class="projects-grid more-grid" id="more-grid">
         <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2024</span></span><img src="assets/img/18_Amaala_AlSayed/amaala_meeting_room.jpg" alt="غرفة الاجتماعات الرئيسية في مكاتب الموقع في أمالا بعد اكتمالها" width="900" height="560" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/amaala.png" alt="" width="83" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="amaala" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب الموقع في أمالا، 2024">مكاتب الموقع في أمالا</button></h3><div class="client">Al Sayed Contracting Co، أمالا</div><p>مكاتب موقع لفريق المقاول في أمالا على البحر الأحمر، أُنجزت في 30 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2024</span></span><img src="assets/img/17_Bauer_Qiddiya/bauer_offices_sunset.jpg" alt="مكاتب الموقع بعد اكتمالها في القدية، الرياض" width="1280" height="634" loading="lazy" decoding="async"></div><div class="card-logos"><span class="card-clientmark">Saudi Bauer Foundation Contractors Co.‎</span></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="bauer" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب الموقع في القدية، 2024">مكاتب الموقع في القدية</button></h3><p>مكاتب موقع لشركة متخصصة في الأساسات في القدية، أُنجزت في 30 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
-        <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2023</span> إلى <span class="fig" dir="ltr">2024</span></span><img src="assets/img/16_SEMBOL_KAEC/sembol_insulated_hall.jpg" alt="داخل الهنجر الحديدي بعد عزله وتشغيل إنارته في مدينة الملك عبدالله الاقتصادية" width="1280" height="710" loading="lazy" decoding="async"></div><div class="card-logos"><span class="card-clientmark">SEMBOL Construction</span></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="sembol" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: هنجر في مدينة الملك عبدالله الاقتصادية، 2023 إلى 2024">هنجر في مدينة الملك عبدالله الاقتصادية</button></h3><p>هنجر حديدي لشركة مقاولات في مدينة الملك عبدالله الاقتصادية، أُنجز في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
+        <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2023</span> إلى <span class="fig" dir="ltr">2024</span></span><img src="assets/img/16_SEMBOL_KAEC/sembol_insulated_hall.jpg" alt="داخل الهنجر المعدني بعد عزله وتشغيل إنارته في مدينة الملك عبدالله الاقتصادية" width="1280" height="710" loading="lazy" decoding="async"></div><div class="card-logos"><span class="card-clientmark">SEMBOL Construction</span></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="sembol" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: هنجر في مدينة الملك عبدالله الاقتصادية، 2023 إلى 2024">هنجر في مدينة الملك عبدالله الاقتصادية</button></h3><p>هنجر معدني لشركة مقاولات في مدينة الملك عبدالله الاقتصادية، أُنجز في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2023</span></span><img src="assets/img/15_CRCC_Airport/crcc_office_block.jpg" alt="مبنى المكاتب بعد اكتماله في مطار الملك عبدالعزيز الدولي في جدة" width="1024" height="476" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/crcc.png" alt="" width="42" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="crcc" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب المشروع في مطار الملك عبدالعزيز الدولي، 2023">مكاتب المشروع في مطار الملك عبدالعزيز الدولي</button></h3><div class="client">China Railway 18th Bureau Group (CRCC)</div><p>مكاتب وقاعة طعام ودورات مياه لفرق المشروع في مطار جدة، أُنجزت في 60 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2022</span></span><img src="assets/img/14_United_Power/united_power_07_764x634.jpg" alt="مبنى المكاتب ذو الدورين في أملج بعد اكتماله وتأمينه استعداداً للتسليم، خلال مدة التنفيذ البالغة 45 يوماً" width="713" height="582" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/redsea.png" alt="" width="79" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="united-power" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب موقع United Power، 2022">مكاتب موقع United Power</button></h3><div class="client">United Power، مشروع البحر الأحمر</div><p>مكاتب موقع من دورين على ساحل البحر الأحمر، أُنجزت في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2022</span></span><img src="assets/img/11_Tanmiah_Duba/tanmiah_duba_03_677x634.jpg" alt="مكاتب البرنامج في ضباء بعد تجديدها واكتمالها وتسليمها للعميل ضمن البرنامج الزمني البالغ 45 يوماً" width="622" height="574" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/tanmiah.png" alt="" width="95" height="33" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="tanmiah-duba" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب برنامج تنمية، 2022">مكاتب برنامج تنمية</button></h3><div class="client">البرنامج الوطني للتنمية المجتمعية في المناطق (تنمية)</div><p>تجديد مكاتب البرنامج في ضباء بمساحة 1,000 م<sup>2</sup>، أُنجز في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2021</span></span><img src="assets/img/10_Makkah_Water/makkah_water_03_1344x663.jpg" alt="مكاتب الموقع لصالح مرفق المياه في الشميسي بعد اكتمالها وتسليمها ضمن البرنامج الزمني البالغ 45 يوماً" width="1293" height="612" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/makkahwater.png" alt="" width="43" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="makkah-water" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب موقع مياه مكة، 2021">مكاتب موقع مياه مكة</button></h3><div class="client">مياه مكة</div><p>مكاتب موقع ومنطقة انتظار للجمهور لصالح مرفق المياه، أُنجزت في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span></span><img src="assets/img/12_RedSea_Umluj/redsea_umluj_03_1344x663.jpg" alt="مكاتب موقع أملج بعد اكتمالها وإشغالها ضمن البرنامج الزمني البالغ 45 يوماً" width="1288" height="609" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/aces.png" alt="" width="57" height="34" loading="lazy" decoding="async"><img class="card-logo" src="assets/img/logos/redsea.png" alt="" width="79" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="redsea-umluj" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المختبر الكيميائي والمكاتب في أملج، 2020">المختبر الكيميائي والمكاتب في أملج</button></h3><div class="client">ACES، مشروع البحر الأحمر</div><p>مختبر كيميائي مقاوم للحريق ومكاتب على ساحل البحر الأحمر، 500 م<sup>2</sup> في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2019</span></span><img src="assets/img/13_Jowhara_Masjid/jowhara_masjid_02_1344x663.jpg" alt="مبنى مكاتب موقع الجوهرة بعد تركيبه وإغلاقه في الحمدانية ضمن برنامج وزارة الإسكان، خلال مدة التنفيذ البالغة 45 يوماً" width="1289" height="608" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/housing.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="jowhara-masjid" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب الموقع والمسجد في مشروع الجوهرة، 2019">مكاتب الموقع والمسجد في مشروع الجوهرة</button></h3><div class="client">وزارة الإسكان</div><p>مكاتب موقع ومسجد لبرنامج تابع لوزارة الإسكان، أُنجزت في 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
+      </div>
+      <div class="doors">
+        <p class="sheet-label" data-reveal>المشاريع بطرق أخرى</p>
+        <div class="doors-grid">
+          <a class="door" data-reveal style="--d:0" href="https://a-alahmadi.github.io/deck/"><img src="assets/img/film/door_deck_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>المشاريع على شكل شرائح</b><em><span class="fig" dir="ltr">18</span> مشروعاً، واحداً بعد الآخر.</em></span></a>
+          <a class="door" data-reveal style="--d:1" href="https://a-alahmadi.github.io/decisions/"><img src="assets/img/film/door_decide_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>لو كنت مدير المشروع</b><em>ثلاثة مواقف من مشاريعي، والقرار لك.</em></span></a>
+          <a class="door" data-reveal style="--d:2" href="https://a-alahmadi.github.io/media/building_tour_ar.mp4"><img src="assets/img/film/door_tour_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>جولة داخل مبنى مكاتب</b><em>رسم توضيحي متحرك، <span class="fig" dir="ltr">26</span> ثانية.</em></span></a>
+          <a class="door" data-reveal style="--d:3" href="https://a-alahmadi.github.io/media/Work_Samples_AR.pdf"><img src="assets/img/film/door_samples_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>نماذج من العمل</b><em>خطة أعمال وتقرير أسبوعي وقائمة فحص ومحضر تسليم، بصيغة PDF.</em></span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1370,7 +1407,7 @@ footer .wrap > span:first-child::before {
         <div class="exp-detail" data-reveal style="--d:2">
           <p>تصميم وتصنيع ونقل وتوريد وتركيب المباني الجاهزة والهياكل المعدنية والبنية التحتية الكهروميكانيكية (MEP)، إضافة إلى توريد المواد الصناعية ومولدات الكهرباء والخزانات. ومن تحديد نطاق العمل حتى التسليم، لا يضيع شيء بين ما يُتفق عليه تجارياً وما يُنفذ في الموقع.</p>
           <p class="exp-duties">تولّي المسؤولية عن مهام التنفيذ الميداني والمشتريات والمبيعات واللوجستيات وضبط الجودة والتخطيط والتحصيل.</p>
-          <p class="exp-foot">مجموع مساحة المنشآت المسلّمة في المشاريع السبعة المختارة <span class="fig" dir="ltr">7,431</span> م<sup>2</sup>.</p>
+          <p class="exp-foot">مجموع مساحة المنشآت المسلّمة في المشاريع السبعة المختارة <span class="fig" dir="ltr">7,431</span> م<sup>2</sup>. ونسبة <span class="fig" dir="ltr">97</span>% في الموعد وضمن الميزانية حسبها أحمد نفسه من سجلات مشاريعه.</p>
         </div>
       </div>
       <div class="sites" data-reveal>
@@ -1460,6 +1497,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>نُسّقت الأعمال بتخصصاتها المتعددة، من الهيكل وسلالم الوصول إلى التجهيز الداخلي والفحوصات.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>اكتمل في 2026 وفق متطلبات البرنامج، وهو أحدث مشروع في سجل الأعمال.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">21</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/masar_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب برنامج مسار"><source src="https://a-alahmadi.github.io/media/masar-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1486,6 +1525,8 @@ footer .wrap > span:first-child::before {
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من الموقع إلى التسليم، <span class="fig" dir="ltr">50</span> ثانية</span></h3>
       <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/02_Aramco_PetroV/qatif_showreel_poster_ar.jpg" aria-label="فيديو من الموقع: المرافق الإنشائية المؤقتة في القطيف"><source src="https://a-alahmadi.github.io/media/qatif-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:50% 60%" src="assets/img/02_Aramco_PetroV/qatif_first_fix.jpg" alt="أثناء العمل" width="960" height="1280" loading="lazy" decoding="async"><img style="object-position:50% 60%" class="ba-top" src="assets/img/02_Aramco_PetroV/qatif_corridor.jpg" alt="عند التسليم" width="960" height="1280" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">أثناء العمل</b><b class="ba-r" lang="ar" dir="rtl">عند التسليم</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: الداخل أثناء التجهيز، ثم الممر عند التسليم"></div><figcaption>الداخل أثناء التجهيز، ثم الممر عند التسليم</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1512,14 +1553,16 @@ footer .wrap > span:first-child::before {
     </article>
     <article class="case-doc" id="case-amaala" hidden>
       <div class="case-head"><p class="client">Al Sayed Contracting Co، أمالا / <span class="fig" dir="ltr">2024</span></p><h2 id="case-title-amaala">مكاتب الموقع في أمالا</h2></div>
-      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">أمالا، البحر الأحمر</dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">30</span> يوماً</dd></div><div><dt class="k">المنشأة</dt> <dd class="v">مكاتب موقع</dd></div><div><dt class="k">المواصفة</dt> <dd class="v">ألواح مقاومة للحريق على هيكل حديدي</dd></div></dl>
+      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">أمالا، البحر الأحمر</dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">30</span> يوماً</dd></div><div><dt class="k">المنشأة</dt> <dd class="v">مكاتب موقع</dd></div><div><dt class="k">المواصفة</dt> <dd class="v">ألواح مقاومة للحريق على هيكل معدني</dd></div></dl>
       <div class="case-hero-img"><img src="assets/img/18_Amaala_AlSayed/amaala_meeting_room.jpg" alt="غرفة الاجتماعات الرئيسية في مكاتب الموقع في أمالا بعد اكتمالها" width="900" height="560" loading="lazy" decoding="async"></div>
       <div class="case-story">
         <div class="note"><h3 class="tag">الخلفية</h3><p>مكاتب موقع لشركة Al Sayed Contracting Co في أمالا، أحد المشاريع العملاقة على ساحل البحر الأحمر.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، تولّى المشتريات واللوجستيات والتنفيذ الميداني.</p></div>
-        <div class="note"><h3 class="tag">التنفيذ</h3><p>أُقيم هيكل حديدي مغلق بألواح مقاومة للحريق على قاعدة مرفوعة، ثم جُهّز من الداخل بالأسقف والقواطع الزجاجية ومساحة عمل مفتوحة وغرفة اجتماعات رئيسية واستقبال.</p></div>
+        <div class="note"><h3 class="tag">التنفيذ</h3><p>أُقيم هيكل معدني مغلق بألواح مقاومة للحريق على قاعدة مرفوعة، ثم جُهّز من الداخل بالأسقف والقواطع الزجاجية ومساحة عمل مفتوحة وغرفة اجتماعات رئيسية واستقبال.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت مكاتب الموقع في 30 يوماً.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/amaala_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب الموقع في أمالا"><source src="https://a-alahmadi.github.io/media/amaala-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1549,6 +1592,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>سارت الأعمال وفق البرنامج الزمني للعميل، فرُكّب مجمع المكاتب ذو الدورين وجُهّز وفُحص دوراً بعد دور.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت مساحة 750 م<sup>2</sup> في موعدها دعماً لبرنامج وطني في قطاع المياه.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/nwc_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب الموقع لبرنامج شركة المياه الوطنية"><source src="https://a-alahmadi.github.io/media/nwc-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1574,14 +1619,18 @@ footer .wrap > span:first-child::before {
       <div class="case-story">
         <div class="note"><h3 class="tag">الخلفية</h3><p>مكاتب موقع لشركة Saudi Bauer Foundation Contractors في القدية، أحد المشاريع العملاقة في الرياض.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، تولّى المشتريات واللوجستيات والتنفيذ الميداني.</p></div>
-        <div class="note"><h3 class="tag">التنفيذ</h3><p>جُمّع الهيكل الحديدي على قواعد مرفوعة، ثم أُغلق بالعزل وكسوة الزنك. وتبعته في الداخل القواطع والألواح المقاومة للحريق والأسقف والتمديدات، مع مطبخ ودورات مياه مبلّطة.</p></div>
+        <div class="note"><h3 class="tag">التنفيذ</h3><p>جُمّع الهيكل المعدني على قواعد مرفوعة، ثم أُغلق بالعزل وكسوة الزنك. وتبعته في الداخل القواطع والألواح المقاومة للحريق والأسقف والتمديدات، مع مطبخ ودورات مياه مبلّطة.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت مكاتب الموقع في 30 يوماً.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/bauer_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب الموقع في القدية"><source src="https://a-alahmadi.github.io/media/bauer-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:60% 50%" src="assets/img/17_Bauer_Qiddiya/bauer_frame_raised.jpg" alt="قبل" width="1280" height="960" loading="lazy" decoding="async"><img style="object-position:40% 55%" class="ba-top" src="assets/img/17_Bauer_Qiddiya/bauer_cladding_complete.jpg" alt="بعد" width="1280" height="960" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">قبل</b><b class="ba-r" lang="ar" dir="rtl">بعد</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: الهيكل المعدني، ثم المبنى بعد الكسوة"></div><figcaption>الهيكل المعدني، ثم المبنى بعد الكسوة</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
         <div class="gallery">
-          <figure><img src="assets/img/17_Bauer_Qiddiya/bauer_frame_raised.jpg" alt="الهيكل الحديدي بعد تجميعه على قواعد مرفوعة، وتتبعه قوائم الجدران" width="1280" height="960" loading="lazy" decoding="async"><figcaption>الهيكل الحديدي بعد تجميعه على قواعد مرفوعة، وتتبعه قوائم الجدران</figcaption></figure>
+          <figure><img src="assets/img/17_Bauer_Qiddiya/bauer_frame_raised.jpg" alt="الهيكل المعدني بعد تجميعه على قواعد مرفوعة، وتتبعه قوائم الجدران" width="1280" height="960" loading="lazy" decoding="async"><figcaption>الهيكل المعدني بعد تجميعه على قواعد مرفوعة، وتتبعه قوائم الجدران</figcaption></figure>
           <figure><img src="assets/img/17_Bauer_Qiddiya/bauer_roof_trusses.jpg" alt="جمالونات السقف والأرضية في مكانها، بمساحة واحدة مفتوحة تُقسّم إلى مكاتب" width="1280" height="960" loading="lazy" decoding="async"><figcaption>جمالونات السقف والأرضية في مكانها، بمساحة واحدة مفتوحة تُقسّم إلى مكاتب</figcaption></figure>
           <figure><img src="assets/img/17_Bauer_Qiddiya/bauer_partition_framing.jpg" alt="الغلاف الخارجي بعد عزله وإغلاقه، وهياكل القواطع موزّعة في الداخل" width="1280" height="960" loading="lazy" decoding="async"><figcaption>الغلاف الخارجي بعد عزله وإغلاقه، وهياكل القواطع موزّعة في الداخل</figcaption></figure>
           <figure><img src="assets/img/17_Bauer_Qiddiya/bauer_on_site.jpg" alt="المبنى في الموقع بعد تركيب درج المدخل ومظلته، ومعدات الأساسات تعمل خلفه" width="1280" height="960" loading="lazy" decoding="async"><figcaption>المبنى في الموقع بعد تركيب درج المدخل ومظلته، ومعدات الأساسات تعمل خلفه</figcaption></figure>
@@ -1599,21 +1648,23 @@ footer .wrap > span:first-child::before {
     </article>
     <article class="case-doc" id="case-sembol" hidden>
       <div class="case-head"><p class="client">SEMBOL Construction / <span class="fig" dir="ltr">2023</span> إلى <span class="fig" dir="ltr">2024</span></p><h2 id="case-title-sembol">هنجر في مدينة الملك عبدالله الاقتصادية</h2></div>
-      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">مدينة الملك عبدالله الاقتصادية، رابغ</dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">45</span> يوماً</dd></div><div><dt class="k">المنشأة</dt> <dd class="v">هنجر بهيكل حديدي وكسوة زنك</dd></div></dl>
-      <div class="case-hero-img"><img src="assets/img/16_SEMBOL_KAEC/sembol_insulated_hall.jpg" alt="داخل الهنجر الحديدي بعد عزله وتشغيل إنارته في مدينة الملك عبدالله الاقتصادية" width="1280" height="710" loading="lazy" decoding="async"></div>
+      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">مدينة الملك عبدالله الاقتصادية، رابغ</dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">45</span> يوماً</dd></div><div><dt class="k">المنشأة</dt> <dd class="v">هنجر بهيكل معدني وكسوة زنك</dd></div></dl>
+      <div class="case-hero-img"><img src="assets/img/16_SEMBOL_KAEC/sembol_insulated_hall.jpg" alt="داخل الهنجر المعدني بعد عزله وتشغيل إنارته في مدينة الملك عبدالله الاقتصادية" width="1280" height="710" loading="lazy" decoding="async"></div>
       <div class="case-story">
-        <div class="note"><h3 class="tag">الخلفية</h3><p>هنجر حديدي لشركة SEMBOL Construction في مدينة الملك عبدالله الاقتصادية برابغ.</p></div>
+        <div class="note"><h3 class="tag">الخلفية</h3><p>هنجر معدني لشركة SEMBOL Construction في مدينة الملك عبدالله الاقتصادية برابغ.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، تولّى المشتريات واللوجستيات والتنفيذ الميداني.</p></div>
-        <div class="note"><h3 class="tag">التنفيذ</h3><p>ثُبّت الهيكل الحديدي على براغٍ مصبوبة في القواعد، ثم تبعته مدادات السقف والعزل وكسوة الزنك، وكل مرحلة تفتح الطريق للتي بعدها.</p></div>
+        <div class="note"><h3 class="tag">التنفيذ</h3><p>ثُبّت الهيكل المعدني على براغٍ مصبوبة في القواعد، ثم تبعته مدادات السقف والعزل وكسوة الزنك، وكل مرحلة تفتح الطريق للتي بعدها.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّم الهنجر في 45 يوماً.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/sembol_poster_ar.jpg" aria-label="فيديو من الموقع: هنجر في مدينة الملك عبدالله الاقتصادية"><source src="https://a-alahmadi.github.io/media/sembol-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
         <div class="gallery">
           <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_footings.jpg" alt="القواعد بعد تسليحها، وبراغي التثبيت مضبوطة في أماكنها قبل الصب" width="1280" height="960" loading="lazy" decoding="async"><figcaption>القواعد بعد تسليحها، وبراغي التثبيت مضبوطة في أماكنها قبل الصب</figcaption></figure>
-          <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_frame_up.jpg" alt="تركيب الإطارات الحديدية ومدادات السقف فوق البلاطة بعد إنهائها" width="1280" height="960" loading="lazy" decoding="async"><figcaption>تركيب الإطارات الحديدية ومدادات السقف فوق البلاطة بعد إنهائها</figcaption></figure>
-          <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_frame_complete.jpg" alt="الهيكل الحديدي كاملاً، وجاهز للعزل والكسوة" width="1280" height="960" loading="lazy" decoding="async"><figcaption>الهيكل الحديدي كاملاً، وجاهز للعزل والكسوة</figcaption></figure>
+          <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_frame_up.jpg" alt="تركيب الإطارات المعدنية ومدادات السقف فوق البلاطة بعد إنهائها" width="1280" height="960" loading="lazy" decoding="async"><figcaption>تركيب الإطارات المعدنية ومدادات السقف فوق البلاطة بعد إنهائها</figcaption></figure>
+          <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_frame_complete.jpg" alt="الهيكل المعدني كاملاً، وجاهز للعزل والكسوة" width="1280" height="960" loading="lazy" decoding="async"><figcaption>الهيكل المعدني كاملاً، وجاهز للعزل والكسوة</figcaption></figure>
           <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_wall_insulation.jpg" alt="تركيب عزل الجدران قبل السقف، والمواد مرتبة داخل الصالة" width="1280" height="960" loading="lazy" decoding="async"><figcaption>تركيب عزل الجدران قبل السقف، والمواد مرتبة داخل الصالة</figcaption></figure>
           <figure><img src="assets/img/16_SEMBOL_KAEC/sembol_roof_insulated.jpg" alt="السقف والجدران بعد عزلها، وفتحات النوافذ والأبواب جاهزة" width="1280" height="730" loading="lazy" decoding="async"><figcaption>السقف والجدران بعد عزلها، وفتحات النوافذ والأبواب جاهزة</figcaption></figure>
         </div>
@@ -1634,6 +1685,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>نُفّذ نظامان في موقع واحد: وحدات بألواح معزولة مقاومة للحريق، ومبانٍ بألواح مقاومة للحريق مكسوّة بالزنك. وصلت الوحدات بجدرانها وفتحاتها، وأنزلتها الرافعة على قواعد من البلوك، ثم رُبطت وسُقفت في الموقع.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت المكاتب وقاعة الطعام ودورات المياه في 60 يوماً.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/crcc_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب المشروع في مطار الملك عبدالعزيز الدولي"><source src="https://a-alahmadi.github.io/media/crcc-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1669,6 +1722,8 @@ footer .wrap > span:first-child::before {
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>نطاقا عمل، <span class="fig" dir="ltr">50</span> ثانية</span></h3>
       <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/04_KAUST_Laboratory/kaust_showreel_poster_ar.jpg" aria-label="فيديو من الموقع: المختبر البحثي"><source src="https://a-alahmadi.github.io/media/kaust-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>وثائقي من الموقع</b> <span>دقيقتان و<span class="fig" dir="ltr">7</span> ثوانٍ</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/kaust_doc_poster_ar.jpg" aria-label="وثائقي من الموقع: المختبر البحثي"><source src="https://a-alahmadi.github.io/media/kaust-documentary-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1702,6 +1757,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>رُكّب الهيكل وأُغلق مبكراً ليبدأ التجهيز الداخلي والأعمال الخارجية ما زالت جارية، وبهذا بقي التنفيذ ضمن مدته البالغة 45 يوماً.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>منشأة من دورين سُلّمت جاهزة للإشغال في موعدها.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/unitedpower_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب موقع United Power"><source src="https://a-alahmadi.github.io/media/unitedpower-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1729,6 +1786,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>نُفّذت الأعمال منطقةً بعد منطقة، فسارت أعمال التشطيب والتجهيز الداخلي وتوريد الأثاث متداخلة بدل أن ينتظر بعضها بعضاً، وبهذا بقي التنفيذ ضمن مدته البالغة 45 يوماً.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>جُدّدت مساحة 1,000 م<sup>2</sup> وسُلّمت في موعدها.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">21</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/tanmiah_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب برنامج تنمية"><source src="https://a-alahmadi.github.io/media/tanmiah-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1746,7 +1805,7 @@ footer .wrap > span:first-child::before {
     </article>
     <article class="case-doc" id="case-neom-circular" hidden>
       <div class="case-head"><p class="client">نيوم / <span class="fig" dir="ltr">2022</span></p><h2 id="case-title-neom-circular">منشأة الاقتصاد الدائري</h2></div>
-      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">Community <span class="fig" dir="ltr">1</span>، نيوم</dd></div><div><dt class="k">نطاق العمل</dt> <dd class="v"><span class="fig" dir="ltr">273</span> م<sup>2</sup></dd></div></dl>
+      <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">⁦Community <span class="fig" dir="ltr">1</span>⁩، نيوم</dd></div><div><dt class="k">نطاق العمل</dt> <dd class="v"><span class="fig" dir="ltr">273</span> م<sup>2</sup></dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">45</span> يوماً</dd></div></dl>
       <div class="case-hero-img"><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg" alt="منشأة الاقتصاد الدائري بعد تسليمها في Community 1 بنيوم" width="670" height="581" loading="lazy" decoding="async"></div>
       <div class="case-story">
         <div class="note"><h3 class="tag">الخلفية</h3><p>منشأة للاقتصاد الدائري داخل Community 1 في نيوم، حيث تفرض حوكمة المشاريع العملاقة مستوى عالياً في المعايير والتوثيق ووتيرة العمل.</p></div>
@@ -1754,6 +1813,10 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>أُدير المشروع كاملاً وفق معايير نيوم من مباشرة العمل في الموقع حتى التسليم: التخطيط المساحي، والهيكل، والتشطيبات، والأعمال الكهروميكانيكية (MEP)، وأنظمة الحريق، ووثائق كل منها. ونُسّق ذلك كله بوصفه عملاً واحداً تحت مسؤولية واحدة، لا كل تخصص على حدة.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت وفق المواصفات ضمن منظومة المشاريع العملاقة، لتُضاف إلى سجل الأعمال خبرة تنفيذ مباشرة مع نيوم.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">40</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/neom_poster_ar.jpg" aria-label="فيديو من الموقع: منشأة الاقتصاد الدائري"><source src="https://a-alahmadi.github.io/media/neom-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:68% 45%" src="assets/img/05_NEOM_Circular_Economy/neom_fire_riser_install.jpg" alt="قبل" width="960" height="1280" loading="lazy" decoding="async"><img style="object-position:56% 50%" class="ba-top" src="assets/img/05_NEOM_Circular_Economy/neom_circular_06_569x411.jpg" alt="بعد" width="519" height="360" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">قبل</b><b class="ba-r" lang="ar" dir="rtl">بعد</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: نظام إطفاء الحريق: أثناء التركيب، ثم بعد اعتماده"></div><figcaption>نظام إطفاء الحريق: أثناء التركيب، ثم بعد اعتماده</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1789,6 +1852,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>خُطّطت حركة المواد وأعمال التركيب بما يتوافق مع عمليات الميناء الجارية، وشمل العمل إنشاءً معزولاً بالصوف الصخري وتجهيزاً داخلياً كاملاً للعيادة.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت مساحة 1,008 م<sup>2</sup> وفق المواصفات خلال 60 يوماً، في بيئة عمل مقيّدة لا يتوقف فيها التشغيل.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">40</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/archirodon_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب وعيادة في ميناء جدة الإسلامي"><source src="https://a-alahmadi.github.io/media/archirodon-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1826,6 +1891,10 @@ footer .wrap > span:first-child::before {
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من التصنيع إلى التسليم، <span class="fig" dir="ltr">41</span> ثانية</span></h3>
       <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/03_Aramco_ENPPI_Safaniyah/safaniyah_showreel_poster_ar.jpg" aria-label="فيديو من الموقع: مستودعات ENPPI في السفانية"><source src="https://a-alahmadi.github.io/media/safaniyah-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>وثائقي من الموقع</b> <span>دقيقتان و<span class="fig" dir="ltr">26</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/safaniyah_doc_poster_ar.jpg" aria-label="وثائقي من الموقع: مستودعات ENPPI في السفانية"><source src="https://a-alahmadi.github.io/media/safaniyah-documentary-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:50% 60%" src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_foundations.jpg" alt="قبل" width="1280" height="960" loading="lazy" decoding="async"><img style="object-position:50% 55%" class="ba-top" src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_three_in_line.jpg" alt="بعد" width="1280" height="958" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">قبل</b><b class="ba-r" lang="ar" dir="rtl">بعد</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: الأرض عند صب الأساسات، ثم المستودعات عند الاكتمال"></div><figcaption>الأرض عند صب الأساسات، ثم المستودعات عند الاكتمال</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1866,6 +1935,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>رُتّب التوريد والتركيب وفق برنامج زمني مدته 45 يوماً، وكان التجهيز الداخلي والفحص يُنجزان منطقةً بعد منطقة.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت في موعدها وأصبحت في خدمة المرفق.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">21</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/makkah_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب موقع مياه مكة"><source src="https://a-alahmadi.github.io/media/makkah-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1890,6 +1961,10 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>سارت الأعمال ومستندات الوزارة جنباً إلى جنب: مواصفات طبية صارمة، وتهوية مخصصة، ومخطط استقبال يضبط حركة المرضى، ونُفّذ ذلك كله والاعتمادات جارية.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت في 20 يوماً، بينما تستغرق المنشآت المماثلة في سجل الأعمال نفسه 45 يوماً عادةً.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/imc_poster_ar.jpg" aria-label="فيديو من الموقع: منشأة العزل"><source src="https://a-alahmadi.github.io/media/imc-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:50% 50%" src="assets/img/01_IMC_Isolation_Facility/imc_partitions_boarded.jpg" alt="أثناء العمل" width="1280" height="853" loading="lazy" decoding="async"><img style="object-position:50% 50%" class="ba-top" src="assets/img/01_IMC_Isolation_Facility/imc_waiting_area.jpg" alt="عند التسليم" width="1280" height="853" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">أثناء العمل</b><b class="ba-r" lang="ar" dir="rtl">عند التسليم</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: الداخل أثناء العمل، ثم منطقة الانتظار جاهزة"></div><figcaption>الداخل أثناء العمل، ثم منطقة الانتظار جاهزة</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1920,6 +1995,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>رُتّب التوريد والتركيب بين صفوف السكن والمرافق وكبائن الخدمات المساندة، ليبقى العمل ماضياً ضمن مدته البالغة 90 يوماً.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>أُقيم المجمع وبدأ تشغيله خلال 90 يوماً، ويضم 1,500 م<sup>2</sup> من مباني السكن.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">21</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/zamil_poster_ar.jpg" aria-label="فيديو من الموقع: المجمع السكني لشركة الزامل للتشغيل والصيانة، خريص"><source src="https://a-alahmadi.github.io/media/zamil-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -1946,11 +2023,13 @@ footer .wrap > span:first-child::before {
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من الرفع إلى التسليم، <span class="fig" dir="ltr">60</span> ثانية</span></h3>
       <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/12_RedSea_Umluj/showreel_poster_ar.jpg" aria-label="فيديو من الموقع: المختبر الكيميائي والمكاتب في أملج"><source src="https://a-alahmadi.github.io/media/umluj-showreel-ar.mp4" type="video/mp4"></video></div>
+      <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
+      <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:60% 50%" src="assets/img/12_RedSea_Umluj/umluj_frames_on_bases.jpg" alt="قبل" width="1280" height="853" loading="lazy" decoding="async"><img style="object-position:50% 50%" class="ba-top" src="assets/img/12_RedSea_Umluj/umluj_cladding_closed.jpg" alt="بعد" width="1280" height="853" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">قبل</b><b class="ba-r" lang="ar" dir="rtl">بعد</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: الهيكل على قواعده، ثم المبنى بعد إغلاقه"></div><figcaption>الهيكل على قواعده، ثم المبنى بعد إغلاقه</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
         <div class="gallery">
-          <figure><img src="assets/img/12_RedSea_Umluj/umluj_frames_on_bases.jpg" alt="الهياكل الحديدية بعد تجميعها على قواعد مرفوعة، ليُنقل المبنى ويُرفع أقساماً كاملة" width="1280" height="853" loading="lazy" decoding="async"><figcaption>الهياكل الحديدية بعد تجميعها على قواعد مرفوعة، ليُنقل المبنى ويُرفع أقساماً كاملة</figcaption></figure>
+          <figure><img src="assets/img/12_RedSea_Umluj/umluj_frames_on_bases.jpg" alt="الهياكل المعدنية بعد تجميعها على قواعد مرفوعة، ليُنقل المبنى ويُرفع أقساماً كاملة" width="1280" height="853" loading="lazy" decoding="async"><figcaption>الهياكل المعدنية بعد تجميعها على قواعد مرفوعة، ليُنقل المبنى ويُرفع أقساماً كاملة</figcaption></figure>
           <figure><img src="assets/img/12_RedSea_Umluj/redsea_umluj_07_craneage.jpg" alt="لم تبدأ الرافعة عملها إلا بعد تجهيز الأساسات وترتيب المواد الموردة في الموقع، إذ كان موعد التركيب متوقفاً عليهما." width="1280" height="720" loading="lazy" decoding="async"><figcaption>لم تبدأ الرافعة عملها إلا بعد تجهيز الأساسات وترتيب المواد الموردة في الموقع، إذ كان موعد التركيب متوقفاً عليهما.</figcaption></figure>
           <figure><img src="assets/img/12_RedSea_Umluj/redsea_umluj_05_637x575.jpg" alt="الهيكل بعد تركيبه وإغلاقه قبل بدء التجهيز الداخلي، وبهذا التسلسل بقي التنفيذ ضمن مدته البالغة 45 يوماً" width="584" height="521" loading="lazy" decoding="async"><figcaption>الهيكل بعد تركيبه وإغلاقه قبل بدء التجهيز الداخلي، وبهذا التسلسل بقي التنفيذ ضمن مدته البالغة 45 يوماً</figcaption></figure>
           <figure><img src="assets/img/12_RedSea_Umluj/umluj_cladding_closed.jpg" alt="المبنى الأول بعد إغلاقه بكسوة الزنك، وألواح التجهيز الداخلي مرتبة بجانبه" width="1280" height="853" loading="lazy" decoding="async"><figcaption>المبنى الأول بعد إغلاقه بكسوة الزنك، وألواح التجهيز الداخلي مرتبة بجانبه</figcaption></figure>
@@ -1977,6 +2056,8 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">التنفيذ</h3><p>نُفّذ مبنى المكاتب والمسجد بالتوازي ضمن برنامج زمني واحد مدته 45 يوماً، وفُحص كل منهما واعتُمد قبل تسليمه.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت المنشأتان لوزارة الإسكان في موعدهما.</p></div>
       </div>
+      <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">21</span> ثانية</span></h3>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/jowhara_poster_ar.jpg" aria-label="فيديو من الموقع: مكاتب الموقع والمسجد في مشروع الجوهرة"><source src="https://a-alahmadi.github.io/media/jowhara-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
@@ -2421,6 +2502,12 @@ footer .wrap > span:first-child::before {
   window.addEventListener("load", onLoaded);
   setTimeout(onLoaded, 600);
 })();
+
+/* before and after: one listener for every slider, the picture follows the range input */
+document.addEventListener("input", function (e) {
+  var box = e.target.closest && e.target.closest(".ba");
+  if (box) box.style.setProperty("--at", e.target.value + "%");
+});
 
 </script>
 <script>

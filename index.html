@@ -1240,6 +1240,35 @@ footer .wrap span:first-child::before {
 .reel .sheet-label { margin-bottom: 20px; }
 .reel-film { max-width: 980px; margin: 0; }
 
+/* v64: before and after slider in the cases, and the row of four doors under the projects */
+.ba-fig { margin: 0 0 30px; }
+.ba-fig figcaption { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+.ba { --at: 50%; position: relative; aspect-ratio: 4 / 3; max-height: 70vh; width: 100%; overflow: hidden; border: 1px solid var(--line); background: var(--bg-1); }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba .ba-top { clip-path: inset(0 0 0 var(--at)); }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--at); width: 4px; margin-left: -2px; background: var(--accent-fill); pointer-events: none; }
+.ba-line::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); font: 700 22px/46px system-ui, sans-serif; text-align: center; }
+.ba b { position: absolute; bottom: 12px; padding: 4px 12px; background: #fff; color: var(--text-1); font-size: 14px; font-weight: 600; pointer-events: none; }
+.ba-l { left: 12px; } .ba-r { right: 12px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ba:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.doors { margin-top: 64px; }
+.doors .sheet-label { margin-bottom: 22px; }
+.doors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.door { display: block; border: 1px solid var(--line); background: var(--bg-0); color: inherit; text-decoration: none; transition: border-color 0.2s; }
+.door:hover, .door:focus-visible { border-color: var(--accent-deep); }
+.door img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+.door > span { display: block; padding: 14px 16px 16px; }
+.door b { display: block; font-size: 16.5px; font-weight: 650; color: var(--text-1); margin-bottom: 4px; }
+.door em { font-style: normal; font-size: 14px; color: var(--text-2); }
+@media (max-width: 960px) { .doors-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .doors { margin-top: 44px; }
+  .doors-grid { grid-template-columns: 1fr; gap: 10px; }
+  .door { display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+  .door img { height: 100%; aspect-ratio: auto; min-height: 84px; border-bottom: 0; border-inline-end: 1px solid var(--line); }
+}
+
 </style>
 </head>
 <body>
@@ -1337,6 +1366,15 @@ footer .wrap span:first-child::before {
         </button>
       </div>
       <div class="projects-grid more-grid" id="more-grid"></div>
+      <div class="doors">
+        <p class="sheet-label" data-reveal>Other ways to see the projects</p>
+        <div class="doors-grid">
+          <a class="door" data-reveal style="--d:0" href="deck/?l=en"><img src="assets/img/film/door_deck_en.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>The projects as slides</b><em>18 projects, one at a time.</em></span></a>
+          <a class="door" data-reveal style="--d:1" href="decisions/?l=en"><img src="assets/img/film/door_decide_en.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>If you ran the project</b><em>Three moments from my projects. You make the call.</em></span></a>
+          <a class="door" data-reveal style="--d:2" href="media/building_tour_en.mp4"><img src="assets/img/film/door_tour_en.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>Inside a site office building</b><em>An animated illustration, 26 seconds.</em></span></a>
+          <a class="door" data-reveal style="--d:3" href="media/Work_Samples_EN.pdf"><img src="assets/img/film/door_samples_en.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>Work samples</b><em>Program, weekly report, checklist and handover form. PDF.</em></span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1428,7 +1466,7 @@ window.SITE_DATA = {
     name: "Ahmad Al-Ahmadi",
     role: "Project and Operations Manager",
     location: "Riyadh, Saudi Arabia",
-    availability: "Available immediately. Open to relocation within Saudi Arabia.",
+    availability: "", /* not shown on the site: the availability line was removed on 7 August 2026 (ANSWERS_LOG) */
     email: "aikalahma@gmail.com",
     phone: "+966 54 224 0800",
     phoneHref: "tel:+966542240800",
@@ -1500,6 +1538,7 @@ window.SITE_DATA = {
         label: "site to handover, 50 seconds",
         vertical: true,
       },
+      ba: { before: "assets/img/02_Aramco_PetroV/qatif_first_fix.jpg", after: "assets/img/02_Aramco_PetroV/qatif_corridor.jpg", cap: "The interior during fit out, then the corridor at handover", pos: ["50% 60%", "50% 60%"], lab: ["In progress", "At handover"] },
       hero: { src: "assets/img/02_Aramco_PetroV/aramco1petrov.jpg", alt: "Closing the day with the site team: completed works verified, obstacles and recovery plans discussed, and the next day's program agreed" },
       story: {
         context: "The Qatif Temporary Construction Facility: the support buildings and infrastructure a major operation runs on. Three principal buildings, the Aramco PMT office, the consultant PID office and the Petroleum Vision contractor office, alongside a clinic, a guard house and site services including a fire alarm system built to Aramco standard.",
@@ -1531,6 +1570,8 @@ window.SITE_DATA = {
       year: "2020",
       meta: [["Location", "Jeddah"], ["Program", "20 days"], ["Approval", "Ministry of Health"]],
       card: "MOH approved isolation facility, handed over in 20 days against a 45 day norm.",
+      film: { src: "media/imc-showreel.mp4", poster: "assets/img/film/projects/imc_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
+      ba: { before: "assets/img/01_IMC_Isolation_Facility/imc_partitions_boarded.jpg", after: "assets/img/01_IMC_Isolation_Facility/imc_waiting_area.jpg", cap: "The interior in progress, then the waiting area ready", pos: ["50% 50%", "50% 50%"], lab: ["In progress", "At handover"] },
       hero: { src: "assets/img/01_IMC_Isolation_Facility/imc_isolation_04_636x634.jpg", alt: "The completed isolation facility at handover, 20 days after mobilization" },
       story: {
         context: "At the peak of the 2020 public health response, the International Medical Center needed an isolation facility, and the calendar offered no room for a normal build program.",
@@ -1556,8 +1597,10 @@ window.SITE_DATA = {
       client: "NEOM",
       logos: ["assets/img/logos/neom.png"],
       year: "2022",
-      meta: [["Location", "NEOM Community 1"], ["Scope", "273 sqm"]],
+      meta: [["Location", "NEOM Community 1"], ["Scope", "273 sqm"], ["Program", "45 days"]],
       card: "A circular economy facility delivered inside NEOM's governance and pace.",
+      film: { src: "media/neom-showreel.mp4", poster: "assets/img/film/projects/neom_poster.jpg", label: "from site photographs, 40 seconds", vertical: true },
+      ba: { before: "assets/img/05_NEOM_Circular_Economy/neom_fire_riser_install.jpg", after: "assets/img/05_NEOM_Circular_Economy/neom_circular_06_569x411.jpg", cap: "The fire suppression system: going in, then approved", pos: ["68% 45%", "56% 50%"], lab: ["Before", "After"] },
       hero: { src: "assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg", alt: "The Circular Economy Facility delivered at NEOM Community 1" },
       story: {
         context: "A circular economy facility inside NEOM Community 1, where giga project governance sets a high bar for standards, documentation and pace.",
@@ -1596,6 +1639,7 @@ window.SITE_DATA = {
         label: "two scopes, 50 seconds",
         vertical: true,
       },
+      doc: { src: "media/kaust-documentary.mp4", poster: "assets/img/film/projects/kaust_doc_poster.jpg", label: "2 minutes 7 seconds" },
       hero: { src: "assets/img/04_KAUST_Laboratory/kaust_paddlewheel_pond.jpg", alt: "A paddle wheel research unit over the raceway pond, manufactured inside Saudi Arabia under the project manager's supervision to the researchers' technical specification" },
       story: {
         context: "A laboratory and research facility for KAUST, a client whose specification, compliance and site access requirements are among the strictest in the Kingdom. The scope ran from the building itself to the research equipment inside it and the power that feeds it all.",
@@ -1627,6 +1671,8 @@ window.SITE_DATA = {
       year: "2020 to 2021",
       meta: [["Location", "Safaniyah"], ["Scope", "1,800 sqm"], ["Program", "60 days"]],
       card: "Hangar and heavy steel warehouses raised on a remote Aramco site.",
+      doc: { src: "media/safaniyah-documentary.mp4", poster: "assets/img/film/projects/safaniyah_doc_poster.jpg", label: "2 minutes 26 seconds" },
+      ba: { before: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_foundations.jpg", after: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_three_in_line.jpg", cap: "The plot at foundations, then the warehouses at completion", pos: ["50% 60%", "50% 55%"], lab: ["Before", "After"] },
       hero: { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_safaniyah_03_1355x652.jpg", alt: "Steel erection in progress on the Safaniyah warehouses" },
       story: {
         context: "Hangar and heavy duty steel warehouses at Safaniyah: 1,800 sqm on a remote operational Aramco site where every panel, frame and crew hour has to arrive on plan.",
@@ -1646,7 +1692,7 @@ window.SITE_DATA = {
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_loaded_out.jpg", cap: "Made up, strapped and released for the haul, the point where responsibility for the steel moves from the yard to the road" },
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_pre_task_briefing.jpg", cap: "The crew briefed as one before the shift, the sequence and the exclusions agreed on the ground rather than assumed" },
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_foundations.jpg", cap: "The substructure phase across the full plot: pad foundations cast and handed to steelwork so erection could start on program" },
-        { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_crane_mobilised.jpg", cap: "Lifting plant mobilised once the foundation grid was complete, with crane capacity and site access confirmed before the first bay was raised" },
+        { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_crane_mobilised.jpg", cap: "Lifting plant mobilized once the foundation grid was complete, with crane capacity and site access confirmed before the first bay was raised" },
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_slab_services.jpg", cap: "Slab reinforcement and buried services checked and released for pour, civil works run under a frame already standing so neither trade waited on the other" },
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_cladding_called_off.jpg", cap: "Cladding called off to site the week the slab was poured, delivery timed so the envelope could follow erection without a break in the 60 day program" },
         { src: "assets/img/03_Aramco_ENPPI_Safaniyah/enppi_pm_roof_walk.jpg", cap: "Walking the roof close in with the erection crew, progress measured against the 60 day program" },
@@ -1670,6 +1716,7 @@ window.SITE_DATA = {
       year: "2024",
       meta: [["Location", "Jeddah"], ["Scope", "750 sqm"]],
       card: "750 sqm of site offices for a national water utility program.",
+      film: { src: "media/nwc-showreel.mp4", poster: "assets/img/film/projects/nwc_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
       hero: { src: "assets/img/06_NWC_Tamimi/tamimi_thrustboring_03_1348x638.jpg", alt: "The completed site office complex for the NWC program" },
       story: {
         context: "Site offices for the National Water Company's program, delivered under Tamimi Group as main contractor: two coordination interfaces, one schedule.",
@@ -1697,6 +1744,7 @@ window.SITE_DATA = {
       year: "2026",
       meta: [["Location", "Makkah"], ["Scope", "800 sqm"], ["Facility", "Contractor and consultant offices"]],
       card: "The most recent delivery: 800 sqm of contractor and consultant offices.",
+      film: { src: "media/masar-showreel.mp4", poster: "assets/img/film/projects/masar_poster.jpg", label: "from site photographs, 21 seconds", vertical: true },
       hero: { src: "assets/img/08_Masar_AHC/masar1.jpg", alt: "Erection of the program offices in progress at the Masar development" },
       story: {
         context: "Contractor and consultant offices for a major development program: 800 sqm of working space serving the teams building the wider project.",
@@ -1718,6 +1766,7 @@ window.SITE_DATA = {
       year: "2021",
       meta: [["Location", "Jeddah Islamic Port"], ["Scope", "1,008 sqm"], ["Program", "60 days"]],
       card: "Offices and a clinic built inside a live operating port.",
+      film: { src: "media/archirodon-showreel.mp4", poster: "assets/img/film/projects/archirodon_poster.jpg", label: "from site photographs, 40 seconds", vertical: true },
       hero: { src: "assets/img/07_Archirodon_Port/archirodon_port_05_1344x652.jpg", alt: "The completed offices and clinic inside Jeddah Islamic Port" },
       story: {
         context: "Site offices and a clinic inside Jeddah Islamic Port, where port operations never stop and site access, logistics and safety all answer to the port's rhythm.",
@@ -1726,7 +1775,7 @@ window.SITE_DATA = {
         result: "1,008 sqm delivered to specification in a constrained live environment, on a 60 day program.",
       },
       gallery: [
-        { src: "assets/img/07_Archirodon_Port/archirodon_pm_port.jpg", cap: "Working inside a live port: access, delivery windows and safety clearances agreed with port operations before mobilisation" },
+        { src: "assets/img/07_Archirodon_Port/archirodon_pm_port.jpg", cap: "Working inside a live port: access, delivery windows and safety clearances agreed with port operations before mobilization" },
         { src: "assets/img/07_Archirodon_Port/archirodon_port_03_677x575.jpg", cap: "Works in progress under the port's access and safety controls" },
         { src: "assets/img/07_Archirodon_Port/archirodon_erection.jpg", cap: "Structural erection under way with the site crew, the frame closed first so the fit out trades could follow on program" },
         { src: "assets/img/07_Archirodon_Port/archirodon_weld_test.jpg", cap: "Structural welds verified by dye penetrant testing before the connection was accepted" },
@@ -1750,6 +1799,7 @@ window.SITE_DATA = {
       year: "2020",
       meta: [["Location", "Khurais"], ["Program", "90 days"], ["Scope", "Offices, camps, kitchen and sanitary units"]],
       card: "A complete living camp raised at Khurais in 90 days.",
+      film: { src: "media/zamil-showreel.mp4", poster: "assets/img/film/projects/zamil_poster.jpg", label: "from site photographs, 21 seconds", vertical: true },
       hero: { src: "assets/img/09_Zamil_Khurais/zamil_khurais_04_1344x661.jpg", alt: "The Khurais camp operational at dusk, 90 days after mobilization" },
       story: {
         context: "A complete living camp for Zamil Operations and Maintenance at Khurais: site offices, accommodation blocks, kitchen and sanitary units in a remote desert setting.",
@@ -1772,6 +1822,7 @@ window.SITE_DATA = {
       year: "2021",
       meta: [["Location", "Shemaisi, Jeddah"], ["Program", "45 days"], ["Facility", "Site offices and waiting area"]],
       card: "Site offices and a public waiting area for the water utility, delivered in 45 days.",
+      film: { src: "media/makkah-showreel.mp4", poster: "assets/img/film/projects/makkah_poster.jpg", label: "from site photographs, 21 seconds", vertical: true },
       hero: { src: "assets/img/10_Makkah_Water/makkah_water_03_1344x663.jpg", alt: "Site offices completed for the water utility at Shemaisi and handed over inside the 45 day program" },
       story: {
         context: "Site offices and a waiting area for Makkah Water at Shemaisi in Jeddah, serving a utility that receives the public daily, so the brief covered staff working space and a proper waiting area in one facility.",
@@ -1794,6 +1845,7 @@ window.SITE_DATA = {
       year: "2022",
       meta: [["Location", "Duba"], ["Scope", "1,000 sqm"], ["Program", "45 days"], ["Type", "Renovation"]],
       card: "A 1,000 sqm renovation of program offices at Duba, delivered in 45 days.",
+      film: { src: "media/tanmiah-showreel.mp4", poster: "assets/img/film/projects/tanmiah_poster.jpg", label: "from site photographs, 21 seconds", vertical: true },
       hero: { src: "assets/img/11_Tanmiah_Duba/tanmiah_duba_03_677x634.jpg", alt: "The renovated program offices at Duba completed and released to the client on the 45 day program" },
       story: {
         context: "A 1,000 sqm renovation of site offices at Duba for the National Program for Community Development. Renovation carries a constraint a new build does not: the existing structure sets the limits, and every change has to be resolved against what is already standing.",
@@ -1817,6 +1869,7 @@ window.SITE_DATA = {
       year: "2020",
       meta: [["Location", "Umluj"], ["Scope", "500 sqm"], ["Program", "45 days"], ["Specification", "Fire rated laboratory"]],
       card: "A fire rated chemical laboratory and offices on the Red Sea coast, 500 sqm in 45 days.",
+      ba: { before: "assets/img/12_RedSea_Umluj/umluj_frames_on_bases.jpg", after: "assets/img/12_RedSea_Umluj/umluj_cladding_closed.jpg", cap: "Frames on their bases, then the block closed", pos: ["60% 50%", "50% 50%"], lab: ["Before", "After"] },
       hero: { src: "assets/img/12_RedSea_Umluj/redsea_umluj_03_1344x663.jpg", alt: "The Umluj site offices completed and occupied inside the 45 day program" },
       story: {
         context: "A chemical laboratory and site offices at Umluj for the Red Sea Project through ACES. The laboratory carried a fire rated specification, and the coastal location put every delivery on a long haul from the supply base.",
@@ -1852,6 +1905,7 @@ window.SITE_DATA = {
       year: "2019",
       meta: [["Location", "Hamdaniyah, Jeddah"], ["Program", "45 days"], ["Facility", "Site offices and masjid"]],
       card: "Site offices and a masjid for a Ministry of Housing program, delivered in 45 days.",
+      film: { src: "media/jowhara-showreel.mp4", poster: "assets/img/film/projects/jowhara_poster.jpg", label: "from site photographs, 21 seconds", vertical: true },
       hero: { src: "assets/img/13_Jowhara_Masjid/jowhara_masjid_02_1344x663.jpg", alt: "The Jowhara site office block erected and closed in on the Ministry of Housing program at Hamdaniyah, inside the 45 day schedule" },
       story: {
         context: "Site offices and a masjid for the Jowhara project at Hamdaniyah in Jeddah, delivered for the Ministry of Housing. A government program brings its own approval and documentation regime alongside the build.",
@@ -1874,6 +1928,7 @@ window.SITE_DATA = {
       year: "2022",
       meta: [["Location", "Umluj, Red Sea"], ["Program", "45 days"], ["Facility", "Double story site offices"]],
       card: "Double story site offices on the Red Sea coast, delivered in 45 days.",
+      film: { src: "media/unitedpower-showreel.mp4", poster: "assets/img/film/projects/unitedpower_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
       hero: { src: "assets/img/14_United_Power/united_power_07_764x634.jpg", alt: "The completed double story office block at Umluj, delivered and secured for handover inside the 45 day program" },
       story: {
         context: "Double story site offices for United Power at Umluj on the Red Sea. Building upward rather than outward suited a constrained plot, and it put structure, access and services into one sequence.",
@@ -1899,6 +1954,7 @@ window.SITE_DATA = {
       year: "2023",
       meta: [["Location", "King Abdulaziz International Airport, Jeddah"], ["Program", "60 days"], ["Facility", "Project offices, dining hall and toilet cabins"]],
       card: "Offices, a dining hall and toilet cabins for the project teams at Jeddah's airport, delivered in 60 days.",
+      film: { src: "media/crcc-showreel.mp4", poster: "assets/img/film/projects/crcc_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
       hero: { src: "assets/img/15_CRCC_Airport/crcc_office_block.jpg", alt: "The completed office block at King Abdulaziz International Airport in Jeddah" },
       story: {
         context: "Site facilities for China Railway 18th Bureau Group at King Abdulaziz International Airport: project management offices, an engineering office, a contractor office, a dining hall and toilet cabins.",
@@ -1929,6 +1985,7 @@ window.SITE_DATA = {
       year: "2023 to 2024",
       meta: [["Location", "King Abdullah Economic City, Rabigh"], ["Program", "45 days"], ["Facility", "Steel hangar with zinc cladding"]],
       card: "A steel hangar for a contractor at King Abdullah Economic City, delivered in 45 days.",
+      film: { src: "media/sembol-showreel.mp4", poster: "assets/img/film/projects/sembol_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
       hero: { src: "assets/img/16_SEMBOL_KAEC/sembol_insulated_hall.jpg", alt: "Inside the insulated steel hangar at King Abdullah Economic City, with its lighting running" },
       story: {
         context: "A steel hangar for SEMBOL Construction at King Abdullah Economic City in Rabigh.",
@@ -1954,6 +2011,8 @@ window.SITE_DATA = {
       year: "2024",
       meta: [["Location", "Qiddiya, Riyadh"], ["Program", "30 days"], ["Facility", "Site offices"], ["Specification", "Fire resistant board with zinc cladding"]],
       card: "Site offices for a foundation contractor at Qiddiya, delivered in 30 days.",
+      film: { src: "media/bauer-showreel.mp4", poster: "assets/img/film/projects/bauer_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
+      ba: { before: "assets/img/17_Bauer_Qiddiya/bauer_frame_raised.jpg", after: "assets/img/17_Bauer_Qiddiya/bauer_cladding_complete.jpg", cap: "The steel frame, then the block after cladding", pos: ["60% 50%", "40% 55%"], lab: ["Before", "After"] },
       hero: { src: "assets/img/17_Bauer_Qiddiya/bauer_offices_sunset.jpg", alt: "The completed site offices at Qiddiya, Riyadh" },
       story: {
         context: "Site offices for Saudi Bauer Foundation Contractors at Qiddiya, one of the giga projects in Riyadh.",
@@ -1982,6 +2041,7 @@ window.SITE_DATA = {
       year: "2024",
       meta: [["Location", "Amaala, Red Sea"], ["Program", "30 days"], ["Facility", "Site offices"], ["Specification", "Fire resistant board on a steel frame"]],
       card: "Site offices for a contractor's team at Amaala on the Red Sea, delivered in 30 days.",
+      film: { src: "media/amaala-showreel.mp4", poster: "assets/img/film/projects/amaala_poster.jpg", label: "from site photographs, 31 seconds", vertical: true },
       hero: { src: "assets/img/18_Amaala_AlSayed/amaala_meeting_room.jpg", alt: "The main meeting room of the completed site offices at Amaala" },
       story: {
         context: "Site offices for Al Sayed Contracting Co at Amaala, a giga project on the Red Sea coast.",
@@ -2009,7 +2069,7 @@ window.SITE_DATA = {
     intro: "Design, fabrication, transport, supply and installation of prefabricated buildings, steel structures and MEP infrastructure, plus supply of industrial materials, power generators and tanks. From scope definition to handover: no handoff gaps between the commercial side and the field.",
     duties: "Carried functional responsibility across site execution, procurement, sales, logistics, quality control, planning and collections.",
     sectors: ["Energy", "Water", "Healthcare", "Defense", "Research", "Government housing", "Giga projects", "Ports and marine"],
-    footnote: "The seven selected projects total 7,431 sqm of delivered facility space.",
+    footnote: "The seven selected projects total 7,431 sqm of delivered facility space. The 97 percent on time and on budget figure is Ahmad's own calculation from his project records.",
   },
 
   education: [
@@ -2087,7 +2147,7 @@ window.SITE_DATA = {
         facts: [
           { label: "Building", text: "The code is written by AI coding agents from recorded decisions, and tests run before a round is accepted." },
           { label: "Reading and answering", text: "A model reads company websites to describe what each company does, and Ask Eyar takes a request in plain words and points to the companies that fit it." },
-          { label: "The film", text: "The film above was made the same way: scenes built in code, a villa modelled in 513 pieces, and the score and sound effects generated by AI." },
+          { label: "The film", text: "The film above was made the same way: scenes built in code, a villa modeled in 513 pieces, and the score and sound effects generated by AI." },
         ],
         outcomes: {
           label: "Expected outcomes with Eyar",
@@ -2130,7 +2190,7 @@ window.SITE_DATA = {
           ok: "Done in {s} s, recorded",
           refused: "Blocked at checkpoint {n}: {why}",
           waiting: "Waiting for your OK",
-          cancelled: "Cancelled, nothing happened",
+          cancelled: "Canceled, nothing happened",
           stopOff: "Can't start: Stop all is on",
           stopWhy: "Stop all is on",
           reqLog: "Started",
@@ -2447,6 +2507,14 @@ window.SITE_DATA = {
           '"><video controls preload="none" playsinline poster="' +
           p.film.poster + '"><source src="' + p.film.src + '" type="video/mp4">' +
           '</video></div>'
+        : "") +
+      (p.doc
+        ? '<p class="sheet-label"><b>Site documentary</b> ' + esc(p.doc.label) + "</p>" +
+          '<div class="film film-tall"><video controls preload="none" playsinline poster="' + p.doc.poster + '"><source src="' + p.doc.src + '" type="video/mp4"></video></div>'
+        : "") +
+      (p.ba
+        ? '<p class="sheet-label"><b>Before and after</b> drag the line</p>' +
+          '<figure class="ba-fig"><div class="ba" dir="ltr"><img src="' + p.ba.before + '" alt="' + p.ba.lab[0] + '" style="object-position:' + p.ba.pos[0] + '"><img class="ba-top" src="' + p.ba.after + '" alt="' + p.ba.lab[1] + '" style="object-position:' + p.ba.pos[1] + '"><i class="ba-line"></i><b class="ba-l">' + p.ba.lab[0] + '</b><b class="ba-r">' + p.ba.lab[1] + '</b><input type="range" min="0" max="100" value="50" aria-label="Before and after: ' + esc(p.ba.cap) + '"></div><figcaption>' + esc(p.ba.cap) + "</figcaption></figure>"
         : "") +
       '<p class="sheet-label gallery-label"><b>Site record</b> photographs</p>' +
       '<div class="gallery-wrap">' +
@@ -3278,6 +3346,12 @@ window.SITE_DATA = {
   /* fallback if load already fired or is slow */
   setTimeout(onLoaded, 600);
 })();
+
+/* before and after: one listener for every slider, the picture follows the range input */
+document.addEventListener("input", function (e) {
+  var box = e.target.closest && e.target.closest(".ba");
+  if (box) box.style.setProperty("--at", e.target.value + "%");
+});
 
 </script>
 <!-- ARTIFACT-BODY-END -->
