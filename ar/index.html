@@ -32,14 +32,10 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-700-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-400-normal.woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "أحمد الأحمدي", "alternateName": "Ahmad Al-Ahmadi", "jobTitle": "مدير مشاريع وعمليات", "url": "https://a-alahmadi.github.io/ar/", "image": "https://a-alahmadi.github.io/media/og-card.png", "address": {"@type": "PostalAddress", "addressLocality": "الرياض", "addressCountry": "SA"}, "knowsLanguage": ["ar", "en"], "sameAs": ["https://www.linkedin.com/in/ahmadalahmadi0"]}</script>
-<script>document.documentElement.className += " js";</script>
+<script>
+document.documentElement.className += " js";
+</script>
 <style>
-/* Ahmad Al-Ahmadi portfolio, Arabic page. Same tokens and components as the English
-   04_Site/styles.css, rewritten with logical properties so the layout mirrors, and tuned
-   for Arabic type: no letter spacing anywhere on Arabic, no uppercasing, looser leading.
-   Colours live in :root only. v5: the engineering sheet on paper, in the identity of the CV
-   approved on 8 December 2026. It replaced the dark sheet of 7 August 2026 on Ahmad's word. */
-
 :root {
   --bg-0: #ffffff;
   --bg-1: #f6f8fa;
@@ -49,10 +45,6 @@
   --text-1: #101822;
   --text-2: #5b6a7d;
   --text-body: #33415a;
-  /* amber in three strengths. --accent is the one for small text: 4.65 to 1 on --bg-2, the
-     darkest ground of the page. --accent-deep is the CV's own amber, for large type and thin
-     marks. --accent-fill is the bright amber and is for fills only: the circle behind the
-     figure, the slash, the solid button and the progress line. */
   --accent: #946118;
   --accent-deep: #b87a1e;
   --accent-fill: #f2a33c;
@@ -60,17 +52,12 @@
   --accent-ink: #14100a;
   --tint: #fdf7ec;
   --head-h: 88px;
-  /* the Arabic face carries Arabic letters and the space only (unicode-range below), so Latin
-     names, digits and Latin punctuation fall through to the system stack the English page uses.
-     The monospace voice of the English labels is kept where it can live in Arabic: on figures
-     and sheet codes (.fig and .code). Arabic words have no monospace form worth reading. */
   --font-ui: "IBM Plex Sans Arabic", system-ui, "Segoe UI", -apple-system, "Helvetica Neue", sans-serif;
   --font-data: var(--font-ui);
   --font-latin-data: "Cascadia Code", Consolas, ui-monospace, "SF Mono", monospace;
   --wrap: 1180px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 @font-face {
   font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("assets/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
@@ -86,11 +73,8 @@
   src: url("assets/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
   unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 html, body {
   background: var(--bg-0);
   color: var(--text-1);
@@ -100,12 +84,8 @@ html, body {
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
-
 ::selection { background: var(--accent-fill); color: var(--text-1); }
-
 img { max-width: 100%; display: block; }
-
-/* image protection, as on the English page: no long-press save sheet, no drag-out */
 img {
   -webkit-user-drag: none;
   user-select: none;
@@ -115,33 +95,20 @@ img {
 .card-img img, .case-hero-img img, .gallery img, .portrait img, .mq-item img, .card-logo {
   pointer-events: none;
 }
-
 a { color: var(--text-1); text-decoration: none; }
-
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-
-/* a Latin run inside Arabic text: sheet codes, years, numbers, phone, email.
-   dir="ltr" in the markup keeps signs and groups in order; this class restores
-   the drawing-annotation voice for codes and figures */
 .ltr { direction: ltr; unicode-bidi: isolate; }
 .nowrap { white-space: nowrap; }
 .code { font-family: var(--font-latin-data); letter-spacing: 0.12em; }
-/* a figure inside an Arabic label: the drawing-annotation numerals of the English page */
 .fig { font-family: var(--font-latin-data); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; font-size: 0.96em; }
-/* a long Latin name in brackets moves to the next line whole instead of splitting across two */
 .lat { direction: ltr; unicode-bidi: isolate; display: inline-block; max-width: 100%; text-align: right; }
 sup { font-size: 0.68em; line-height: 0; vertical-align: super; }
 ul.chip-row { list-style: none; }
-/* a sentence of a section title never breaks in its middle */
 .nb { display: inline-block; }
-
-/* ---------- blueprint ground ---------- */
-
 .blueprint {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
@@ -152,37 +119,27 @@ ul.chip-row { list-style: none; }
   mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
 }
-
 .sheet-frame {
   position: fixed; inset: 14px; z-index: 60; pointer-events: none;
   border: 1px solid var(--line);
   opacity: 0.55;
 }
-
 .progress {
   position: fixed; top: 0; inset-inline-start: 0; height: 2px; width: 0;
   background: var(--accent-fill); z-index: 90;
 }
-
-/* ---------- header ---------- */
-
 .site-head {
   position: sticky; top: 0; z-index: 80;
-  /* high transparency while scrolling (10 December 2026, option 3): the shapes of the page show through,
-     the blur keeps the name readable */
   background: color-mix(in srgb, var(--bg-0) 28%, transparent);
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  /* no bottom line: over dark parts of the page it read as a white line (10 December 2026) */
   border-bottom: 0;
 }
-
 .site-head .bar {
   max-width: var(--wrap); margin: 0 auto;
   display: flex; align-items: center; gap: 26px;
   padding: 14px 24px;
 }
-
 .mark {
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; background: transparent; cursor: pointer;
@@ -191,11 +148,9 @@ ul.chip-row { list-style: none; }
 }
 .mark:hover { transform: translateY(-1px); }
 .mark .mark-anim { display: block; }
-
 .nav-toggle {
   display: none; flex-direction: column; justify-content: center; gap: 5px;
   width: 42px; height: 40px; padding: 0 10px;
-  /* no frame (10 December 2026): the three lines alone, as the frame read as white over dark parts */
   background: transparent; border: 0; cursor: pointer;
 }
 .nav-toggle span {
@@ -205,13 +160,9 @@ ul.chip-row { list-style: none; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* the name as the CV sets it, in the way Arabic allows: the family name heavier than the given
-   name, by weight alone. No letter spacing and no capitals: Arabic has neither. The title in amber. */
 .head-name { font-weight: 700; font-size: 16px; line-height: 1.5; white-space: nowrap; }
 .head-name .n1 { font-weight: 400; }
 .head-name small { display: block; font-weight: 400; color: var(--accent); font-size: 12.5px; line-height: 1.5; }
-
 .site-nav { display: flex; align-items: center; gap: 22px; margin-inline-start: auto; }
 .site-nav a {
   font-family: var(--font-data); font-size: 14.5px; font-weight: 400; line-height: 1.5;
@@ -220,15 +171,11 @@ ul.chip-row { list-style: none; }
 }
 .site-nav a:hover { color: var(--accent); }
 .site-nav .nav-cv { display: none; }
-/* the link to the English page is English text: it keeps the English page's own label voice */
 .site-nav .nav-lang {
   font-family: var(--font-latin-data); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
   border: 1px solid var(--line); padding: 5px 9px; color: var(--text-1);
 }
 .site-nav .nav-lang:hover { border-color: var(--accent-deep); color: var(--accent); }
-
-/* ---------- buttons ---------- */
-
 .btn {
   display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
   font-family: var(--font-data); font-size: 14.5px; line-height: 1.5;
@@ -242,16 +189,10 @@ ul.chip-row { list-style: none; }
 .btn-solid { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 .btn-solid:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
 .btn-small { padding: 8px 16px; font-size: 13px; }
-
-/* ---------- layout primitives ---------- */
-
 main { position: relative; z-index: 1; }
-
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-
 section { padding: 108px 0; scroll-margin-top: var(--head-h); }
 section + section { border-top: 1px solid var(--line-soft); }
-
 .sheet-label {
   display: flex; align-items: center; gap: 14px;
   font-family: var(--font-data); font-size: 14.5px; font-weight: 400; line-height: 1.6;
@@ -261,46 +202,30 @@ section + section { border-top: 1px solid var(--line-soft); }
   content: ""; width: 26px; height: 1px; background: var(--accent-deep); flex: none;
 }
 .sheet-label b { color: var(--accent); font-weight: 600; }
-
 h2.section-title {
   font-size: clamp(28px, 4.2vw, 44px); font-weight: 700;
   line-height: 1.4; text-wrap: balance; max-width: 22ch; margin-bottom: 18px;
 }
-
 .section-sub { color: var(--text-body); max-width: 62ch; }
-
-/* ---------- reveal motion: only when the script is running ---------- */
-
 .js [data-reveal] {
   opacity: 0; transform: translateY(26px);
   transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out);
   transition-delay: calc(var(--d, 0) * 70ms);
 }
 .js [data-reveal].in { opacity: 1; transform: none; }
-
-/* ---------- hero ---------- */
-
-/* the diagonal band behind the first sheet is the CV's, in the same tint. It leans the other
-   way here because the page is mirrored: the figure stands on the left. */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 88px 0 84px; }
 .hero::before {
   content: ""; position: absolute; z-index: -1; left: -20%; right: -20%; top: 46%; height: 210px;
   background: var(--tint); transform: rotate(24deg); pointer-events: none;
 }
-
 .hero-grid {
   display: grid; grid-template-columns: 1.25fr 0.75fr;
   gap: 64px; align-items: center;
 }
-
 .eyebrow {
   font-family: var(--font-data); font-size: 14.5px; font-weight: 600; line-height: 1.6;
   color: var(--accent); margin-bottom: 22px;
 }
-
-/* three lines, as designed. The size is the largest at which the longest line still holds
-   on one row of the text column (the line measures about 12.3 em in this face), and the
-   leading is opened up because Arabic carries dots above and below the line */
 .hero h1 {
   font-size: clamp(30px, calc((min(100vw, 1228px) - 112px) * 0.625 / 12.6), 53px);
   font-weight: 700; line-height: 1.34;
@@ -317,37 +242,24 @@ h2.section-title {
 .js .hero.loaded h1 .line > span { transform: none; }
 .hero h1 .line:nth-child(2) > span { transition-delay: 90ms; }
 .hero h1 .line:nth-child(3) > span { transition-delay: 180ms; }
-/* large type: the CV's amber clears the 3 to 1 bar for large text (3.6 to 1 on white) */
 .hero h1 em { font-style: normal; color: var(--accent-deep); }
-
 .hero-sub {
   color: var(--text-body); max-width: 58ch; margin: 26px 0 36px;
   font-size: 17.5px;
 }
-
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
-
-/* the figure cut out of its backdrop inside the amber circle, in the CV's own proportions
-   (290 by 312). height: auto lets the ratio apply; without it the height attribute wins */
 .portrait { position: relative; justify-self: end; width: min(380px, 100%); }
 .portrait img { width: 100%; height: auto; aspect-ratio: 290 / 312; object-fit: contain; }
-
 .portrait .dim {
   display: flex; justify-content: center; align-items: center; margin-top: 14px;
   font-family: var(--font-data); font-size: 12.5px; line-height: 1.6;
   color: var(--text-2);
 }
-/* the amber slash between the two notes, drawn and not typed, as on the CV */
 .portrait .dim span + span::before {
   content: ""; display: inline-block; width: 2px; height: 12px; margin: 0 14px -1px;
   background: var(--accent-fill); transform: skewX(-20deg);
 }
-
-/* ---------- proof ---------- */
-
 .proof { padding: 72px 0 0; border-top: 1px solid var(--line-soft); }
-
-/* the four figures as the CV sets them: plain tiles between two hairlines, the numbers in ink */
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -359,18 +271,15 @@ h2.section-title {
   letter-spacing: -0.02em; line-height: 1.1;
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
 }
-/* the unit is Arabic: its own face, no spacing, and small beside the figure */
 .stat .num .unit {
   font-family: var(--font-ui); font-size: 0.42em; font-weight: 600; letter-spacing: 0; line-height: 1.5;
 }
 .stat .lbl { color: var(--text-2); font-size: 14.5px; line-height: 1.6; margin-top: 8px; }
-
 .marquee {
   margin-top: 56px; overflow: hidden; border-top: 1px solid var(--line-soft);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-/* the track starts at the right edge and runs off to the left, so the loop moves right */
 .marquee-track {
   display: inline-flex; align-items: center; white-space: nowrap;
   padding: 16px 0; animation: marquee 130s linear infinite;
@@ -390,13 +299,9 @@ h2.section-title {
   background: var(--accent); opacity: 0.7; transform: rotate(45deg);
 }
 @keyframes marquee { to { transform: translateX(50%); } }
-
-/* ---------- projects ---------- */
-
 .projects-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px;
 }
-
 .more-wrap { display: flex; justify-content: center; margin-top: 42px; }
 .more-btn { position: relative; padding-inline-end: 48px; }
 .more-btn::before, .more-btn::after {
@@ -416,9 +321,6 @@ h2.section-title {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-
-/* the card is an article with a real heading. The button inside the heading is stretched
-   over the whole card, so the card is one click target and the title is still a heading */
 .card {
   position: relative;
   background: var(--bg-1); border: 1px solid var(--line-soft);
@@ -432,7 +334,6 @@ h2.section-title {
   box-shadow: 0 22px 44px -18px rgba(16, 24, 34, 0.22);
 }
 .card:focus-within { border-color: var(--accent); }
-
 .card-img { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
 .card-img img {
   width: 100%; height: 100%; object-fit: cover;
@@ -446,7 +347,6 @@ h2.section-title {
   border: 1px solid var(--line); color: var(--accent);
   padding: 3px 8px;
 }
-
 .card-logos {
   display: flex; align-items: center; gap: 14px;
   height: 58px; padding: 0 20px;
@@ -459,7 +359,6 @@ h2.section-title {
   text-transform: uppercase; color: var(--text-1);
 }
 .card-clientmark.ar { font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; }
-/* the company's own lockup: the Arabic line above the English one */
 .card-lockup {
   display: flex; flex-direction: column; justify-content: center; gap: 2px;
   min-width: 0; color: var(--text-2);
@@ -469,7 +368,6 @@ h2.section-title {
 }
 .card-lockup b { font-size: 12.5px; text-align: start; }
 .card-lockup i { font-size: 10.5px; font-family: system-ui, "Segoe UI", sans-serif; text-align: end; }
-
 .card-body { padding: 18px 20px 22px; flex: 1; display: flex; flex-direction: column; }
 .card-body h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
 .card-btn {
@@ -483,7 +381,6 @@ h2.section-title {
   font-family: var(--font-data); font-size: 13px; line-height: 1.6;
   color: var(--text-2); margin: 5px 0 9px;
 }
-/* a card without a logo has no client line, so the text keeps its own gap */
 .card-body h3 + p { margin-top: 9px; }
 .card-body p { color: var(--text-body); font-size: 15px; line-height: 1.75; }
 .card-body .open {
@@ -492,36 +389,29 @@ h2.section-title {
   font-family: var(--font-data); font-size: 13.5px; font-weight: 600; line-height: 1.5;
   color: var(--accent);
 }
-/* a drawn arrow that points the way the text reads */
 .card-body .open::after {
   content: ""; width: 14px; height: 9px; flex: none; background: currentColor;
   clip-path: polygon(0 50%, 38% 0, 38% 38%, 100% 38%, 100% 62%, 38% 62%, 38% 100%);
   transition: transform 250ms var(--ease-out);
 }
 .card:hover .open::after { transform: translateX(-5px); }
-
-/* ---------- case overlay ---------- */
-
 .case {
   position: fixed; inset: 0; z-index: 100; overflow-y: auto; overflow-x: hidden;
   background: transparent;
   opacity: 0; pointer-events: none;
   transition: opacity 380ms var(--ease-out);
 }
-/* opaque: on paper a veil lets the page's dark type show through the case */
 .case::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
   background: var(--bg-0);
 }
 .case.open { opacity: 1; pointer-events: auto; }
-
 .case-inner {
   max-width: 980px; margin: 0 auto; padding: 84px 24px 96px;
   transform: translateY(34px); opacity: 0;
   transition: transform 480ms var(--ease-out) 60ms, opacity 480ms var(--ease-out) 60ms;
 }
 .case.open .case-inner { transform: none; opacity: 1; }
-
 .case-close {
   position: fixed; top: 26px; inset-inline-end: 30px; z-index: 110;
   width: 46px; height: 46px; border: 1px solid var(--line);
@@ -530,7 +420,6 @@ h2.section-title {
   cursor: pointer; transition: border-color 200ms, color 200ms;
 }
 .case-close:hover { border-color: var(--accent); color: var(--accent); }
-
 .case-head .client {
   font-family: var(--font-data); font-size: 14px; font-weight: 600; line-height: 1.6;
   color: var(--accent); margin-bottom: 10px;
@@ -539,7 +428,6 @@ h2.section-title {
   font-size: clamp(28px, 4.6vw, 46px); font-weight: 700;
   line-height: 1.4; text-wrap: balance;
 }
-
 .case-meta {
   display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 22px 0 36px;
   padding: 14px 0; border-block: 1px solid var(--line-soft);
@@ -549,10 +437,8 @@ h2.section-title {
 .case-meta .k::after { content: ":"; }
 .case-meta .v { color: var(--text-1); }
 .case-meta dt, .case-meta dd { display: inline; }
-
 .case-hero-img { border: 1px solid var(--line-soft); margin-bottom: 44px; }
 .case-hero-img img { width: 100%; height: auto; max-height: 520px; object-fit: cover; }
-
 .case-story { display: grid; gap: 24px; margin-bottom: 52px; }
 .note { display: grid; grid-template-columns: 118px 1fr; gap: 20px; }
 .note .tag {
@@ -561,9 +447,7 @@ h2.section-title {
 }
 .note p { color: var(--text-1); max-width: 68ch; }
 .note.result p { color: var(--accent); font-weight: 600; }
-
 .gallery-label { margin-bottom: 20px; }
-
 .film {
   margin: 0 0 30px;
   border: 1px solid var(--line);
@@ -582,9 +466,7 @@ h2.section-title {
   margin-inline: auto;
 }
 .film-tall video { aspect-ratio: 9 / 16; }
-
 .gallery-wrap { position: relative; }
-
 .gallery {
   display: flex; gap: 16px; overflow-x: auto;
   scroll-snap-type: x mandatory; padding-bottom: 14px;
@@ -596,14 +478,11 @@ h2.section-title {
   height: 340px; width: auto; max-width: 84vw;
   object-fit: cover; border: 1px solid var(--line-soft);
 }
-/* the caption takes its photo's own width (at most 520px); no floor, which ran
-   captions under the next photo on iPhone (10 December 2026) */
 .gallery figcaption {
   font-size: 14px; color: var(--text-2); margin-top: 9px; line-height: 1.7;
   width: 0; min-width: min(100%, 520px);
   text-wrap: balance;
 }
-
 .gnav {
   position: absolute; top: 146px; z-index: 5;
   width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
@@ -618,7 +497,6 @@ h2.section-title {
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   border-color: var(--accent); color: var(--accent); transform: scale(1.06);
 }
-/* arrows are drawn, so they need no font and always point the way they move */
 .gnav::before, .arr {
   content: ""; display: inline-block; width: 20px; height: 12px; flex: none; background: currentColor;
   clip-path: polygon(0 50%, 34% 0, 34% 40%, 100% 40%, 100% 60%, 34% 60%, 34% 100%);
@@ -628,21 +506,15 @@ h2.section-title {
 .gnav.prev { inset-inline-start: -49px; }
 .gnav.next { inset-inline-end: -49px; }
 .gnav[disabled] { opacity: 0.15; pointer-events: none; }
-
 @media (max-width: 1029px) {
   .gnav.prev { inset-inline-start: -24px; }
   .gnav.next { inset-inline-end: -24px; }
 }
-
 .case-nav {
   display: flex; justify-content: space-between; gap: 16px; margin-top: 54px;
   padding-top: 26px; border-top: 1px solid var(--line-soft);
 }
-
-/* ---------- experience ---------- */
-
 .exp-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-top: 14px; }
-
 .exp-role h3 { font-size: 25px; font-weight: 700; line-height: 1.4; }
 .exp-role .org { color: var(--text-2); margin-top: 6px; }
 .exp-role .org-loc { display: block; }
@@ -650,29 +522,22 @@ h2.section-title {
   font-family: var(--font-data); font-size: 14px; font-weight: 600; line-height: 1.6;
   color: var(--accent); margin-top: 14px;
 }
-
 .exp-detail p { color: var(--text-body); max-width: 62ch; }
 .exp-detail .exp-duties { margin-top: 16px; }
-
 .chip-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .chip {
   font-size: 14px; line-height: 1.6; color: var(--text-2); border: 1px solid var(--line-soft);
   background: var(--bg-1); padding: 5px 13px; border-radius: 5px;
 }
 .chip-row.sectors .chip { color: var(--text-1); border-color: var(--line); }
-
 .exp-foot {
   font-family: var(--font-data); font-size: 13.5px; line-height: 1.8; color: var(--text-2);
   margin-top: 30px; padding-top: 18px;
   border-top: 1px dashed var(--line);
 }
-
-/* ---------- credentials ---------- */
-
 .edu-grid, .cert-grid { display: grid; gap: 18px; margin-top: 8px; }
 .edu-grid { grid-template-columns: repeat(2, 1fr); margin-bottom: 34px; }
 .cert-grid { grid-template-columns: repeat(3, 1fr); }
-
 .cred {
   background: var(--bg-1); border: 1px solid var(--line-soft); border-radius: 8px;
   padding: 20px 22px 20px; display: flex; flex-direction: column; gap: 6px;
@@ -685,29 +550,16 @@ h2.section-title {
 .cred h3 { font-size: 16.5px; font-weight: 700; line-height: 1.6; }
 .cred .org { color: var(--text-2); font-size: 14px; line-height: 1.7; }
 .cred .detail { font-family: var(--font-data); font-size: 13px; line-height: 1.6; color: var(--text-2); margin-top: auto; padding-top: 4px; }
-
-/* ---------- skills ---------- */
-
 .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 56px; margin-top: 10px; }
 .skill-group h3 {
   font-family: var(--font-data); font-size: 15px; font-weight: 600; line-height: 1.6;
   color: var(--accent); margin-bottom: 14px;
 }
 .skill-group .chip-row { margin-top: 0; }
-
-/* ---------- AI ---------- */
-
 .ai-lead { font-size: clamp(19px, 2.3vw, 25px); font-weight: 600; max-width: 46ch; line-height: 1.7; text-wrap: balance; }
-
-/* ---------- contact ---------- */
-
 .contact { text-align: start; }
 .contact h2.section-title { max-width: 26ch; }
-
 .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 40px 0 30px; }
-
-/* ---------- footer ---------- */
-
 footer {
   border-top: 1px solid var(--line-soft); padding: 26px 0 34px;
   position: relative; z-index: 1;
@@ -725,9 +577,6 @@ footer .wrap > span:first-child::before {
   background: url("https://a-alahmadi.github.io/media/mark-192.png") center / contain no-repeat;
   opacity: 0.9;
 }
-
-/* ---------- responsive ---------- */
-
 @media (max-width: 1023px) {
   .projects-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -755,7 +604,6 @@ footer .wrap > span:first-child::before {
   .site-nav .nav-lang { border: 0; border-top: 1px solid var(--line-soft); padding: 16px 20px; font-size: 13px; text-align: start; }
   .head-name { margin-inline-end: auto; }
 }
-
 @media (max-width: 719px) {
   section { padding: 72px 0; }
   .site-head .bar { gap: 12px; padding: 12px 16px; }
@@ -785,9 +633,6 @@ footer .wrap > span:first-child::before {
   .nav-toggle { width: 44px; height: 44px; }
   .hero-cta .btn { min-height: 46px; }
 }
-
-/* ---------- reduced motion ---------- */
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
@@ -798,11 +643,6 @@ footer .wrap > span:first-child::before {
   .more-grid.open { animation: none; }
   .case, .case-inner { transition: none; }
 }
-
-/* ---------- AI: the work samples (v7) ----------
-   Ported from the English styles.css of preview_v4 (apply_ai_section_v2.py and apply_sample_room_v2.py). The layout runs
-   right to left with logical properties; positions along the control room's track use the right edge, so a task travels
-   from the right as the text reads. No letter spacing and no uppercase on any Arabic text; figures stay left to right. */
 .ai-samples { display: grid; gap: 24px; margin-top: 44px; }
 .sample { --pad: 38px; background: var(--bg-0); border: 1px solid var(--line); border-radius: 8px; padding: 30px var(--pad) 28px; }
 .sample-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -819,10 +659,7 @@ footer .wrap > span:first-child::before {
   margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--text-2);
 }
 .sample-foot .role { color: var(--text-body); max-width: 74ch; }
-/* the page as written by the build, before the script draws the samples */
 .sample-static .sample-intro { margin-top: 18px; }
-
-/* Eyar. The film, the tag and the karat colours are Eyar's own. */
 .sample-eyar { --ey-ink: #1F2420; --ey-ink-2: #2B322D; --ey-gold: #C9A43A; --ey-paper: #EDE8DA; }
 .ey-stage { margin: 26px calc(var(--pad) * -1) 0; background: var(--ey-ink); }
 .sample-eyar .ey-film { position: relative; margin: 0; border: 0; background: var(--ey-ink); }
@@ -836,7 +673,6 @@ footer .wrap > span:first-child::before {
   position: relative; flex: none; width: 84px; height: 84px; border-radius: 50%; background: var(--accent-fill);
   box-shadow: 0 10px 32px rgba(16, 24, 34, 0.42); transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* the play mark points the way a film plays, the same in both languages */
 .ey-play-ico::after {
   content: ""; position: absolute; left: 34px; top: 26px;
   border-left: 26px solid var(--accent-ink); border-top: 16px solid transparent; border-bottom: 16px solid transparent;
@@ -858,7 +694,6 @@ footer .wrap > span:first-child::before {
 .ey-chap:focus-visible { outline-offset: -4px; }
 .ey-chap[aria-current="true"] { background: var(--ey-ink-2); box-shadow: inset 0 3px 0 var(--ey-gold); }
 .ey-chap-t { font-family: var(--font-latin-data); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--ey-gold); }
-
 .ey-figs {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin-top: 32px; padding: 26px 0 24px;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -868,7 +703,6 @@ footer .wrap > span:first-child::before {
   font-size: clamp(34px, 4.4vw, 60px); font-weight: 700; line-height: 1.15; color: var(--text-1);
 }
 .ey-fig span { display: block; margin-top: 6px; max-width: 30ch; font-size: 14px; line-height: 1.7; color: var(--text-2); }
-
 .ey-try { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 36px; }
 .ey-try h4 { margin-bottom: 12px; }
 .ey-checks { list-style: none; display: grid; gap: 10px; }
@@ -884,7 +718,6 @@ footer .wrap > span:first-child::before {
   position: relative; width: 46px; height: 26px; margin-top: 3px; border-radius: 999px;
   background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 200ms;
 }
-/* the knob starts at the right and moves left when the check is on, as a switch does in a right to left page */
 .ey-knob {
   position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
   box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(16, 24, 34, 0.18);
@@ -895,7 +728,6 @@ footer .wrap > span:first-child::before {
 .ey-sw-text b { display: block; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--text-1); }
 .ey-sw-text span { display: block; margin-top: 1px; font-size: 14.5px; line-height: 1.7; color: var(--text-body); }
 .ey-note { margin-top: 14px; max-width: 56ch; font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
-
 .ey-read { text-align: center; }
 .ey-hang { position: relative; width: 240px; margin: 0 auto; padding-top: 34px; }
 .ey-hang::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 54px; margin-left: -1px; background: var(--line); }
@@ -909,10 +741,9 @@ footer .wrap > span:first-child::before {
   display: block; margin: 0 0 14px; font-family: var(--font-ui); font-variant-numeric: tabular-nums;
   font-size: 112px; font-weight: 700; line-height: 1.1; color: var(--ey-n); transition: color 260ms;
 }
-.ey-tag-dots { display: flex; justify-content: center; gap: 32px; } /* Arabic: wider than English so the two-line labels keep a clear gap */
+.ey-tag-dots { display: flex; justify-content: center; gap: 32px; }
 .ey-tag-dots i { position: relative; width: 30px; height: 30px; border-radius: 50%; background: #4A504B; transition: background-color 220ms; }
 .ey-tag-dots i.on { background: var(--ey-gold); }
-/* the Arabic names of the checks are longer than the English ones: each may take two short lines under its dot */
 .ey-tag-dots em { position: absolute; left: 50%; top: 34px; width: 58px; transform: translateX(-50%); font-style: normal; font-size: 11.5px; line-height: 1.3; text-align: center; white-space: normal; color: #B9B5A8; }
 .ey-tag.swing { animation: ey-swing 780ms cubic-bezier(0.3, 0.6, 0.3, 1); }
 @keyframes ey-swing { 0% { transform: rotate(0); } 22% { transform: rotate(7deg); } 50% { transform: rotate(-4.5deg); } 76% { transform: rotate(2deg); } 100% { transform: rotate(0); } }
@@ -927,14 +758,10 @@ footer .wrap > span:first-child::before {
 .ey-count { margin-top: 4px; font-size: 15px; color: var(--text-body); }
 .ey-count b { font-weight: 700; color: var(--text-1); }
 .ey-barlabel { margin-top: 2px; font-size: 13px; color: var(--text-2); }
-
 .ey-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 28px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-soft); }
 .ey-facts h4 { grid-column: 1 / -1; margin-bottom: 4px; color: var(--text-2); }
 .ey-facts h5 { margin-bottom: 4px; }
 .ey-facts p { font-size: 15px; line-height: 1.8; color: var(--text-body); }
-
-/* The control room: a dark board across the card. Six checkpoints in one line, read from the right, a token per task,
-   a check-up on top and the health strip and the record below. The page's amber marks every checkpoint. */
 .sample-room { --rg-bg: #10141a; --rg-panel: #19202a; --rg-line: #2a333e; --rg-text: #e8ecf0; --rg-dim: #97a2ad; --rg-ok: #3fb67a; --rg-bad: #e5534b; }
 .rm-mark { display: grid; grid-template-columns: repeat(2, 14px); gap: 5px; flex: none; padding: 6px; border-radius: 8px; background: var(--text-1); }
 .rm-mark i { width: 14px; height: 14px; border-radius: 3px; background: #4a525c; }
@@ -946,7 +773,6 @@ footer .wrap > span:first-child::before {
 .rg-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .rg-name { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
 .rg-beat-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--rg-ok); }
-/* the pulse runs the way the page reads */
 .rg-ecg { width: 120px; height: 24px; transform: scaleX(-1); }
 .rg-ecg path { fill: none; stroke: var(--rg-ok); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 210; stroke-dashoffset: 0; }
 .rg-stage.beat .rg-ecg path { animation: rg-ecg 1.1s ease-out; }
@@ -1052,9 +878,6 @@ footer .wrap > span:first-child::before {
 .rg-gains > div { padding-top: 12px; border-top: 3px solid var(--accent-fill); }
 .rg-gains h5 { margin-bottom: 6px; font-size: 17.5px; font-weight: 700; line-height: 1.5; color: var(--text-1); }
 .rg-gains p { font-size: 15px; line-height: 1.8; color: var(--text-body); }
-
-/* ---------- the CV's selected projects on a map of the Kingdom (v7) ----------
-   The outline is Natural Earth's (public domain). Geography keeps its own left and right; the list mirrors with the page. */
 .sites {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 44px; align-items: center;
   margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line-soft);
@@ -1067,18 +890,14 @@ footer .wrap > span:first-child::before {
 .sites-map .pin.on .halo { opacity: 1; }
 .pin-lbl { position: absolute; transform: translate(14px, -50%); white-space: nowrap; pointer-events: none; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--text-1); transition: color 180ms; }
 .pin-lbl.w { transform: translate(calc(-100% - 14px), -50%); }
-/* Thuwal and Jeddah are about 80 km apart: their labels lean apart, one up and one down, so they never meet on a phone */
 .pin-lbl.w[data-site="thuwal"] { transform: translate(calc(-100% - 14px), -85%); }
 .pin-lbl.w[data-site="jeddah"] { transform: translate(calc(-100% - 14px), -15%); }
-/* the places of the other projects on this page: a lighter dot and a lighter name, so the seven selected ones stay first */
 .sites-map .pin.more circle:not(.halo) { fill: var(--bg-0); stroke: var(--accent-deep); stroke-width: 2px; }
 .pin-lbl.more { font-weight: 500; color: var(--text-2); }
-/* three places close together on the north coast lean apart, so their names never meet on a phone */
 .pin-lbl[data-site="neom"] { transform: translate(14px, -90%); }
 .pin-lbl[data-site="duba"] { transform: translate(12px, -65%); }
 .pin-lbl[data-site="amaala"] { transform: translate(12px, -20%); }
 .pin-lbl[data-site="kaec"] { transform: translate(14px, -62%); }
-/* above its dot, so the name stays off the east coast line */
 .pin-lbl[data-site="khurais"] { transform: translate(-50%, calc(-100% - 7px)); }
 .map-key { position: absolute; left: 0; bottom: 3%; display: grid; gap: 7px; font-size: 12.5px; line-height: 1.2; color: var(--text-1); }
 .map-key span { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -1096,7 +915,6 @@ footer .wrap > span:first-child::before {
 .sites-list .yr { font-size: 13px; font-weight: 600; color: var(--accent-deep); }
 .sites-list .nm { font-size: 15.5px; font-weight: 700; line-height: 1.6; color: var(--text-1); }
 .sites-list .sq { font-size: 13.5px; color: var(--text-1); white-space: nowrap; }
-
 @media (max-width: 1023px) {
   .sample-intro { grid-template-columns: 1fr; }
   .ey-try { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
@@ -1184,13 +1002,9 @@ footer .wrap > span:first-child::before {
   .rg-token, .rg-dot, .rg-stop-track, .rg-stop-track span { transition: none; }
   .sites-map .pin .halo, .pin-lbl, .sites-list a { transition: none; }
 }
-
-/* the portfolio film, after the delivery record: the browser's own controls, and nothing loads before play */
 .reel { padding: 72px 0 0; }
 .reel .sheet-label { margin-bottom: 20px; }
 .reel-film { max-width: 980px; margin: 0; }
-
-/* Expected outcomes inside each AI sample (14 December 2026). */
 .oc { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-soft); }
 .oc > h4 { color: var(--text-2); }
 .oc-used { margin-top: 8px; font-size: 15.5px; line-height: 1.75; color: var(--text-body); }
@@ -1208,17 +1022,12 @@ footer .wrap > span:first-child::before {
 .oc-bar { display: flex; gap: 1px; height: 9px; margin: 5px 0 8px; border-radius: 3px; overflow: hidden; }
 .oc-bar i { display: block; min-width: 3px; }
 @media (max-width: 719px) { .oc-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-
-/* The illustration film above the project cards (21 December 2026) */
-/* the row of project screens above the project cards (22 December 2026) */
 .screens-film { max-width: 960px; margin: 28px 0 44px; }
 .screens-film .film { margin: 0; background: var(--bg-1); }
 .screens-film video { background: var(--bg-1); pointer-events: none; object-fit: cover; }
-/* a screen, not a player: no start button where a phone refuses to play it */
 .screens-film video::-webkit-media-controls,
 .screens-film video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .screens-film figcaption { margin-top: 14px; }
-/* the twelve names share one place, so the page never moves when the name changes; all of them stay in the text */
 .scr-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .scr-list li { grid-area: 1 / 1; display: flex; align-items: baseline; gap: 14px; opacity: 0; transition: opacity 0.35s ease; }
 .scr-list li.on { opacity: 1; }
@@ -1227,13 +1036,10 @@ footer .wrap > span:first-child::before {
 .scr-name small { display: block; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--text-2); }
 .scr-year { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .scr-note { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
-/* on a phone the picture is cropped to its middle, so the screens are large enough to see */
 @media (max-width: 719px) {
   .screens-film video { aspect-ratio: 1 / 1; }
   .scr-name { font-size: 16px; }
 }
-
-/* v64: before and after slider in the cases, and the row of four doors under the projects */
 .ba-fig { margin: 0 0 30px; }
 .ba-fig figcaption { margin-top: 10px; font-size: 14px; color: var(--text-2); }
 .ba { --at: 50%; position: relative; aspect-ratio: 4 / 3; max-height: 70vh; width: 100%; overflow: hidden; border: 1px solid var(--line); background: var(--bg-1); }
@@ -1261,8 +1067,6 @@ footer .wrap > span:first-child::before {
   .door { display: grid; grid-template-columns: 112px 1fr; align-items: center; }
   .door img { height: 100%; aspect-ratio: auto; min-height: 84px; border-bottom: 0; border-inline-end: 1px solid var(--line); }
 }
-
-/* ---------- AI: each sample as a short card that opens on a tap (23 December 2026) ---------- */
 .sample { scroll-margin-top: calc(var(--head-h) + 12px); }
 .sample-peek { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px 44px; align-items: center; margin-top: 24px; }
 .sample-peek[hidden], .sample-body[hidden], .pk-close[hidden] { display: none; }
@@ -1288,7 +1092,6 @@ footer .wrap > span:first-child::before {
 .pk-dot.wait { fill: var(--accent-fill); }
 .pk-dot.bad { fill: var(--rg-bad); }
 .pk-tok { fill: var(--rg-text); stroke: var(--rg-bg); stroke-width: 3; }
-/* what stands still is the end of the run: done, waiting for an OK, blocked */
 .pk-tok.a { transform: translateX(calc(var(--s) * 422px)); fill: var(--rg-ok); }
 .pk-tok.b { transform: translateX(calc(var(--s) * 348px)); fill: var(--accent-fill); }
 .pk-tok.c { transform: translateX(calc(var(--s) * 274px)); fill: var(--rg-bad); }
@@ -1351,7 +1154,6 @@ footer .wrap > span:first-child::before {
   .sample-kicker { flex-basis: auto; }
   .portrait .dim { flex-wrap: wrap; row-gap: 4px; letter-spacing: 0.06em; }
 }
-
 </style>
 </head>
 <body>
@@ -1425,7 +1227,7 @@ footer .wrap > span:first-child::before {
   <section id="projects">
     <div class="wrap">
       <p class="sheet-label" data-reveal><b class="ltr code" dir="ltr">S.02</b> <span>مشاريع مختارة</span></p>
-      <h2 class="section-title" data-reveal style="--d:1">تسعة مواقع، وتسعة مواعيد نهائية، وتسعة مشاريع سُلّمت.</h2>
+      <h2 class="section-title" data-reveal style="--d:1">مواقع مختارة، من الموعد حتى التسليم.</h2>
       <p class="section-sub" data-reveal style="--d:2">مختارات من أكثر من 100 مشروع منجز. افتح أي مشروع لتطّلع على قصته كاملة، ودور أحمد فيه، وصوره من الموقع.</p>
       <figure class="screens-film" data-reveal style="--d:3">
         <div class="film"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/film/projects_reel_poster.jpg" aria-label="12 شاشة في صف واحد، وكل شاشة تعرض لقطات أو صوراً من مشروع"><source src="https://a-alahmadi.github.io/media/projects_reel.mp4" type="video/mp4"></video></div>
@@ -1434,7 +1236,7 @@ footer .wrap > span:first-child::before {
             <li class="on"><b>01</b><span class="scr-name">مستودعات ENPPI في السفانية<small>أرامكو السعودية عبر ENPPI</small></span><span class="scr-year">2020 إلى 2021</span></li>
             <li><b>02</b><span class="scr-name">مكاتب وعيادة في ميناء جدة الإسلامي<small>أركيرودون</small></span><span class="scr-year">2021</span></li>
             <li><b>03</b><span class="scr-name">المختبر البحثي<small>جامعة الملك عبدالله للعلوم والتقنية (كاوست)، ثول</small></span><span class="scr-year">2023</span></li>
-            <li><b>04</b><span class="scr-name">منشأة الاقتصاد الدائري<small><bdi dir="ltr">Community 1</bdi>، نيوم</small></span><span class="scr-year">2022</span></li>
+            <li><b>04</b><span class="scr-name">جناح الاقتصاد الدائري<small><bdi dir="ltr">Community 1</bdi>، نيوم</small></span><span class="scr-year">2022</span></li>
             <li><b>05</b><span class="scr-name">مكاتب المشروع في مطار الملك عبدالعزيز الدولي<small><bdi dir="ltr">China Railway 18th Bureau Group (CRCC)</bdi>، جدة</small></span><span class="scr-year">2023</span></li>
             <li><b>06</b><span class="scr-name">منشأة العزل<small>المركز الطبي الدولي، جدة</small></span><span class="scr-year">2020</span></li>
             <li><b>07</b><span class="scr-name">المرافق الإنشائية المؤقتة في القطيف<small>أرامكو السعودية وشركة الرؤية النفطية (Petroleum Vision)</small></span><span class="scr-year">2025</span></li>
@@ -1452,11 +1254,11 @@ footer .wrap > span:first-child::before {
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2025</span></span><img src="assets/img/02_Aramco_PetroV/aramco1petrov.jpg" alt="اجتماع نهاية اليوم مع فريق الموقع: التحقق من الأعمال المنجزة، ومناقشة المعوقات وخطط تعويض التأخير، والاتفاق على برنامج اليوم التالي" width="1280" height="960" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/aramco.png" alt="" width="107" height="30" loading="lazy" decoding="async"><img class="card-logo" src="assets/img/logos/petrov.png" alt="" width="33" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="aramco-petro-v" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المرافق الإنشائية المؤقتة في القطيف، 2025">المرافق الإنشائية المؤقتة في القطيف</button></h3><div class="client">أرامكو السعودية عبر شركة الرؤية النفطية (Petroleum Vision)</div><p>مبانٍ مساندة وبنية تحتية بمساحة 1,800 م<sup>2</sup> لموقع تشغيلي كبير تابع لأرامكو، نُفّذت بنظام تسليم مفتاح من التصميم حتى التشغيل.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2024</span></span><img src="assets/img/06_NWC_Tamimi/tamimi_thrustboring_03_1348x638.jpg" alt="مجمع مكاتب الموقع لبرنامج شركة المياه الوطنية بعد اكتماله" width="1294" height="580" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/nwc.png" alt="" width="106" height="30" loading="lazy" decoding="async"><img class="card-logo" src="assets/img/logos/tamimi.png" alt="" width="115" height="30" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="nwc-tamimi" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب الموقع لبرنامج شركة المياه الوطنية، 2024">مكاتب الموقع لبرنامج شركة المياه الوطنية</button></h3><div class="client">شركة المياه الوطنية عبر مجموعة التميمي</div><p>مكاتب موقع بمساحة 750 م<sup>2</sup> لبرنامج وطني في قطاع المياه.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2023</span></span><img src="assets/img/04_KAUST_Laboratory/kaust_paddlewheel_pond.jpg" alt="وحدة Paddle Wheel بحثية فوق الحوض البحثي (Raceway Pond)، صُنعت داخل المملكة العربية السعودية بإشراف مدير المشروع ووفق المواصفات الفنية للباحثين" width="1280" height="960" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/kaust.png" alt="" width="73" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="kaust-lab" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المختبر البحثي، 2023">المختبر البحثي</button></h3><div class="client">جامعة الملك عبدالله للعلوم والتقنية (كاوست)</div><p>مختبر بمساحة 1,000 م<sup>2</sup> نُفّذ بمستوى الجودة الذي تشترطه كاوست خلال 30 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
-        <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2022</span></span><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg" alt="منشأة الاقتصاد الدائري بعد تسليمها في Community 1 بنيوم" width="670" height="581" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/neom.png" alt="" width="27" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="neom-circular" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: منشأة الاقتصاد الدائري، 2022">منشأة الاقتصاد الدائري</button></h3><div class="client">نيوم</div><p>منشأة للاقتصاد الدائري نُفّذت ضمن حوكمة نيوم وبوتيرة عملها.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
+        <article class="card" data-reveal style="--d:1"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2022</span></span><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg" alt="جناح الاقتصاد الدائري بعد تسليمه في Community 1 بنيوم" width="670" height="581" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/neom.png" alt="" width="27" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="neom-circular" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: جناح الاقتصاد الدائري، 2022">جناح الاقتصاد الدائري</button></h3><div class="client">نيوم</div><p>جناح للاقتصاد الدائري نُفّذ ضمن حوكمة نيوم وبوتيرة عملها.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2021</span></span><img src="assets/img/07_Archirodon_Port/archirodon_port_05_1344x652.jpg" alt="المكاتب والعيادة بعد اكتمالها داخل ميناء جدة الإسلامي" width="1290" height="597" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/archirodon.png" alt="" width="114" height="30" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="archirodon-port" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مكاتب وعيادة في ميناء جدة الإسلامي، 2021">مكاتب وعيادة في ميناء جدة الإسلامي</button></h3><div class="client">أركيرودون</div><p>مكاتب وعيادة بُنيت داخل ميناء يعمل دون توقف.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
         <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span> إلى <span class="fig" dir="ltr">2021</span></span><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_safaniyah_03_1355x652.jpg" alt="تركيب الهيكل المعدني جارٍ في مستودعات السفانية" width="1300" height="597" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/aramco.png" alt="" width="107" height="30" loading="lazy" decoding="async"><img class="card-logo" src="assets/img/logos/enppi.png" alt="" width="83" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="enppi-safaniyah" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: مستودعات ENPPI في السفانية، 2020 إلى 2021">مستودعات ENPPI في السفانية</button></h3><div class="client">أرامكو السعودية عبر ENPPI</div><p>هنجر ومستودعات من الهياكل المعدنية الثقيلة أُقيمت في موقع ناءٍ تابع لأرامكو.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
-        <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span></span><img src="assets/img/01_IMC_Isolation_Facility/imc_isolation_04_636x634.jpg" alt="منشأة العزل مكتملة عند التسليم، بعد 20 يوماً من مباشرة العمل في الموقع" width="581" height="583" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/imc.png" alt="" width="59" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="imc-isolation" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: منشأة العزل، 2020">منشأة العزل</button></h3><div class="client">المركز الطبي الدولي</div><p>منشأة عزل معتمدة من وزارة الصحة، سُلّمت في 20 يوماً، بينما تستغرق المنشآت المماثلة عادةً 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
-        <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span></span><img src="assets/img/09_Zamil_Khurais/zamil_khurais_04_1344x661.jpg" alt="مجمع خريص السكني يعمل عند الغروب، بعد 90 يوماً من مباشرة العمل في الموقع" width="1288" height="604" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/zamil.png" alt="" width="115" height="30" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="zamil-khurais" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المجمع السكني لشركة الزامل للتشغيل والصيانة، خريص، 2020">المجمع السكني لشركة الزامل للتشغيل والصيانة، خريص</button></h3><div class="client">الزامل للتشغيل والصيانة</div><p>مجمع سكني متكامل أُقيم في خريص خلال 90 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
+        <article class="card" data-reveal style="--d:2"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span></span><img src="assets/img/01_IMC_Isolation_Facility/imc_isolation_04_636x634.jpg" alt="منشأة العزل مكتملة عند التسليم، بعد 20 يوماً من مباشرة العمل في الموقع" width="581" height="583" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/imc.png" alt="" width="59" height="34" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="imc-isolation" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: منشأة العزل، 2020">منشأة العزل</button></h3><div class="client">المركز الطبي الدولي</div><p>منشأة عزل معتمدة من وزارة الصحة، سُلّمت في 20 يوماً، وأكثر مدة تتكرر في مشاريع هذه الصفحة 45 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
+        <article class="card" data-reveal style="--d:0"><div class="card-img"><span class="year"><span class="fig" dir="ltr">2020</span></span><img src="assets/img/09_Zamil_Khurais/zamil_khurais_04_1344x661.jpg" alt="مجمع خريص السكني يعمل عند الغروب، بعد 90 يوماً من مباشرة العمل في الموقع" width="1288" height="604" loading="lazy" decoding="async"></div><div class="card-logos"><img class="card-logo" src="assets/img/logos/zamil.png" alt="" width="115" height="30" loading="lazy" decoding="async"></div><div class="card-body"><h3><button class="card-btn" type="button" data-case-open="zamil-khurais" aria-haspopup="dialog" aria-label="فتح تفاصيل المشروع: المجمع السكني لشركة الزامل للتشغيل والصيانة، خريص، 2020">المجمع السكني لشركة الزامل للتشغيل والصيانة، خريص</button></h3><div class="client">الزامل للتشغيل والصيانة</div><p>مجمع سكني متكامل للعاملين أُقيم في خريص خلال 90 يوماً.</p><span class="open" aria-hidden="true">تفاصيل المشروع</span></div></article>
       </div>
       <div class="more-wrap" data-reveal>
         <button class="btn more-btn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-grid"><span>مشاريع أخرى (10)</span></button>
@@ -1479,7 +1281,7 @@ footer .wrap > span:first-child::before {
           <a class="door" data-reveal style="--d:0" href="https://a-alahmadi.github.io/deck/"><img src="assets/img/film/door_deck_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>المشاريع على شكل شرائح</b><em><span class="fig" dir="ltr">19</span> مشروعاً، واحداً بعد الآخر.</em></span></a>
           <a class="door" data-reveal style="--d:1" href="https://a-alahmadi.github.io/decisions/"><img src="assets/img/film/door_decide_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>لو كنت مدير المشروع</b><em>ثلاثة مواقف من مشاريعي، والقرار لك.</em></span></a>
           <a class="door" data-reveal style="--d:2" href="https://a-alahmadi.github.io/media/building_tour_ar.mp4"><img src="assets/img/film/door_tour_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>جولة داخل مبنى مكاتب</b><em>رسم توضيحي متحرك، <span class="fig" dir="ltr">26</span> ثانية.</em></span></a>
-          <a class="door" data-reveal style="--d:3" href="https://a-alahmadi.github.io/media/Work_Samples_AR.pdf"><img src="assets/img/film/door_samples_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>نماذج من العمل</b><em>خطة أعمال وتقرير أسبوعي وقائمة فحص ومحضر تسليم، بصيغة PDF.</em></span></a>
+          <a class="door" data-reveal style="--d:3" href="https://a-alahmadi.github.io/media/Work_Samples_AR.pdf"><img src="assets/img/film/door_samples_ar.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>نماذج من العمل</b><em>برنامج زمني وتقرير أسبوعي وقائمة فحص ومحضر تسليم، بصيغة PDF.</em></span></a>
         </div>
       </div>
     </div>
@@ -1558,7 +1360,7 @@ footer .wrap > span:first-child::before {
     <div class="wrap">
       <p class="sheet-label" data-reveal><b class="ltr code" dir="ltr">S.07</b> <span>التواصل</span></p>
       <h2 class="section-title" data-reveal style="--d:1">المشروع القادم يبدأ بمحادثة.</h2>
-      <p class="section-sub" data-reveal style="--d:2">لوظائف إدارة المشاريع والعمليات في الرياض، تواصل معي بالطريقة التي تناسبك، وسأرد عليك سريعاً.</p>
+      <p class="section-sub" data-reveal style="--d:2">لوظائف إدارة المشاريع والعمليات في الرياض، تواصل معي بالطريقة التي تناسبك.</p>
       <div class="contact-links" data-reveal style="--d:3">
         <a class="btn btn-solid" data-magnetic href="mailto:aikalahma@gmail.com">البريد الإلكتروني</a>
         <a class="btn" data-magnetic href="https://wa.me/966542240800" target="_blank" rel="noopener">واتساب</a>
@@ -1626,9 +1428,9 @@ footer .wrap > span:first-child::before {
           <figure><img src="assets/img/02_Aramco_PetroV/qatif_services_excavation.jpg" alt="إشراف ميداني على حفر الخدمات تحت الأرض، والتأكد من مطابقة المسار والعمق للمخطط المعتمد قبل الردم" width="960" height="1280" loading="lazy" decoding="async"><figcaption>إشراف ميداني على حفر الخدمات تحت الأرض، والتأكد من مطابقة المسار والعمق للمخطط المعتمد قبل الردم</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/qatif_first_fix.jpg" alt="توريد المواد وتوزيعها غرفة غرفة حسب تسلسل التجهيز الداخلي، وفحص التمديدات الأولية قبل دخول فرق التشطيب" width="960" height="1280" loading="lazy" decoding="async"><figcaption>توريد المواد وتوزيعها غرفة غرفة حسب تسلسل التجهيز الداخلي، وفحص التمديدات الأولية قبل دخول فرق التشطيب</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/aramco4petrov.jpg" alt="متابعة سير الخطة مع فرق العمل عن قرب، وتذليل العقبات، والاستماع إلى ملاحظات الموقع من أصحابها" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>متابعة سير الخطة مع فرق العمل عن قرب، وتذليل العقبات، والاستماع إلى ملاحظات الموقع من أصحابها</figcaption></figure>
-          <figure><img src="assets/img/02_Aramco_PetroV/aramco6petrov.jpg" alt="توجيه الأعمال أثناء التجهيز الداخلي انطلاقاً من مخطط مكتب أرامكو (PMT) المثبّت في الموقع: مراجعة البنود المعلّقة، والمفاضلة بين الحلول، واتخاذ القرار" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>توجيه الأعمال أثناء التجهيز الداخلي انطلاقاً من مخطط مكتب أرامكو (PMT) المثبّت في الموقع: مراجعة البنود المعلّقة، والمفاضلة بين الحلول، واتخاذ القرار</figcaption></figure>
+          <figure><img src="assets/img/02_Aramco_PetroV/aramco6petrov_masked.jpg" alt="توجيه الأعمال أثناء التجهيز الداخلي انطلاقاً من مخطط مكتب أرامكو (PMT) المثبّت في الموقع: مراجعة البنود المعلّقة، والمفاضلة بين الحلول، واتخاذ القرار" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>توجيه الأعمال أثناء التجهيز الداخلي انطلاقاً من مخطط مكتب أرامكو (PMT) المثبّت في الموقع: مراجعة البنود المعلّقة، والمفاضلة بين الحلول، واتخاذ القرار</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/aramco2petrov.jpg" alt="مراجعة المخططات التنفيذية مع الفريق، والتنسيق بين الموقع والمكتب الفني وأصحاب المصلحة لضمان المطابقة" width="960" height="1280" loading="lazy" decoding="async"><figcaption>مراجعة المخططات التنفيذية مع الفريق، والتنسيق بين الموقع والمكتب الفني وأصحاب المصلحة لضمان المطابقة</figcaption></figure>
-          <figure><img src="assets/img/02_Aramco_PetroV/aramco3petrov.jpg" alt="مراجعة آخر التغييرات مع مسؤولي الموقع، فلا يُنفَّذ أي تعديل قبل مطابقته لأوامر التغيير الصادرة من العميل" width="1280" height="960" loading="lazy" decoding="async"><figcaption>مراجعة آخر التغييرات مع مسؤولي الموقع، فلا يُنفَّذ أي تعديل قبل مطابقته لأوامر التغيير الصادرة من العميل</figcaption></figure>
+          <figure><img src="assets/img/02_Aramco_PetroV/aramco3petrov_masked.jpg" alt="مراجعة آخر التغييرات مع مسؤولي الموقع، فلا يُنفَّذ أي تعديل قبل مطابقته لأوامر التغيير الصادرة من العميل" width="1280" height="960" loading="lazy" decoding="async"><figcaption>مراجعة آخر التغييرات مع مسؤولي الموقع، فلا يُنفَّذ أي تعديل قبل مطابقته لأوامر التغيير الصادرة من العميل</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/aramco5petrov.jpg" alt="جولة تفتيش على الجودة مع مشرف الموقع: مطابقة التنفيذ للمخططات المعتمدة، وتوثيق الملاحظات ومتابعتها" width="960" height="1280" loading="lazy" decoding="async"><figcaption>جولة تفتيش على الجودة مع مشرف الموقع: مطابقة التنفيذ للمخططات المعتمدة، وتوثيق الملاحظات ومتابعتها</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/qatif_buildings_closed.jpg" alt="المباني بعد إغلاقها في الموقع وتركيب النوافذ والأبواب، قبل الأعمال الخارجية" width="1280" height="960" loading="lazy" decoding="async"><figcaption>المباني بعد إغلاقها في الموقع وتركيب النوافذ والأبواب، قبل الأعمال الخارجية</figcaption></figure>
           <figure><img src="assets/img/02_Aramco_PetroV/aramco_petrov_04_1312x382.jpg" alt="مجمع المكاتب في مراحله الأخيرة قبل الاكتمال" width="1256" height="330" loading="lazy" decoding="async"><figcaption>مجمع المكاتب في مراحله الأخيرة قبل الاكتمال</figcaption></figure>
@@ -1892,28 +1694,28 @@ footer .wrap > span:first-child::before {
       </div>
       <div class="case-nav">
         <button class="btn btn-small" type="button" data-goto="united-power"><span class="arr to-start" aria-hidden="true"></span> مكاتب موقع United Power</button>
-        <button class="btn btn-small" type="button" data-goto="neom-circular">منشأة الاقتصاد الدائري <span class="arr" aria-hidden="true"></span></button>
+        <button class="btn btn-small" type="button" data-goto="neom-circular">جناح الاقتصاد الدائري <span class="arr" aria-hidden="true"></span></button>
       </div>
     </article>
     <article class="case-doc" id="case-neom-circular" hidden>
-      <div class="case-head"><p class="client">نيوم / <span class="fig" dir="ltr">2022</span></p><h2 id="case-title-neom-circular">منشأة الاقتصاد الدائري</h2></div>
+      <div class="case-head"><p class="client">نيوم / <span class="fig" dir="ltr">2022</span></p><h2 id="case-title-neom-circular">جناح الاقتصاد الدائري</h2></div>
       <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">⁦Community <span class="fig" dir="ltr">1</span>⁩، نيوم</dd></div><div><dt class="k">نطاق العمل</dt> <dd class="v"><span class="fig" dir="ltr">273</span> م<sup>2</sup></dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">45</span> يوماً</dd></div></dl>
-      <div class="case-hero-img"><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg" alt="منشأة الاقتصاد الدائري بعد تسليمها في Community 1 بنيوم" width="670" height="581" loading="lazy" decoding="async"></div>
+      <div class="case-hero-img"><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_03_726x633.jpg" alt="جناح الاقتصاد الدائري بعد تسليمه في Community 1 بنيوم" width="670" height="581" loading="lazy" decoding="async"></div>
       <div class="case-story">
-        <div class="note"><h3 class="tag">الخلفية</h3><p>منشأة للاقتصاد الدائري داخل Community 1 في نيوم، حيث تفرض حوكمة المشاريع العملاقة مستوى عالياً في المعايير والتوثيق ووتيرة العمل.</p></div>
+        <div class="note"><h3 class="tag">الخلفية</h3><p>جناح للاقتصاد الدائري داخل Community 1 في نيوم، حيث تفرض حوكمة المشاريع العملاقة مستوى عالياً في المعايير والتوثيق ووتيرة العمل.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، والمسؤول عن النطاق والجدول الزمني والميزانية والتوافق بين أصحاب المصلحة.</p></div>
-        <div class="note"><h3 class="tag">التنفيذ</h3><p>أُدير المشروع كاملاً وفق معايير نيوم من مباشرة العمل في الموقع حتى التسليم: التخطيط المساحي، والهيكل، والتشطيبات، والأعمال الكهروميكانيكية (MEP)، وأنظمة الحريق، ووثائق كل منها. ونُسّق ذلك كله بوصفه عملاً واحداً تحت مسؤولية واحدة، لا كل تخصص على حدة.</p></div>
+        <div class="note"><h3 class="tag">التنفيذ</h3><p>أُدير المشروع كاملاً وفق معايير نيوم من مباشرة العمل في الموقع حتى التسليم: التوقيع المساحي، والهيكل، والتشطيبات، والأعمال الكهروميكانيكية (MEP)، وأنظمة الحريق، ووثائق كل منها. ونُسّق ذلك كله بوصفه عملاً واحداً تحت مسؤولية واحدة، لا كل تخصص على حدة.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت وفق المواصفات ضمن منظومة المشاريع العملاقة، لتُضاف إلى سجل الأعمال خبرة تنفيذ مباشرة مع نيوم.</p></div>
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">40</span> ثانية</span></h3>
-      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/neom_poster_ar.jpg" aria-label="فيديو من الموقع: منشأة الاقتصاد الدائري"><source src="https://a-alahmadi.github.io/media/neom-showreel-ar.mp4" type="video/mp4"></video></div>
+      <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/neom_poster_ar.jpg" aria-label="فيديو من الموقع: جناح الاقتصاد الدائري"><source src="https://a-alahmadi.github.io/media/neom-showreel-ar.mp4" type="video/mp4"></video></div>
       <h3 class="sheet-label"><b>قبل وبعد</b> <span>حرّك الخط</span></h3>
       <figure class="ba-fig"><div class="ba" dir="ltr"><img style="object-position:68% 45%" src="assets/img/05_NEOM_Circular_Economy/neom_fire_riser_install.jpg" alt="قبل" width="960" height="1280" loading="lazy" decoding="async"><img style="object-position:56% 50%" class="ba-top" src="assets/img/05_NEOM_Circular_Economy/neom_circular_06_569x411.jpg" alt="بعد" width="519" height="360" loading="lazy" decoding="async"><i class="ba-line"></i><b class="ba-l" lang="ar" dir="rtl">قبل</b><b class="ba-r" lang="ar" dir="rtl">بعد</b><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد: نظام إطفاء الحريق: أثناء التركيب، ثم بعد اعتماده"></div><figcaption>نظام إطفاء الحريق: أثناء التركيب، ثم بعد اعتماده</figcaption></figure>
       <h3 class="sheet-label gallery-label"><b>سير العمل</b> <span>بالصور</span></h3>
       <div class="gallery-wrap">
         <button class="gnav prev" type="button" aria-label="الصورة السابقة"></button>
         <div class="gallery">
-          <figure><img src="assets/img/05_NEOM_Circular_Economy/neom_setting_out.jpg" alt="التحقق من مطابقة التخطيط المساحي للمخططات المعتمدة، وتجهيز الموقع قبل الإذن ببدء الأساسات" width="1280" height="960" loading="lazy" decoding="async"><figcaption>التحقق من مطابقة التخطيط المساحي للمخططات المعتمدة، وتجهيز الموقع قبل الإذن ببدء الأساسات</figcaption></figure>
+          <figure><img src="assets/img/05_NEOM_Circular_Economy/neom_setting_out.jpg" alt="التحقق من مطابقة التوقيع المساحي للمخططات المعتمدة، وتجهيز الموقع قبل الإذن ببدء الأساسات" width="1280" height="960" loading="lazy" decoding="async"><figcaption>التحقق من مطابقة التوقيع المساحي للمخططات المعتمدة، وتجهيز الموقع قبل الإذن ببدء الأساسات</figcaption></figure>
           <figure><img src="assets/img/05_NEOM_Circular_Economy/neom_pm_harness.jpg" alt="في الموقع وفق نظام نيوم لتصاريح العمل والحماية من السقوط، المطبّق على كل عمل على ارتفاع" width="959" height="1280" loading="lazy" decoding="async"><figcaption>في الموقع وفق نظام نيوم لتصاريح العمل والحماية من السقوط، المطبّق على كل عمل على ارتفاع</figcaption></figure>
           <figure><img src="assets/img/05_NEOM_Circular_Economy/neom_coordination_visit.jpg" alt="في الموقع مع مدير المشروع من جهة العميل ومكتبه الفني، والاتفاق وجهاً لوجه على أعمال الأسبوع القادم" width="1280" height="960" loading="lazy" decoding="async"><figcaption>في الموقع مع مدير المشروع من جهة العميل ومكتبه الفني، والاتفاق وجهاً لوجه على أعمال الأسبوع القادم</figcaption></figure>
           <figure><img src="assets/img/05_NEOM_Circular_Economy/neom_circular_04_726x623.jpg" alt="القاعة الرئيسية بعد اكتمالها وفحصها وفق معيار نيوم للتجهيز الداخلي" width="675" height="570" loading="lazy" decoding="async"><figcaption>القاعة الرئيسية بعد اكتمالها وفحصها وفق معيار نيوم للتجهيز الداخلي</figcaption></figure>
@@ -1967,7 +1769,7 @@ footer .wrap > span:first-child::before {
         <button class="gnav next" type="button" aria-label="الصورة التالية"></button>
       </div>
       <div class="case-nav">
-        <button class="btn btn-small" type="button" data-goto="neom-circular"><span class="arr to-start" aria-hidden="true"></span> منشأة الاقتصاد الدائري</button>
+        <button class="btn btn-small" type="button" data-goto="neom-circular"><span class="arr to-start" aria-hidden="true"></span> جناح الاقتصاد الدائري</button>
         <button class="btn btn-small" type="button" data-goto="enppi-safaniyah">مستودعات ENPPI في السفانية <span class="arr" aria-hidden="true"></span></button>
       </div>
     </article>
@@ -1996,7 +1798,7 @@ footer .wrap > span:first-child::before {
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_loaded_out.jpg" alt="العناصر مجمّعة ومربوطة وجاهزة للنقل، وعندها تنتقل المسؤولية عن الحديد من الساحة إلى الطريق" width="1152" height="648" loading="lazy" decoding="async"><figcaption>العناصر مجمّعة ومربوطة وجاهزة للنقل، وعندها تنتقل المسؤولية عن الحديد من الساحة إلى الطريق</figcaption></figure>
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_pre_task_briefing.jpg" alt="اجتماع توجيهي للفريق كاملاً قبل الوردية، يُتفق فيه على تسلسل العمل والمناطق المحظورة صراحةً لا افتراضاً" width="1280" height="720" loading="lazy" decoding="async"><figcaption>اجتماع توجيهي للفريق كاملاً قبل الوردية، يُتفق فيه على تسلسل العمل والمناطق المحظورة صراحةً لا افتراضاً</figcaption></figure>
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_foundations.jpg" alt="مرحلة الأساسات على كامل الأرض: صُبّت القواعد المنفصلة وسُلّمت لفريق الهيكل المعدني حتى يبدأ التركيب وفق البرنامج الزمني" width="1280" height="960" loading="lazy" decoding="async"><figcaption>مرحلة الأساسات على كامل الأرض: صُبّت القواعد المنفصلة وسُلّمت لفريق الهيكل المعدني حتى يبدأ التركيب وفق البرنامج الزمني</figcaption></figure>
-          <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_crane_mobilised.jpg" alt="جُلبت معدات الرفع إلى الموقع بعد اكتمال شبكة الأساسات، وتأكدت قدرة الرافعة وإمكانية دخول الموقع قبل رفع أول قطاع من الهيكل" width="1280" height="960" loading="lazy" decoding="async"><figcaption>جُلبت معدات الرفع إلى الموقع بعد اكتمال شبكة الأساسات، وتأكدت قدرة الرافعة وإمكانية دخول الموقع قبل رفع أول قطاع من الهيكل</figcaption></figure>
+          <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_crane_mobilised.jpg" alt="جُلبت معدات الرفع إلى الموقع بعد اكتمال شبكة الأساسات، وتأكدت قدرة الرافعة وإمكانية دخول الموقع قبل رفع أول باكية من الهيكل" width="1280" height="960" loading="lazy" decoding="async"><figcaption>جُلبت معدات الرفع إلى الموقع بعد اكتمال شبكة الأساسات، وتأكدت قدرة الرافعة وإمكانية دخول الموقع قبل رفع أول باكية من الهيكل</figcaption></figure>
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_slab_services.jpg" alt="فحص حديد تسليح البلاطة والتمديدات المدفونة قبل الإذن بالصب، والأعمال المدنية تسير تحت هيكل قائم، فلم يتوقف أحد التخصصين بانتظار الآخر" width="960" height="1280" loading="lazy" decoding="async"><figcaption>فحص حديد تسليح البلاطة والتمديدات المدفونة قبل الإذن بالصب، والأعمال المدنية تسير تحت هيكل قائم، فلم يتوقف أحد التخصصين بانتظار الآخر</figcaption></figure>
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_cladding_called_off.jpg" alt="طُلب توريد التكسية إلى الموقع في أسبوع صب البلاطة، ووُقّت وصولها حتى يتبع الغلاف الخارجي أعمال التركيب دون انقطاع في البرنامج الزمني البالغ 60 يوماً" width="1280" height="960" loading="lazy" decoding="async"><figcaption>طُلب توريد التكسية إلى الموقع في أسبوع صب البلاطة، ووُقّت وصولها حتى يتبع الغلاف الخارجي أعمال التركيب دون انقطاع في البرنامج الزمني البالغ 60 يوماً</figcaption></figure>
           <figure><img src="assets/img/03_Aramco_ENPPI_Safaniyah/enppi_pm_roof_walk.jpg" alt="جولة على أعمال إغلاق السقف مع فريق التركيب، ومقارنة التقدم بالبرنامج الزمني البالغ 60 يوماً" width="1280" height="960" loading="lazy" decoding="async"><figcaption>جولة على أعمال إغلاق السقف مع فريق التركيب، ومقارنة التقدم بالبرنامج الزمني البالغ 60 يوماً</figcaption></figure>
@@ -2051,7 +1853,7 @@ footer .wrap > span:first-child::before {
         <div class="note"><h3 class="tag">الخلفية</h3><p>في ذروة الاستجابة الصحية العامة عام 2020 احتاج المركز الطبي الدولي إلى منشأة عزل، ولم يكن الوقت يتسع لبرنامج بناء اعتيادي.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، تولّى المشتريات والتنفيذ الميداني والجودة ومتابعة الاعتمادات تحت مسؤولية واحدة.</p></div>
         <div class="note"><h3 class="tag">التنفيذ</h3><p>سارت الأعمال ومستندات الوزارة جنباً إلى جنب: مواصفات طبية صارمة، وتهوية مخصصة، ومخطط استقبال يضبط حركة المرضى، ونُفّذ ذلك كله والاعتمادات جارية.</p></div>
-        <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت في 20 يوماً، بينما تستغرق المنشآت المماثلة في سجل الأعمال نفسه 45 يوماً عادةً.</p></div>
+        <div class="note result"><h3 class="tag">النتيجة</h3><p>سُلّمت في 20 يوماً، وأكثر مدة تتكرر في مشاريع هذه الصفحة 45 يوماً.</p></div>
       </div>
       <h3 class="sheet-label"><b>فيديو من الموقع</b> <span>من صور الموقع، <span class="fig" dir="ltr">31</span> ثانية</span></h3>
       <div class="film film-tall"><video controls preload="none" playsinline poster="assets/img/film/projects/imc_poster_ar.jpg" aria-label="فيديو من الموقع: منشأة العزل"><source src="https://a-alahmadi.github.io/media/imc-showreel-ar.mp4" type="video/mp4"></video></div>
@@ -2082,7 +1884,7 @@ footer .wrap > span:first-child::before {
       <dl class="case-meta"><div><dt class="k">الموقع</dt> <dd class="v">خريص</dd></div><div><dt class="k">مدة التنفيذ</dt> <dd class="v"><span class="fig" dir="ltr">90</span> يوماً</dd></div><div><dt class="k">نطاق العمل</dt> <dd class="v">مكاتب وسكن عمال ومطبخ ووحدات صحية</dd></div></dl>
       <div class="case-hero-img"><img src="assets/img/09_Zamil_Khurais/zamil_khurais_04_1344x661.jpg" alt="مجمع خريص السكني يعمل عند الغروب، بعد 90 يوماً من مباشرة العمل في الموقع" width="1288" height="604" loading="lazy" decoding="async"></div>
       <div class="case-story">
-        <div class="note"><h3 class="tag">الخلفية</h3><p>مجمع سكني متكامل لشركة الزامل للتشغيل والصيانة في خريص: مكاتب موقع ومبانٍ للسكن ومطبخ ووحدات صحية في موقع صحراوي ناءٍ.</p></div>
+        <div class="note"><h3 class="tag">الخلفية</h3><p>مجمع سكني متكامل للعاملين في شركة الزامل للتشغيل والصيانة في خريص: مكاتب موقع ومبانٍ للسكن ومطبخ ووحدات صحية في موقع صحراوي ناءٍ.</p></div>
         <div class="note"><h3 class="tag">الدور</h3><p>مدير المشروع، تولّى المشتريات واللوجستيات والتركيب في كامل نطاق المجمع.</p></div>
         <div class="note"><h3 class="tag">التنفيذ</h3><p>رُتّب التوريد والتركيب بين صفوف السكن والمرافق وكبائن الخدمات المساندة، ليبقى العمل ماضياً ضمن مدته البالغة 90 يوماً.</p></div>
         <div class="note result"><h3 class="tag">النتيجة</h3><p>أُقيم المجمع وبدأ تشغيله خلال 90 يوماً، ويضم 1,500 م<sup>2</sup> من مباني السكن.</p></div>
@@ -2197,991 +1999,1170 @@ footer .wrap > span:first-child::before {
   </div>
 </noscript>
 
-<script>window.AR_UI = {"more": "مشاريع أخرى (10)", "fewer": "إخفاء المشاريع الإضافية", "menuOpen": "فتح القائمة", "menuClose": "إغلاق القائمة"};</script>
 <script>
-/* Visits and taps, counted without cookies by GoatCounter (item 59, 23 December 2026). It runs on the live address only.
-   A visit is counted by the script itself; the taps are: a project opened, a film started, an AI card opened, the CV,
-   WhatsApp, email and LinkedIn. To leave one browser out of the count: open the site once with #toggle-goatcounter. */
-(function () {
-  if (location.hostname !== "a-alahmadi.github.io") return;
-  var lang = document.documentElement.lang === "ar" ? "ar" : "en", wait = [], seen = {};
-  function send(p) {
-    var g = window.goatcounter;
-    if (g && g.count) g.count({ path: p, title: p, event: true });
-    else if (wait && wait.length < 30) wait.push(p);
-  }
-  window.siteCount = function (what) { what = lang + "/" + what; if (seen[what]) return; seen[what] = 1; send(what); };
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[href]"), h = a ? a.getAttribute("href") : "";
-    if (!a) return;
-    if (/_CV(_AR)?\.pdf$/.test(h)) window.siteCount("cv");
-    else if (/wa\.me|whatsapp/.test(h)) window.siteCount("whatsapp");
-    else if (/^mailto:/.test(h)) window.siteCount("email");
-    else if (/linkedin\.com/.test(h)) window.siteCount("linkedin");
-    else if (a.classList.contains("door")) window.siteCount("door/" + h.replace(/\?.*$/, "").replace(/^.*?([^\/]+?)(\.\w+|\/)?$/, "$1"));
-  }, true);
-  document.addEventListener("play", function (e) {
-    var s = e.target.querySelector && (e.target.querySelector("source") || e.target), u = s && s.getAttribute("src");
-    if (u) window.siteCount("film/" + u.replace(/^.*\/|\.\w+(\?.*)?$/g, ""));
-  }, true);
-  var js = document.createElement("script");
-  js.async = true; js.src = "https://gc.zgo.at/count.js";
-  js.setAttribute("data-goatcounter", "https://a-alahmadi.goatcounter.com/count");
-  js.onload = function () { var q = wait; wait = null; q.forEach(send); };
-  document.head.appendChild(js);
-})();
-/* Motion and interaction for the Arabic page. Every word is already in the HTML:
-   this script only reveals, counts, opens and scrolls. Direction aware throughout. */
-(function () {
-  "use strict";
-  var doc = document, root = doc.documentElement;
-  var rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduced = rmQuery.matches;
-  if (rmQuery.addEventListener) rmQuery.addEventListener("change", function (e) { reduced = e.matches; });
-  var T = window.AR_UI; /* the few strings the script swaps, written by the build from ar_content.json */
-  function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
-
-  /* ---------- more projects ---------- */
-  var moreGrid = doc.getElementById("more-grid");
-  var moreBtn = doc.getElementById("more-btn");
-  if (moreBtn && moreGrid) {
-    moreBtn.addEventListener("click", function () {
-      var open = moreGrid.classList.toggle("open");
-      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      moreBtn.querySelector("span").textContent = open ? T.fewer : T.more;
-      if (open) {
-        all("[data-reveal]", moreGrid).forEach(function (n) { n.classList.add("in"); });
-        moreGrid.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      } else {
-        moreBtn.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-      }
-    });
-  }
-
-  /* ---------- case overlay ---------- */
-  var caseBox = doc.getElementById("case");
-  var caseClose = doc.getElementById("case-close");
-  var lastFocus = null, closeTimer = null, current = null;
-
-  /* ---------- a case has an address: #project-<id> ----------
-     The CV links each selected project to its own case, so a case opens from the address
-     as well as from a click. There are three ways in:
-       "card"     a click on the page. A history entry is added, so Back closes the case
-                  instead of leaving the site
-       "step"     previous or next inside the dialog. The address follows and no entry is added
-       "address"  the address itself: a link, Back, Forward. History is left alone
-     Where the History API is refused, as in a sandboxed embed, the case still opens and the
-     address simply does not follow. */
-  var ADDR = "#project-";
-  var shown = null;   /* id of the case on screen, or null */
-  var landed = false; /* true when that case was opened by its address */
-
-  function idInAddress() {
-    var h = window.location.hash || "";
-    if (h.indexOf(ADDR) !== 0) return null;
-    try { return decodeURIComponent(h.slice(ADDR.length)); } catch (e) { return h.slice(ADDR.length); }
-  }
-  function writeAddress(id, push) {
-    try {
-      if (push) history.pushState({ projectCase: true }, "", ADDR + id);
-      else history.replaceState(history.state, "", ADDR + id);
-    } catch (e) { /* refused: the case is open, the address does not follow */ }
-  }
-  /* closing: step back over the entry a card click added, or take the id off an address
-     that came from outside */
-  function leaveAddress() {
-    if (idInAddress() === null) return;
-    try {
-      if (history.state && history.state.projectCase) { history.back(); return; }
-      history.replaceState(history.state, "", window.location.pathname + window.location.search);
-    } catch (e) { /* refused */ }
-  }
-  /* where the page should be when a case opened by its address is closed: on the project's
-     card, or on the button of the folded grid that holds it */
-  function landing(id) {
-    var c = null;
-    all("[data-case-open]").forEach(function (b) { if (!c && b.getAttribute("data-case-open") === id) c = b; });
-    return (c && c.offsetParent !== null) ? c : moreBtn;
-  }
-
-  /* gallery arrows: one photo per press, ends greyed out. In a right to left scroller
-     the start edge is the right one and scrollLeft runs from 0 downwards, so everything
-     is measured from the start edge instead of from the left */
-  function initGallery(art) {
-    if (art.getAttribute("data-ready")) return;
-    art.setAttribute("data-ready", "1");
-    var gal = art.querySelector(".gallery");
-    var prevBtn = art.querySelector(".gnav.prev"), nextBtn = art.querySelector(".gnav.next");
-    if (!gal || !prevBtn || !nextBtn) return;
-    var figs = all("figure", gal);
-    var rtl = getComputedStyle(gal).direction === "rtl";
-    function fromStart(el) { /* how far el's start edge sits past the scroller's start edge */
-      var g = gal.getBoundingClientRect(), r = el.getBoundingClientRect();
-      return rtl ? g.right - r.right : r.left - g.left;
-    }
-    function scrolled() { return Math.abs(gal.scrollLeft); }
-    function updateNav() {
-      prevBtn.disabled = scrolled() <= 4;
-      nextBtn.disabled = scrolled() >= gal.scrollWidth - gal.clientWidth - 4;
-    }
-    function moveBy(d) { gal.scrollBy({ left: rtl ? -d : d, behavior: reduced ? "auto" : "smooth" }); }
-    nextBtn.addEventListener("click", function () {
-      for (var k = 0; k < figs.length; k++) {
-        var d = fromStart(figs[k]);
-        if (d > 8) { moveBy(d); return; }
-      }
-      moveBy(gal.scrollWidth);
-    });
-    prevBtn.addEventListener("click", function () {
-      for (var k = figs.length - 1; k >= 0; k--) {
-        var d = fromStart(figs[k]);
-        if (d < -8) { moveBy(d); return; }
-      }
-      moveBy(-gal.scrollWidth);
-    });
-    gal.addEventListener("scroll", updateNav, { passive: true });
-    art._updateNav = updateNav;
-    all("[data-goto]", art).forEach(function (b) {
-      b.addEventListener("click", function () { openCase(b.getAttribute("data-goto"), "step"); caseBox.scrollTop = 0; });
-    });
-  }
-
-  function openCase(id, how) {
-    var art = doc.getElementById("case-" + id);
-    if (!art) return;
-    if (window.siteCount) window.siteCount("project/" + id);
-    clearTimeout(closeTimer); closeTimer = null;
-    if (caseBox.hidden) {
-      landed = how === "address";
-      lastFocus = landed ? landing(id) : doc.activeElement;
-    }
-    all(".case-doc", caseBox).forEach(function (a) {
-      if (a !== art) { a.hidden = true; var v = a.querySelector("video"); if (v && !v.paused) v.pause(); }
-    });
-    art.hidden = false;
-    current = art;
-    /* photos in a sideways scroller are not fetched ahead by the browser: ask for this case's photos now */
-    all('img[loading="lazy"]', art).forEach(function (im) { im.loading = "eager"; });
-    initGallery(art);
-    caseBox.setAttribute("aria-labelledby", "case-title-" + id);
-    caseBox.hidden = false;
-    var gal = art.querySelector(".gallery");
-    if (gal) gal.scrollLeft = 0;
-    if (art._updateNav) { art._updateNav(); setTimeout(art._updateNav, 300); }
-    var reveal = function () { caseBox.classList.add("open"); };
-    var revealFallback = setTimeout(reveal, 60);
-    requestAnimationFrame(function () { clearTimeout(revealFallback); reveal(); });
-    doc.body.style.overflow = "hidden";
-    caseClose.focus();
-    shown = id;
-    if (how === "card") writeAddress(id, true);
-    else if (how === "step") writeAddress(id, false);
-  }
-
-  /* byAddress is true only when the address has already moved: Back, or a link */
-  function closeCase(byAddress) {
-    caseBox.classList.remove("open");
-    doc.body.style.overflow = "";
-    if (current) { var v = current.querySelector("video"); if (v && !v.paused) v.pause(); }
-    var done = function () { caseBox.hidden = true; };
-    if (reduced) { done(); } else { closeTimer = setTimeout(done, 380); }
-    if (lastFocus && lastFocus.focus) {
-      if (landed) {
-        /* the visitor arrived inside the case and has not seen the page yet: bring the
-           project's card to the middle of the screen behind the fade */
-        lastFocus.focus({ preventScroll: true });
-        try { lastFocus.scrollIntoView({ block: "center", behavior: "instant" }); }
-        catch (e) { lastFocus.scrollIntoView(); }
-      } else {
-        lastFocus.focus();
-      }
-    }
-    landed = false;
-    shown = null;
-    if (byAddress !== true) leaveAddress();
-  }
-
-  /* follow the address: a link to a case, Back, Forward */
-  function followAddress() {
-    var id = idInAddress();
-    if (id !== null && doc.getElementById("case-" + id)) {
-      if (shown !== id) openCase(id, "address");
-      return;
-    }
-    if (shown !== null) closeCase(true);
-    /* an address for a case that is not here still lands on the work */
-    var work = doc.getElementById("projects");
-    if (id !== null && work) work.scrollIntoView();
-  }
-
-  if (caseBox && caseClose) {
-    all("[data-case-open]").forEach(function (b) {
-      b.addEventListener("click", function () { openCase(b.getAttribute("data-case-open"), "card"); });
-    });
-    caseClose.addEventListener("click", closeCase);
-    caseBox.addEventListener("click", function (e) { if (e.target === caseBox) closeCase(); });
-    /* arrow keys page the gallery. Reading runs right to left, so the left arrow goes forward */
-    caseBox.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var tag = (doc.activeElement || {}).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "VIDEO" || !current) return;
-      var rtl = getComputedStyle(caseBox).direction === "rtl";
-      var forward = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
-      var btn = current.querySelector(forward ? ".gnav.next" : ".gnav.prev");
-      if (btn && !btn.disabled) { btn.click(); e.preventDefault(); }
-    });
-    /* keep Tab inside the dialog while it is open */
-    caseBox.addEventListener("keydown", function (e) {
-      if (e.key !== "Tab" || !current) return;
-      var f = [caseClose].concat(all("button:not([disabled]), a[href], video[controls]", current));
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && doc.activeElement === first) { last.focus(); e.preventDefault(); }
-      else if (!e.shiftKey && doc.activeElement === last) { first.focus(); e.preventDefault(); }
-    });
-    window.addEventListener("popstate", followAddress);
-    window.addEventListener("hashchange", followAddress);
-    followAddress();
-  }
-
-  /* ---------- photo strip ---------- */
-  /* the strip moves sideways inside a clipped box, where the browser does not fetch ahead:
-     ask for its photos once the section comes near, so no empty tile slides into view */
-  var strip = doc.querySelector(".marquee");
-  function loadStrip() { all('img[loading="lazy"]', strip).forEach(function (im) { im.loading = "eager"; }); }
-  if (strip) {
-    if ("IntersectionObserver" in window) {
-      var sio = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { loadStrip(); sio.disconnect(); }
-      }, { rootMargin: "800px 0px" });
-      sio.observe(strip);
-    } else { loadStrip(); }
-  }
-
-  /* ---------- scroll reveal ---------- */
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    all("[data-reveal]").forEach(function (n) { io.observe(n); });
-  } else {
-    all("[data-reveal]").forEach(function (n) { n.classList.add("in"); });
-  }
-
-  /* ---------- counters: the final figures are in the HTML, the script only counts up to them ---------- */
-  var statsBox = doc.getElementById("stats");
-  if (statsBox && "IntersectionObserver" in window && !reduced) {
-    var nums = all("[data-target]", statsBox);
-    nums.forEach(function (n) { n.textContent = n.getAttribute("data-prefix") + "0" + n.getAttribute("data-suffix"); });
-    var counted = false;
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting || counted) return;
-        counted = true; cio.disconnect();
-        nums.forEach(function (n) {
-          var target = parseInt(n.getAttribute("data-target"), 10);
-          var pre = n.getAttribute("data-prefix"), suf = n.getAttribute("data-suffix");
-          var t0 = null;
-          function tick(t) {
-            if (!t0) t0 = t;
-            var k = Math.min((t - t0) / 1200, 1);
-            k = 1 - Math.pow(1 - k, 3);
-            n.textContent = pre + Math.round(target * k) + suf;
-            if (k < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-      });
-    }, { threshold: 0.4 });
-    cio.observe(statsBox);
-  }
-
-  /* ---------- the row of project screens above the project cards (22 December 2026) ----------
-     A silent screen that loops with no controls (Ahmad, 21 December 2026). It plays whenever any part
-     of it is on the screen and rests while it is off the screen. It plays for every visitor, reduced motion included.
-     If the browser refuses to play it (a phone in power saving), the poster stays. */
-  (function () {
-    var v = document.querySelector(".screens-film video");
-    if (!v) return;
-    v.muted = true; v.loop = true; v.removeAttribute("controls");
-    /* the line under the film names the screen in the middle of the picture: the first until 3 s, then a new
-       one every 53.333 / 12 s, and the first again for the end of the loop */
-    var names = document.querySelectorAll(".screens-film .scr-list li"), shown = 0;
-    v.addEventListener("timeupdate", function () {
-      var k = v.currentTime < 3 ? 0 : (1 + Math.floor((v.currentTime - 3) / (1600 / 30 / 12))) % names.length;
-      if (k === shown) return;
-      names[shown].classList.remove("on"); names[k].classList.add("on"); shown = k;
-    });
-    function still() { return false; }
-    function go() {
-      if (still()) { v.pause(); return; }
-      v.preload = "auto";
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-    if (!("IntersectionObserver" in window)) { go(); return; }
-    new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
-    }, { rootMargin: "120px 0px" }).observe(v);
-  })();
-
-  /* ---------- scroll progress ---------- */
-  var bar = doc.querySelector(".progress");
-  var ticking = false;
-  if (bar) window.addEventListener("scroll", function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var max = root.scrollHeight - root.clientHeight;
-      bar.style.width = (max > 0 ? (root.scrollTop / max) * 100 : 0) + "%";
-      ticking = false;
-    });
-  }, { passive: true });
-
-  /* ---------- magnetic buttons (fine pointers only) ---------- */
-  if (window.matchMedia("(pointer: fine)").matches) {
-    doc.addEventListener("mousemove", function (e) {
-      if (reduced) return;
-      all("[data-magnetic]").forEach(function (b) {
-        var r = b.getBoundingClientRect();
-        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var dx = e.clientX - cx, dy = e.clientY - cy;
-        var dist = Math.hypot(dx, dy);
-        if (dist < 110 && dist > 0) {
-          var pull = (110 - dist) / 110 * 8;
-          b.style.transform = "translate(" + (dx / dist) * pull + "px," + (dy / dist) * pull + "px)";
-        } else if (b.style.transform) {
-          b.style.transform = "";
-        }
-      });
-    }, { passive: true });
-  }
-
-  /* ---------- mobile nav ---------- */
-  var navToggle = doc.getElementById("nav-toggle");
-  var siteNav = doc.getElementById("site-nav");
-  function closeNav() {
-    siteNav.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", T.menuOpen);
-  }
-  if (navToggle && siteNav) {
-    navToggle.addEventListener("click", function () {
-      var open = siteNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navToggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
-    });
-    all("a", siteNav).forEach(function (a) { a.addEventListener("click", closeNav); });
-  }
-
-  /* one Escape handler: the menu first, then the dialog */
-  doc.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (siteNav && siteNav.classList.contains("open")) { closeNav(); navToggle.focus(); return; }
-    if (caseBox && !caseBox.hidden) closeCase();
-  });
-
-  /* ---------- the mark: plays once on load, replays on hover, click returns to top ----------
-     the replay is a second address for the same file. It is fetched on the first hover only,
-     so a visitor who never points at the mark never downloads the file twice */
-  var markHome = doc.getElementById("mark-home");
-  var markImg = markHome ? markHome.querySelector(".mark-anim") : null;
-  if (markHome && markImg) {
-    var MARK_A = markImg.getAttribute("src"), MARK_B = MARK_A + "?r";
-    var replayMark = function () {
-      if (reduced) return;
-      markImg.src = (markImg.getAttribute("src") === MARK_A) ? MARK_B : MARK_A;
-    };
-    markHome.addEventListener("mouseenter", replayMark);
-    markHome.addEventListener("click", function () {
-      replayMark();
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    });
-  }
-
-  /* ---------- image protection, second layer behind pointer-events ---------- */
-  doc.addEventListener("contextmenu", function (e) {
-    if (e.target && e.target.tagName === "IMG") e.preventDefault();
-  });
-  doc.addEventListener("dragstart", function (e) {
-    if (e.target && e.target.tagName === "IMG") e.preventDefault();
-  });
-
-  /* ---------- a film stops when it leaves the screen ----------
-     A playing film pauses by itself once most of it is off the screen: scrolled past, or its
-     project window closed. It does not start again by itself; the visitor presses play again. */
-  if ("IntersectionObserver" in window) {
-    var filmOnTop = function (v) {
-      var f = doc.fullscreenElement || doc.webkitFullscreenElement;
-      return !!(f && (f === v || f.contains(v))) || v.webkitDisplayingFullscreen === true ||
-        doc.pictureInPictureElement === v;
-    };
-    var filmWatch = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        var v = entries[i].target, r = entries[i].intersectionRatio, last = v._filmLast;
-        v._filmLast = r;
-        if (!v.isConnected) { filmWatch.unobserve(v); v._filmWatched = false; continue; }
-        /* only on the way out: from mostly seen to mostly gone, or to wholly gone. The first report
-           comes as the film starts, so a film started while partly off the screen keeps playing
-           until it is wholly off it, and a film coming into view is never stopped */
-        var leaving = last === undefined ? r === 0 : (r < 0.25 && last >= 0.25) || (r === 0 && last > 0);
-        if (leaving && !v.paused && !filmOnTop(v)) v.pause();
-      }
-    }, { threshold: [0, 0.25] });
-    /* "play" does not bubble, but it passes the document on its way down: one listener sees every
-       film, also those a project window or the Eyar sample writes later */
-    doc.addEventListener("play", function (e) {
-      var v = e.target;
-      /* the looping screen above the project cards rests and resumes by itself (21 December 2026) */
-      if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".screens-film")) return;
-      v._filmWatched = true; v._filmLast = undefined;
-      filmWatch.observe(v);
-    }, true);
-  }
-
-  /* ---------- hero load ---------- */
-  function onLoaded() {
-    var h = doc.querySelector(".hero");
-    if (h) h.classList.add("loaded");
-    doc.body.classList.add("marked");
-  }
-  window.addEventListener("load", onLoaded);
-  setTimeout(onLoaded, 600);
-})();
-
-/* before and after: one listener for every slider, the picture follows the range input */
-document.addEventListener("input", function (e) {
-  var box = e.target.closest && e.target.closest(".ba");
-  if (box) box.style.setProperty("--at", e.target.value + "%");
-});
-
+window.AR_UI = {
+ more: "مشاريع أخرى (10)",
+ fewer: "إخفاء المشاريع الإضافية",
+ menuOpen: "فتح القائمة",
+ menuClose: "إغلاق القائمة"
+};
 </script>
 <script>
-/* The Arabic page, v7: the two work samples of the AI section and the map of the selected projects.
-   Ported from the English main.js of preview_v4 (apply_ai_section_v2.py and apply_sample_room_v2.py, 9 December 2026):
-   the same behaviour, the words from the page's own data (#ai-data, written by the build from ar_content_v7.json),
-   right to left wherever the layout runs with the text, Western digits locked left to right. */
-(function () {
-  "use strict";
-  var doc = document;
-  var rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduced = rmQuery.matches;
-  if (rmQuery.addEventListener) rmQuery.addEventListener("change", function (e) { reduced = e.matches; });
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function el(tag, cls) { var n = doc.createElement(tag); if (cls) n.className = cls; return n; }
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-
-  /* Expected outcomes: one block per sample, short "without / with" pairs from real work, and for Eyar the karat bar.
-     Ahmad, 14 December 2026: each sample's own texts inside its own card, in words an outside reader has lived. */
-  function outcomesBlock(s) {
-    var o = s.outcomes;
-    var X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    var OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3L12.8 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var barWas = "", barNow = "";
-    if (s.grades) {
-      barWas = '<div class="oc-bar" aria-hidden="true"><i style="flex:1;background:#cfd5dd"></i></div>';
-      barNow = '<div class="oc-bar" aria-hidden="true">' + s.grades.slice().sort(function (a, b) { return b.karat - a.karat; }).map(function (g) {
-        return '<i style="flex:' + g.count + ";background:" + g.color + '"></i>';
-      }).join("") + "</div>";
-    }
-    function line(cls, icon, label, text, bar) {
-      return '<div class="oc-line ' + cls + '">' + icon + '<div class="oc-txt">' + (bar || "") + "<p><b>" + esc(label) + ":</b> " + esc(text) + "</p></div></div>";
-    }
-    var rows = o.rows.map(function (r) {
-      return '<div class="oc-row"><h5 class="oc-t">' + esc(r.title) + "</h5>" +
-        line("oc-was", X, o.wasLabel, r.before, r.bars ? barWas : "") + line("oc-now", OK, o.nowLabel, r.after, r.bars ? barNow : "") + "</div>";
-    }).join("");
-    return '<div class="oc"><h4>' + esc(o.label) + '</h4><p class="oc-used">' + esc(o.used) + '</p><div class="oc-rows">' + rows + "</div></div>";
-  }
-  function num(n) { return '<span class="fig" dir="ltr">' + fmt(n) + "</span>"; }
-  function onceInView(node, share, fn) {
-    if (!("IntersectionObserver" in window)) { fn(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      fn();
-    }, { threshold: share });
-    io.observe(node);
-  }
-  function countUp(node, to, ms) {
-    if (reduced) { node.textContent = fmt(to); return; }
-    var t0 = 0, done = false;
-    requestAnimationFrame(function step(t) {
-      if (done) return;
-      if (!t0) t0 = t;
-      var k = Math.min(1, (t - t0) / ms);
-      node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(step);
-    });
-    /* the true figure is never left to the animation */
-    setTimeout(function () { done = true; node.textContent = fmt(to); }, ms + 80);
-  }
-
-  /* ---------- the selected projects: a row and its place on the map light together ---------- */
-  var sitesBox = doc.querySelector(".sites");
-  if (sitesBox) {
-    var siteMark = function (key, on) {
-      [].forEach.call(sitesBox.querySelectorAll('[data-site="' + key + '"]'), function (n) { n.classList.toggle("on", on); });
-    };
-    [].forEach.call(sitesBox.querySelectorAll(".sites-list a[data-site], .pin"), function (n) {
-      var key = n.getAttribute("data-site");
-      n.addEventListener("mouseenter", function () { siteMark(key, true); });
-      n.addEventListener("mouseleave", function () { siteMark(key, false); });
-      n.addEventListener("focus", function () { siteMark(key, true); });
-      n.addEventListener("blur", function () { siteMark(key, false); });
-    });
-  }
-
-  /* ---------- the work samples ---------- */
-  var box = doc.getElementById("ai-samples"), dataNode = doc.getElementById("ai-data");
-  if (!box || !dataNode) return;
-  var samples;
-  try { samples = JSON.parse(dataNode.textContent); } catch (e) { return; }
-  var KINDS = { eyar: renderEyar, room: renderRoom };
-  box.innerHTML = "";
-  samples.forEach(function (s) { if (KINDS[s.kind]) box.appendChild(fold(KINDS[s.kind](s), s)); });
-
-  /* Each sample is a short card that opens on a tap (Ahmad, 23 December 2026, after the hiring panel's notes: the section
-     took 10 of the page's 29 phone screens). The full sample is unchanged inside the card. */
-  function foldBoard(s) {
-    /* three tasks on the room's six checkpoints: one passes, one waits for an OK, one is blocked */
-    var rtl = document.documentElement.dir === "rtl", W = 560, X0 = 44, i, g = "", X = [];
-    function x(v) { return rtl ? W - v : v; }
-    for (i = 0; i < 6; i++) {
-      X.push(96 + i * 74);
-      g += '<path class="pk-post" d="M' + x(X[i]) + ' 62V206"/><circle class="pk-num" cx="' + x(X[i]) + '" cy="38" r="14"/><text x="' + x(X[i]) + '" y="43">' + (i + 1) + "</text>";
-    }
-    /* a lit point stays lit until the task's own token leaves, so the ones that light first stay on longer */
-    function dot(i, y, cls, at) { return '<circle class="pk-dot ' + cls + (cls === "ok" || cls === "bad" ? (at < 20 ? " l1" : at < 31 ? " l2" : " l3") : "") + '" cx="' + x(X[i]) + '" cy="' + y + '" r="6.5" style="animation-delay:' + (at * 9 / 100 - 9).toFixed(2) + 's"/>'; }
-    function lane(y, cls, from, to, last) {
-      var out = '<path class="pk-rail" d="M' + x(X0) + " " + y + "H" + x(X[5] + 40) + '"/>', k;
-      for (k = 0; k < 6; k++) out += '<circle class="pk-off" cx="' + x(X[k]) + '" cy="' + y + '" r="6.5"/>';
-      out += '<g class="pk-lit">';
-      for (k = 0; k <= last; k++) {
-        var at = from + (to - from) * (X[k] - X0) / (X[last] - X0);
-        if (cls === "a" || k < last) out += dot(k, y, "ok", at);
-        else if (cls === "b") out += dot(4, y, "wait", at) + dot(4, y, "ok2", 66) + dot(5, y, "ok2 end", 72);
-        else out += dot(k, y, "bad", at);
-      }
-      return out + '</g><rect class="pk-tok ' + cls + '" x="' + (x(X0) - 11) + '" y="' + (y - 8) + '" width="22" height="16" rx="5"/>';
-    }
-    g += lane(92, "a", 5, 38, 5) + lane(138, "b", 10, 38, 4) + lane(184, "c", 16, 38, 3);
-    return '<svg viewBox="0 0 560 226" aria-hidden="true" style="--s:' + (rtl ? -1 : 1) + '">' + g + "</svg>" +
-      '<div class="pk-key" aria-hidden="true"><span class="ok">' + esc(s.counters.ran) + '</span><span class="wait">' + esc(s.counters.waiting) + '</span><span class="bad">' + esc(s.counters.refused) + "</span></div>";
-  }
-  function fold(card, s) {
-    var head = card.querySelector(".sample-head"), body = document.createElement("div"), peek = document.createElement("div");
-    body.className = "sample-body"; body.id = "sample-" + s.kind; body.hidden = true;
-    while (head.nextSibling) body.appendChild(head.nextSibling);
-    peek.className = "sample-peek";
-    peek.innerHTML =
-      '<div class="pk-media pk-' + s.kind + '">' + (s.film
-        ? '<img src="' + esc(s.film.poster) + '" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="ey-play-ico" aria-hidden="true"></span>'
-        : foldBoard(s)) + "</div>" +
-      '<div class="pk-text"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.peek) + "</p>" +
-        '<button type="button" class="btn pk-open" aria-expanded="false" aria-controls="' + body.id + '">' + esc(s.openLabel) +
-        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
-    function closer() {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "btn btn-small pk-close"; b.textContent = s.closeLabel;
-      b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-controls", body.id);
-      b.addEventListener("click", function () { set(false); });
-      return b;
-    }
-    var top = closer(), end = closer(), open = peek.querySelector(".pk-open"), media = peek.querySelector(".pk-media");
-    top.hidden = true;
-    head.appendChild(top); card.appendChild(peek); card.appendChild(body); body.appendChild(end);
-    function set(on) {
-      var v = body.querySelector("video");
-      if (!on && v && !v.paused) v.pause();
-      peek.hidden = on; body.hidden = !on; top.hidden = !on;
-      card.classList.toggle("is-open", on);
-      (on ? top : open).focus({ preventScroll: true });
-      card.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
-      if (on && window.siteCount) window.siteCount("ai/" + s.kind);
-    }
-    open.addEventListener("click", function () { set(true); });
-    /* a tap on the picture opens the card, and on the film's picture it also starts the film */
-    media.addEventListener("click", function () { set(true); var p = body.querySelector(".ey-play"); if (p) p.click(); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { media.classList.toggle("live", en[en.length - 1].isIntersecting); }).observe(media);
-    return card;
-  }
-
-  /* Eyar. Its own film on a wide stage and the four parts under it jump into it. Three switches stand for Eyar's three
-     checks; the karat on the tag follows how many pass (24, 21, 18, 14), as on Eyar's own About page. */
-  function renderEyar(s) {
-    var card = el("article", "sample sample-eyar");
-    card.setAttribute("aria-labelledby", "eyar-name");
-    var chaps = s.film.chapters.map(function (c) {
-      var ss = c.t % 60;
-      return '<button type="button" class="ey-chap" data-t="' + c.t + '"><span class="ey-chap-t" dir="ltr">' + Math.floor(c.t / 60) + ":" + (ss < 10 ? "0" : "") + ss + "</span>" + esc(c.label) + "</button>";
-    }).join("");
-    var figs = s.figures.map(function (f) {
-      return '<div class="ey-fig"><b dir="ltr" data-n="' + f.value + '">' + fmt(f.value) + "</b><span>" + esc(f.label) + "</span></div>";
-    }).join("");
-    var checks = s.checks.map(function (c, i) {
-      return '<li><button type="button" class="ey-sw" role="switch" aria-checked="false" data-i="' + i + '">' +
-        '<span class="ey-track" aria-hidden="true"><span class="ey-knob"></span></span>' +
-        '<span class="ey-sw-text"><b>' + esc(c.label) + "</b><span>" + esc(c.rule) + "</span></span></button></li>";
-    }).join("");
-    var dots = s.checks.map(function (c) { return "<i><em>" + esc(c.label) + "</em></i>"; }).join("");
-    var segs = s.grades.map(function (g, p) {
-      return '<button type="button" class="ey-seg" data-p="' + p + '" aria-pressed="false" style="--w:' + g.count + ";--c:" + g.color + '"' +
-        ' aria-label="' + esc(s.karatWord + " " + g.karat + ": " + fmt(g.count)) + '"><span class="ey-seg-bar" aria-hidden="true"></span><span class="ey-seg-k" aria-hidden="true" dir="ltr">' + g.karat + "</span></button>";
-    }).join("");
-    var facts = s.facts.map(function (f) { return "<div><h5>" + esc(f.label) + "</h5><p>" + esc(f.text) + "</p></div>"; }).join("");
-
-    card.innerHTML =
-      '<div class="sample-head">' +
-        '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224.00 150.00 A96 96 0 0 0 164.74 61.31 L147.90 101.96 A52 52 0 0 1 180.00 150.00 Z" fill="#1F2420"/><path d="M156.47 43.75 A110 110 0 0 0 99.53 43.75 L114.54 99.77 A52 52 0 0 1 141.46 99.77 Z" fill="#B38E33"/><path d="M91.26 61.31 A96 96 0 0 0 32.00 150.00 L76.00 150.00 A52 52 0 0 1 108.10 101.96 Z" fill="#1F2420"/><rect x="32" y="158" width="44" height="54" rx="3" fill="#1F2420"/><rect x="180" y="158" width="44" height="54" rx="3" fill="#1F2420"/></svg>' +
-        '<h3 id="eyar-name">' + esc(s.name) + "</h3>" +
-        '<span class="sample-tag">' + esc(s.status) + "</span>" +
-        '<span class="sample-kicker">' + esc(s.kicker) + "</span>" +
-      "</div>" +
-      '<div class="ey-stage">' +
-        '<div class="film ey-film"><video preload="none" playsinline aria-label="' + esc(s.film.label) + '" poster="' + esc(s.film.poster) + '"><source src="' + esc(s.film.src) + '" type="video/mp4"></video>' +
-          '<button type="button" class="ey-play"><span class="ey-play-ico" aria-hidden="true"></span><span class="ey-play-text"><b>' + esc(s.film.playTitle) + "</b><span>" + esc(s.film.playSub) + "</span></span></button></div>" +
-        '<div class="ey-chapters" role="group" aria-label="' + esc(s.film.chaptersLabel) + '">' + chaps + "</div>" +
-      "</div>" +
-      '<div class="sample-intro"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.line) + "</p></div>" +
-      '<div class="ey-figs">' + figs + "</div>" +
-      '<div class="ey-try">' +
-        '<div class="ey-set"><h4 id="eyar-try">' + esc(s.tryLabel) + "</h4>" +
-          '<ul class="ey-checks" aria-labelledby="eyar-try">' + checks + "</ul>" +
-          '<p class="ey-note">' + esc(s.checksNote) + "</p></div>" +
-        '<div class="ey-read">' +
-          '<div class="ey-hang" aria-hidden="true"><div class="ey-tag"><span class="ey-tag-hole"></span><span class="ey-tag-lbl">' + esc(s.tagLabel) + '</span><b class="ey-tag-num" dir="ltr"></b><span class="ey-tag-dots">' + dots + "</span></div></div>" +
-          '<div class="ey-live" aria-live="polite" aria-atomic="true"><p class="ey-rule"></p></div>' +
-          '<div class="ey-bar" role="group" aria-label="' + esc(s.barLabel) + '">' + segs + "</div>" +
-          '<p class="ey-count" aria-live="polite"></p>' +
-          '<p class="ey-barlabel">' + esc(s.barLabel) + "</p>" +
-        "</div>" +
-      "</div>" +
-      outcomesBlock(s) +
-      '<div class="ey-facts"><h4>' + esc(s.factsLabel) + "</h4>" + facts + "</div>" +
-      '<div class="sample-foot"><p class="role">' + esc(s.role) + "</p><p>" + esc(s.measured) + "</p></div>";
-
-    /* the film: play is called inside the tap itself, because a phone refuses a film started later */
-    var video = card.querySelector("video"), filmBox = card.querySelector(".ey-film");
-    var chapBtns = card.querySelectorAll(".ey-chap");
-    function playFrom(t) {
-      if (t !== null) {
-        if (video.readyState >= 1) { try { video.currentTime = t; } catch (e) {} }
-        else {
-          video.addEventListener("loadedmetadata", function once() {
-            video.removeEventListener("loadedmetadata", once);
-            try { video.currentTime = t; } catch (e) {}
-          });
-        }
-      }
-      var pr = video.play();
-      if (pr && pr.catch) pr.catch(function () {});
-    }
-    video.addEventListener("play", function () { video.controls = true; filmBox.classList.add("playing"); });
-    video.addEventListener("timeupdate", function () {
-      var cur = -1, i;
-      for (i = 0; i < chapBtns.length; i++) if (video.currentTime >= +chapBtns[i].getAttribute("data-t")) cur = i;
-      for (i = 0; i < chapBtns.length; i++) {
-        if (i === cur) chapBtns[i].setAttribute("aria-current", "true"); else chapBtns[i].removeAttribute("aria-current");
-      }
-    });
-    card.querySelector(".ey-play").addEventListener("click", function () { playFrom(null); });
-    for (var c = 0; c < chapBtns.length; c++) {
-      chapBtns[c].addEventListener("click", function () { playFrom(+this.getAttribute("data-t")); });
-    }
-
-    /* the karat */
-    var on = [false, false, false];
-    var sw = card.querySelectorAll(".ey-sw"), dotEls = card.querySelectorAll(".ey-tag-dots i"), segBtns = card.querySelectorAll(".ey-seg");
-    var tag = card.querySelector(".ey-tag"), numEl = card.querySelector(".ey-tag-num");
-    var ruleEl = card.querySelector(".ey-rule"), countEl = card.querySelector(".ey-count");
-    var shown = s.grades[0].karat, raf = 0, settle = 0;
-    function tween(to) {
-      if (raf) cancelAnimationFrame(raf);
-      clearTimeout(settle);
-      raf = 0;
-      if (reduced || shown === to) { shown = to; numEl.textContent = to; return; }
-      settle = setTimeout(function () { if (raf) cancelAnimationFrame(raf); raf = 0; shown = to; numEl.textContent = to; }, 400);
-      var from = shown, t0 = 0;
-      raf = requestAnimationFrame(function step(t) {
-        if (!t0) t0 = t;
-        var k = Math.min(1, (t - t0) / 320);
-        shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-        numEl.textContent = shown;
-        if (k < 1) raf = requestAnimationFrame(step); else { shown = to; raf = 0; }
-      });
-    }
-    function swing() {
-      if (reduced) return;
-      tag.classList.remove("swing");
-      void tag.offsetWidth;
-      tag.classList.add("swing");
-    }
-    function update(move) {
-      var p = on.filter(Boolean).length, g = s.grades[p];
-      tag.style.setProperty("--ey-n", g.onInk);
-      for (var i = 0; i < sw.length; i++) {
-        sw[i].setAttribute("aria-checked", on[i] ? "true" : "false");
-        dotEls[i].classList.toggle("on", on[i]);
-      }
-      for (var q = 0; q < segBtns.length; q++) segBtns[q].setAttribute("aria-pressed", q === p ? "true" : "false");
-      tween(g.karat);
-      if (move) swing();
-      ruleEl.innerHTML = '<span class="sr-only">' + esc(s.karatWord + " " + g.karat + ". ") + "</span>" + esc(g.rule);
-      countEl.innerHTML = esc(s.countLine).replace("{count}", "<b>" + num(g.count) + "</b>").replace("{total}", num(s.total)).replace("{karat}", num(g.karat));
-    }
-    for (var a = 0; a < sw.length; a++) {
-      sw[a].addEventListener("click", function () {
-        var i = +this.getAttribute("data-i");
-        on[i] = !on[i];
-        update(true);
-      });
-    }
-    for (var b = 0; b < segBtns.length; b++) {
-      segBtns[b].addEventListener("click", function () {
-        var p = +this.getAttribute("data-p");
-        on = [p > 0, p > 1, p > 2];
-        update(true);
-      });
-    }
-    numEl.textContent = shown;
-    update(false);
-    onceInView(card.querySelector(".ey-figs"), 0.4, function () {
-      var bs = card.querySelectorAll(".ey-fig b");
-      for (var i = 0; i < bs.length; i++) countUp(bs[i], +bs[i].getAttribute("data-n"), 900);
-    });
-    onceInView(card.querySelector(".ey-hang"), 0.6, swing);
-    return card;
-  }
-
-  /* The control room as a concept. Each example task is a token that travels through the room's six checkpoints, from
-     the right, in the order its runner checks them. A task that changes data asks for an OK on its figures before it
-     starts. A task the screen already knows cannot start has its button off and says why; a start from elsewhere is still
-     checked, and is refused at that checkpoint. A check-up evaluates the health strip and raises an alert once. */
-  function renderRoom(s) {
-    var card = el("article", "sample sample-room");
-    card.setAttribute("aria-labelledby", "room-name");
-    var G = s.gates.length, X = s.gates.map(function (g, i) { return 6 + i * (88 / (G - 1)); });
-    function secsText(n) {
-      if (n === 1) return s.secs.one;
-      if (n === 2) return s.secs.two;
-      return (n <= 10 ? s.secs.few : s.secs.many).replace("{n}", n);
-    }
-    var tabs = s.fields.map(function (f, i) {
-      return '<button type="button" class="rg-field" aria-pressed="' + (i === 0) + '" data-f="' + i + '">' + esc(f.name) + "</button>";
-    }).join("");
-    var gateHead = s.gates.map(function (g, i) {
-      return '<span class="rg-gate" style="--x:' + X[i] + '" title="' + esc(s.gateNotes[i]) + '"><i>' + (i + 1) + '</i><span class="rg-gn">' + esc(g) + "</span></span>";
-    }).join("");
-    var legend = s.gates.map(function (g, i) { return "<li><i>" + (i + 1) + "</i>" + esc(g) + "</li>"; }).join("");
-    var posts = X.map(function (x) { return '<i style="--x:' + x + '"></i>'; }).join("");
-    var counters = ["ran", "refused", "waiting", "alerts"].map(function (k) {
-      return '<span class="rg-c rg-c-' + k + '"><b data-c="' + k + '" dir="ltr">0</b>' + esc(s.counters[k]) + "</span>";
-    }).join("");
-    var figs = s.figures.map(function (f) {
-      return '<div class="ey-fig"><b dir="ltr" data-n="' + f.value + '">' + fmt(f.value) + "</b><span>" + esc(f.label) + "</span></div>";
-    }).join("");
-    var facts = s.facts.map(function (f) { return "<div><h5>" + esc(f.label) + "</h5><p>" + esc(f.text) + "</p></div>"; }).join("");
-
-    card.innerHTML =
-      '<div class="sample-head"><span class="rm-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-        '<h3 id="room-name">' + esc(s.name) + '</h3><span class="sample-tag">' + esc(s.status) + '</span><span class="sample-kicker">' + esc(s.kicker) + "</span></div>" +
-      '<div class="sample-intro"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.line) + "</p></div>" +
-      '<div class="rg-stage">' +
-        '<div class="rg-top"><div class="rg-name"><i class="rg-beat-dot" aria-hidden="true"></i>' + esc(s.roomTitle) +
-          '<svg class="rg-ecg" viewBox="0 0 160 28" aria-hidden="true"><path d="M0 14 H52 L58 4 L64 24 L70 14 H96 L101 8 L106 20 L110 14 H160"/></svg>' +
-          '<span class="rg-beat">' + esc(s.beatLabel) + ' <time dir="ltr">--:--:--</time></span></div>' +
-          '<div class="rg-counters">' + counters + "</div>" +
-          '<button type="button" class="rg-stop" role="switch" aria-checked="false"><span class="rg-stop-track" aria-hidden="true"><span></span></span>' + esc(s.stopLabel) + "</button></div>" +
-        '<p class="rg-demo">' + esc(s.demoLabel) + "</p>" +
-        '<div class="rg-fields" role="group" aria-label="' + esc(s.fieldsLabel) + '">' + tabs + "</div>" +
-        '<ol class="rg-legend" aria-label="' + esc(s.gatesLabel) + '">' + legend + "</ol>" +
-        '<div class="rg-board"><div class="rg-head"><span></span><div class="rg-gates">' + gateHead + "</div><span></span></div>" +
-          '<div class="rg-body"><div class="rg-posts" aria-hidden="true">' + posts + '</div><div class="rg-lanes" aria-live="polite"></div></div></div>' +
-        '<div class="rg-bottom"><div class="rg-health"><h5>' + esc(s.healthLabel) + '</h5><ul></ul><p class="rg-note">' + esc(s.healthNote) + "</p></div>" +
-          '<div class="rg-log"><h5>' + esc(s.logLabel) + "</h5><ol></ol></div></div>" +
-        '<div class="rg-confirm" hidden><div class="rg-confirm-box" role="dialog" aria-modal="true" aria-labelledby="rg-confirm-title">' +
-          '<p class="rg-confirm-job"></p><h5 id="rg-confirm-title">' + esc(s.confirm.title) + "</h5><dl></dl>" +
-          '<p class="rg-confirm-rule">' + esc(s.confirm.rule) + '</p><div class="rg-confirm-do"><button type="button" class="rg-yes">' + esc(s.confirm.yes) +
-          '</button><button type="button" class="rg-no">' + esc(s.confirm.no) + "</button></div></div></div>" +
-      "</div>" +
-      outcomesBlock(s) +
-      '<div class="ey-figs">' + figs + "</div>" +
-      '<div class="ey-facts"><h4>' + esc(s.factsLabel) + "</h4>" + facts + "</div>" +
-      '<div class="sample-foot"><p class="role">' + esc(s.role) + "</p><p>" + esc(s.measured) + "</p></div>";
-
-    var stage = card.querySelector(".rg-stage"), lanesBox = card.querySelector(".rg-lanes"), logBox = card.querySelector(".rg-log ol");
-    var healthBox = card.querySelector(".rg-health ul"), confirmBox = card.querySelector(".rg-confirm"), stopBtn = card.querySelector(".rg-stop");
-    var field = 0, stopped = false, auto = true, autoStep = 0, pending = null, raised = {}, timers = [], last = [];
-    var count = { ran: 0, refused: 0, waiting: 0, alerts: 0 };
-    function later(fn, ms) {
-      var t = setTimeout(function () { var k = timers.indexOf(t); if (k >= 0) timers.splice(k, 1); fn(); }, reduced ? 0 : ms);
-      timers.push(t); return t;
-    }
-    function clock() { var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); }
-    function bump(k, d) { count[k] = Math.max(0, count[k] + d); card.querySelector('[data-c="' + k + '"]').textContent = count[k]; }
-    function log(name, text, tone) {
-      var li = doc.createElement("li");
-      if (tone) li.className = "t-" + tone;
-      li.innerHTML = '<time dir="ltr">' + clock() + "</time><b>" + esc(name) + "</b><span>" + esc(text) + "</span>";
-      logBox.insertBefore(li, logBox.firstChild);
-      while (logBox.children.length > 6) logBox.removeChild(logBox.lastChild);
-    }
-    function lane(i) { return lanesBox.children[i]; }
-    function job(i) { return s.fields[field].jobs[i]; }
-    function state(i) { return lane(i).getAttribute("data-state"); }
-    function setState(i, st) { lane(i).setAttribute("data-state", st); }
-    /* a lane shows its last outcome; while the general stop is on, an idle lane shows why its button is off instead */
-    function paint(i) {
-      var busy = state(i) === "running" || state(i) === "waiting", st = lane(i).querySelector(".rg-status");
-      st.textContent = stopped && !busy ? s.states.stopOff : last[i];
-      st.classList.toggle("is-off", (stopped && !busy) || (job(i).kind === "blocked" && state(i) === "idle"));
-      lane(i).querySelector(".rg-run").disabled = busy || stopped || job(i).kind === "blocked";
-    }
-    function status(i, text) { last[i] = text; paint(i); }
-    function mark(i, g, st) { var d = lane(i).querySelectorAll(".rg-dot")[g]; d.className = "rg-dot" + (st ? " " + st : ""); }
-    function moveTo(i, g) { lane(i).querySelector(".rg-token").style.setProperty("--x", g < 0 ? 0 : X[g]); }
-    function drawLanes() {
-      var jobs = s.fields[field].jobs;
-      last = [];
-      lanesBox.innerHTML = jobs.map(function (j, i) {
-        var dots = X.map(function (x, g) { return '<span class="rg-dot' + (j.kind === "blocked" && g === j.gate ? " block" : "") + '" style="--x:' + x + '"></span>'; }).join("");
-        return '<div class="rg-lane" data-state="idle"><div class="rg-job"><b>' + esc(j.name) + '</b><span class="rg-level">' + esc(s.levels[j.kind]) +
-          '</span><span class="rg-status" id="rg-st-' + i + '"></span></div><div class="rg-track"><span class="rg-rail"></span>' + dots +
-          '<span class="rg-bar" style="--x:' + X[1] + '"></span><span class="rg-token" style="--x:0"></span></div>' +
-          '<button type="button" class="rg-run" data-i="' + i + '" aria-describedby="rg-st-' + i + '">' + esc(s.runLabel) + "</button></div>";
-      }).join("");
-      jobs.forEach(function (j, i) { status(i, j.kind === "blocked" ? s.states.off.replace("{why}", j.why) : s.states.idle); });
-      healthBox.innerHTML = s.fields[field].health.map(function (r) {
-        return '<li class="h-wait"><i aria-hidden="true"></i><b>' + esc(r.name) + "</b><span>" + esc(r.note) + "</span></li>";
-      }).join("");
-    }
-    function beat() {
-      card.querySelector(".rg-beat time").textContent = clock();
-      stage.classList.remove("beat"); void stage.offsetWidth; stage.classList.add("beat");
-      var h = s.fields[field].health;
-      [].forEach.call(healthBox.children, function (li, k) {
-        var r = h[k], cls = "h-" + r.state, txt = r.note + ". " + s.healthStates[r.state], sp = li.querySelector("span");
-        if (li.className !== cls) li.className = cls;
-        if (sp.textContent !== txt) sp.textContent = txt;
-        var key = field + ":" + k;
-        if (r.state === "bad" && !raised[key]) { raised[key] = 1; bump("alerts", 1); log(r.name, s.healthStates.bad + ": " + r.note, "bad"); }
-      });
-    }
-    function reset(i) {
-      [].forEach.call(lane(i).querySelectorAll(".rg-dot"), function (d) { d.className = "rg-dot"; });
-      moveTo(i, -1);
-    }
-    function run(i, from) {
-      var j = job(i), g = 0;
-      reset(i);
-      setState(i, "running"); status(i, from === "cli" ? s.states.cli : s.states.running);
-      log(j.name, from === "cli" ? s.states.cliLog : s.states.reqLog);
-      (function step() {
-        moveTo(i, g);
-        later(function () {
-          var name = s.gates[g];
-          if (g === 1 && stopped) return refuse(i, g, s.states.refused.replace("{gate}", name).replace("{n}", g + 1).replace("{why}", s.states.stopWhy));
-          if (j.kind === "blocked" && g === j.gate) return refuse(i, g, s.states.refused.replace("{gate}", name).replace("{n}", g + 1).replace("{why}", j.why));
-          var skip = g === 4 && j.kind !== "ask";
-          mark(i, g, skip ? "skip" : "pass");
-          log(j.name, skip ? name + ": " + s.notNeeded : g === 4 ? name + ": " + s.yesGiven : name, g === G - 1 ? "good" : "");
-          if (g === G - 1) {
-            setState(i, "ok"); status(i, s.states.ok.replace("{s}", secsText(j.secs || 3))); bump("ran", 1);
-            if (auto) later(autoNext, 700);
-            return;
-          }
-          g++;
-          later(step, 90);
-        }, 400);
-      })();
-    }
-    function refuse(i, g, text) {
-      mark(i, g, "fail"); setState(i, "refused"); status(i, text); bump("refused", 1); log(job(i).name, text, "bad");
-      lane(i).classList.remove("shake"); void lane(i).offsetWidth; lane(i).classList.add("shake");
-      if (auto) later(autoNext, 800);
-    }
-    function onKey(e) { if (e.key === "Escape") { stopAuto(); closeAsk(false); } }
-    /* a task that changes data shows its figures first, read at the moment of the request; it starts only on an OK */
-    function ask(i) {
-      var j = job(i);
-      reset(i);
-      pending = i; setState(i, "waiting"); status(i, s.states.waiting); bump("waiting", 1); log(j.name, s.states.askLog);
-      confirmBox.querySelector(".rg-confirm-job").textContent = j.name;
-      confirmBox.querySelector("dl").innerHTML = j.figures.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
-      confirmBox.hidden = false;
-      var bx = confirmBox.querySelector(".rg-confirm-box");
-      var top = lane(i).getBoundingClientRect().top - stage.getBoundingClientRect().top;
-      bx.style.marginTop = Math.max(12, top - bx.offsetHeight - 10) + "px";
-      doc.addEventListener("keydown", onKey);
-      if (!auto) {
-        bx.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
-        confirmBox.querySelector(".rg-yes").focus({ preventScroll: true });
-      }
-    }
-    function closeAsk(yes) {
-      if (pending === null) return;
-      var i = pending, j = job(i);
-      pending = null; confirmBox.hidden = true; bump("waiting", -1);
-      doc.removeEventListener("keydown", onKey);
-      if (yes && !stopped) { run(i, "yes"); return; }
-      setState(i, "cancelled"); status(i, s.states.cancelled); log(j.name, s.states.cancelled);
-    }
-    function autoNext() {
-      if (!auto) return;
-      var jobs = s.fields[field].jobs;
-      if (autoStep >= jobs.length || stopped) { auto = false; return; }
-      var k = autoStep++;
-      later(function () {
-        if (!auto) return;
-        if (jobs[k].kind === "ask") ask(k); else run(k, jobs[k].kind === "blocked" ? "cli" : "ui");
-      }, 500);
-    }
-    function stopAuto() { auto = false; }
-    lanesBox.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest(".rg-run") : null;
-      if (!b || b.disabled) return;
-      stopAuto();
-      var i = +b.getAttribute("data-i");
-      if (job(i).kind === "ask") ask(i); else run(i, "ui");
-    });
-    confirmBox.querySelector(".rg-yes").addEventListener("click", function () { stopAuto(); closeAsk(true); });
-    confirmBox.querySelector(".rg-no").addEventListener("click", function () { stopAuto(); closeAsk(false); });
-    stopBtn.addEventListener("click", function () {
-      stopAuto(); stopped = !stopped;
-      stopBtn.setAttribute("aria-checked", stopped ? "true" : "false");
-      stage.classList.toggle("is-stopped", stopped);
-      log(s.stopLabel, stopped ? s.states.stopOnLog : s.states.stopOffLog, stopped ? "bad" : "");
-      for (var i = 0; i < lanesBox.children.length; i++) paint(i);
-    });
-    [].forEach.call(card.querySelectorAll(".rg-field"), function (b) {
-      b.addEventListener("click", function () {
-        if (b.getAttribute("aria-pressed") === "true") return;
-        stopAuto(); if (pending !== null) closeAsk(false);
-        timers.forEach(clearTimeout); timers = [];
-        field = +b.getAttribute("data-f");
-        [].forEach.call(card.querySelectorAll(".rg-field"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        drawLanes(); beat();
-      });
-    });
-    drawLanes();
-    onceInView(card.querySelector(".rg-board"), 0.5, function () {
-      beat();
-      setInterval(beat, 6000);
-      if (reduced) { auto = false; return; }
-      later(autoNext, 700);
-    });
-    onceInView(card.querySelector(".ey-figs"), 0.4, function () {
-      var bs = card.querySelectorAll(".ey-fig b");
-      for (var i = 0; i < bs.length; i++) countUp(bs[i], +bs[i].getAttribute("data-n"), 900);
-    });
-    return card;
-  }
+(function() {
+ if (location.hostname !== "a-alahmadi.github.io") return;
+ var lang = document.documentElement.lang === "ar" ? "ar" : "en", wait = [], seen = {};
+ function send(p) {
+  var g = window.goatcounter;
+  if (g && g.count) g.count({
+   path: p,
+   title: p,
+   event: true
+  }); else if (wait && wait.length < 30) wait.push(p);
+ }
+ window.siteCount = function(what) {
+  what = lang + "/" + what;
+  if (seen[what]) return;
+  seen[what] = 1;
+  send(what);
+ };
+ document.addEventListener("click", function(e) {
+  var a = e.target.closest && e.target.closest("a[href]"), h = a ? a.getAttribute("href") : "";
+  if (!a) return;
+  if (/_CV(_AR)?\.pdf$/.test(h)) window.siteCount("cv"); else if (/wa\.me|whatsapp/.test(h)) window.siteCount("whatsapp"); else if (/^mailto:/.test(h)) window.siteCount("email"); else if (/linkedin\.com/.test(h)) window.siteCount("linkedin"); else if (a.classList.contains("door")) window.siteCount("door/" + h.replace(/\?.*$/, "").replace(/^.*?([^\/]+?)(\.\w+|\/)?$/, "$1"));
+ }, true);
+ document.addEventListener("play", function(e) {
+  var s = e.target.querySelector && (e.target.querySelector("source") || e.target), u = s && s.getAttribute("src");
+  if (u) window.siteCount("film/" + u.replace(/^.*\/|\.\w+(\?.*)?$/g, ""));
+ }, true);
+ var js = document.createElement("script");
+ js.async = true;
+ js.src = "https://gc.zgo.at/count.js";
+ js.setAttribute("data-goatcounter", "https://a-alahmadi.goatcounter.com/count");
+ js.onload = function() {
+  var q = wait;
+  wait = null;
+  q.forEach(send);
+ };
+ document.head.appendChild(js);
 })();
 
+(function() {
+ "use strict";
+ var doc = document, root = doc.documentElement;
+ var rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+ var reduced = rmQuery.matches;
+ if (rmQuery.addEventListener) rmQuery.addEventListener("change", function(e) {
+  reduced = e.matches;
+ });
+ var T = window.AR_UI;
+ function all(sel, ctx) {
+  return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel));
+ }
+ var moreGrid = doc.getElementById("more-grid");
+ var moreBtn = doc.getElementById("more-btn");
+ if (moreBtn && moreGrid) {
+  moreBtn.addEventListener("click", function() {
+   var open = moreGrid.classList.toggle("open");
+   moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+   moreBtn.querySelector("span").textContent = open ? T.fewer : T.more;
+   if (open) {
+    all("[data-reveal]", moreGrid).forEach(function(n) {
+     n.classList.add("in");
+    });
+    moreGrid.scrollIntoView({
+     behavior: reduced ? "auto" : "smooth",
+     block: "start"
+    });
+   } else {
+    moreBtn.scrollIntoView({
+     behavior: reduced ? "auto" : "smooth",
+     block: "center"
+    });
+   }
+  });
+ }
+ var caseBox = doc.getElementById("case");
+ var caseClose = doc.getElementById("case-close");
+ var lastFocus = null, closeTimer = null, current = null;
+ var ADDR = "#project-";
+ var shown = null;
+ var landed = false;
+ function idInAddress() {
+  var h = window.location.hash || "";
+  if (h.indexOf(ADDR) !== 0) return null;
+  try {
+   return decodeURIComponent(h.slice(ADDR.length));
+  } catch (e) {
+   return h.slice(ADDR.length);
+  }
+ }
+ function writeAddress(id, push) {
+  try {
+   if (push) history.pushState({
+    projectCase: true
+   }, "", ADDR + id); else history.replaceState(history.state, "", ADDR + id);
+  } catch (e) {}
+ }
+ function leaveAddress() {
+  if (idInAddress() === null) return;
+  try {
+   if (history.state && history.state.projectCase) {
+    history.back();
+    return;
+   }
+   history.replaceState(history.state, "", window.location.pathname + window.location.search);
+  } catch (e) {}
+ }
+ function landing(id) {
+  var c = null;
+  all("[data-case-open]").forEach(function(b) {
+   if (!c && b.getAttribute("data-case-open") === id) c = b;
+  });
+  return c && c.offsetParent !== null ? c : moreBtn;
+ }
+ function initGallery(art) {
+  if (art.getAttribute("data-ready")) return;
+  art.setAttribute("data-ready", "1");
+  var gal = art.querySelector(".gallery");
+  var prevBtn = art.querySelector(".gnav.prev"), nextBtn = art.querySelector(".gnav.next");
+  if (!gal || !prevBtn || !nextBtn) return;
+  var figs = all("figure", gal);
+  var rtl = getComputedStyle(gal).direction === "rtl";
+  function fromStart(el) {
+   var g = gal.getBoundingClientRect(), r = el.getBoundingClientRect();
+   return rtl ? g.right - r.right : r.left - g.left;
+  }
+  function scrolled() {
+   return Math.abs(gal.scrollLeft);
+  }
+  function updateNav() {
+   prevBtn.disabled = scrolled() <= 4;
+   nextBtn.disabled = scrolled() >= gal.scrollWidth - gal.clientWidth - 4;
+  }
+  function moveBy(d) {
+   gal.scrollBy({
+    left: rtl ? -d : d,
+    behavior: reduced ? "auto" : "smooth"
+   });
+  }
+  nextBtn.addEventListener("click", function() {
+   for (var k = 0; k < figs.length; k++) {
+    var d = fromStart(figs[k]);
+    if (d > 8) {
+     moveBy(d);
+     return;
+    }
+   }
+   moveBy(gal.scrollWidth);
+  });
+  prevBtn.addEventListener("click", function() {
+   for (var k = figs.length - 1; k >= 0; k--) {
+    var d = fromStart(figs[k]);
+    if (d < -8) {
+     moveBy(d);
+     return;
+    }
+   }
+   moveBy(-gal.scrollWidth);
+  });
+  gal.addEventListener("scroll", updateNav, {
+   passive: true
+  });
+  art._updateNav = updateNav;
+  all("[data-goto]", art).forEach(function(b) {
+   b.addEventListener("click", function() {
+    openCase(b.getAttribute("data-goto"), "step");
+    caseBox.scrollTop = 0;
+   });
+  });
+ }
+ function openCase(id, how) {
+  var art = doc.getElementById("case-" + id);
+  if (!art) return;
+  if (window.siteCount) window.siteCount("project/" + id);
+  clearTimeout(closeTimer);
+  closeTimer = null;
+  if (caseBox.hidden) {
+   landed = how === "address";
+   lastFocus = landed ? landing(id) : doc.activeElement;
+  }
+  all(".case-doc", caseBox).forEach(function(a) {
+   if (a !== art) {
+    a.hidden = true;
+    var v = a.querySelector("video");
+    if (v && !v.paused) v.pause();
+   }
+  });
+  art.hidden = false;
+  current = art;
+  all('img[loading="lazy"]', art).forEach(function(im) {
+   im.loading = "eager";
+  });
+  initGallery(art);
+  caseBox.setAttribute("aria-labelledby", "case-title-" + id);
+  caseBox.hidden = false;
+  var gal = art.querySelector(".gallery");
+  if (gal) gal.scrollLeft = 0;
+  if (art._updateNav) {
+   art._updateNav();
+   setTimeout(art._updateNav, 300);
+  }
+  var reveal = function() {
+   caseBox.classList.add("open");
+  };
+  var revealFallback = setTimeout(reveal, 60);
+  requestAnimationFrame(function() {
+   clearTimeout(revealFallback);
+   reveal();
+  });
+  doc.body.style.overflow = "hidden";
+  caseClose.focus();
+  shown = id;
+  if (how === "card") writeAddress(id, true); else if (how === "step") writeAddress(id, false);
+ }
+ function closeCase(byAddress) {
+  caseBox.classList.remove("open");
+  doc.body.style.overflow = "";
+  if (current) {
+   var v = current.querySelector("video");
+   if (v && !v.paused) v.pause();
+  }
+  var done = function() {
+   caseBox.hidden = true;
+  };
+  if (reduced) {
+   done();
+  } else {
+   closeTimer = setTimeout(done, 380);
+  }
+  if (lastFocus && lastFocus.focus) {
+   if (landed) {
+    lastFocus.focus({
+     preventScroll: true
+    });
+    try {
+     lastFocus.scrollIntoView({
+      block: "center",
+      behavior: "instant"
+     });
+    } catch (e) {
+     lastFocus.scrollIntoView();
+    }
+   } else {
+    lastFocus.focus();
+   }
+  }
+  landed = false;
+  shown = null;
+  if (byAddress !== true) leaveAddress();
+ }
+ function followAddress() {
+  var id = idInAddress();
+  if (id !== null && doc.getElementById("case-" + id)) {
+   if (shown !== id) openCase(id, "address");
+   return;
+  }
+  if (shown !== null) closeCase(true);
+  var work = doc.getElementById("projects");
+  if (id !== null && work) work.scrollIntoView();
+ }
+ if (caseBox && caseClose) {
+  all("[data-case-open]").forEach(function(b) {
+   b.addEventListener("click", function() {
+    openCase(b.getAttribute("data-case-open"), "card");
+   });
+  });
+  caseClose.addEventListener("click", closeCase);
+  caseBox.addEventListener("click", function(e) {
+   if (e.target === caseBox) closeCase();
+  });
+  caseBox.addEventListener("keydown", function(e) {
+   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+   var tag = (doc.activeElement || {}).tagName;
+   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "VIDEO" || !current) return;
+   var rtl = getComputedStyle(caseBox).direction === "rtl";
+   var forward = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
+   var btn = current.querySelector(forward ? ".gnav.next" : ".gnav.prev");
+   if (btn && !btn.disabled) {
+    btn.click();
+    e.preventDefault();
+   }
+  });
+  caseBox.addEventListener("keydown", function(e) {
+   if (e.key !== "Tab" || !current) return;
+   var f = [ caseClose ].concat(all("button:not([disabled]), a[href], video[controls]", current));
+   var first = f[0], last = f[f.length - 1];
+   if (e.shiftKey && doc.activeElement === first) {
+    last.focus();
+    e.preventDefault();
+   } else if (!e.shiftKey && doc.activeElement === last) {
+    first.focus();
+    e.preventDefault();
+   }
+  });
+  window.addEventListener("popstate", followAddress);
+  window.addEventListener("hashchange", followAddress);
+  followAddress();
+ }
+ var strip = doc.querySelector(".marquee");
+ function loadStrip() {
+  all('img[loading="lazy"]', strip).forEach(function(im) {
+   im.loading = "eager";
+  });
+ }
+ if (strip) {
+  if ("IntersectionObserver" in window) {
+   var sio = new IntersectionObserver(function(en) {
+    if (en[0].isIntersecting) {
+     loadStrip();
+     sio.disconnect();
+    }
+   }, {
+    rootMargin: "800px 0px"
+   });
+   sio.observe(strip);
+  } else {
+   loadStrip();
+  }
+ }
+ if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(entries) {
+   entries.forEach(function(en) {
+    if (en.isIntersecting) {
+     en.target.classList.add("in");
+     io.unobserve(en.target);
+    }
+   });
+  }, {
+   threshold: .12,
+   rootMargin: "0px 0px -6% 0px"
+  });
+  all("[data-reveal]").forEach(function(n) {
+   io.observe(n);
+  });
+ } else {
+  all("[data-reveal]").forEach(function(n) {
+   n.classList.add("in");
+  });
+ }
+ var statsBox = doc.getElementById("stats");
+ if (statsBox && "IntersectionObserver" in window && !reduced) {
+  var nums = all("[data-target]", statsBox);
+  nums.forEach(function(n) {
+   n.textContent = n.getAttribute("data-prefix") + "0" + n.getAttribute("data-suffix");
+  });
+  var counted = false;
+  var cio = new IntersectionObserver(function(entries) {
+   entries.forEach(function(en) {
+    if (!en.isIntersecting || counted) return;
+    counted = true;
+    cio.disconnect();
+    nums.forEach(function(n) {
+     var target = parseInt(n.getAttribute("data-target"), 10);
+     var pre = n.getAttribute("data-prefix"), suf = n.getAttribute("data-suffix");
+     var t0 = null;
+     function tick(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / 1200, 1);
+      k = 1 - Math.pow(1 - k, 3);
+      n.textContent = pre + Math.round(target * k) + suf;
+      if (k < 1) requestAnimationFrame(tick);
+     }
+     requestAnimationFrame(tick);
+    });
+   });
+  }, {
+   threshold: .4
+  });
+  cio.observe(statsBox);
+ }
+ (function() {
+  var v = document.querySelector(".screens-film video");
+  if (!v) return;
+  v.muted = true;
+  v.loop = true;
+  v.removeAttribute("controls");
+  var names = document.querySelectorAll(".screens-film .scr-list li"), shown = 0;
+  v.addEventListener("timeupdate", function() {
+   var k = v.currentTime < 3 ? 0 : (1 + Math.floor((v.currentTime - 3) / (1600 / 30 / 12))) % names.length;
+   if (k === shown) return;
+   names[shown].classList.remove("on");
+   names[k].classList.add("on");
+   shown = k;
+  });
+  function still() {
+   return false;
+  }
+  function go() {
+   if (still()) {
+    v.pause();
+    return;
+   }
+   v.preload = "auto";
+   var p = v.play();
+   if (p && p.catch) p.catch(function() {});
+  }
+  if (!("IntersectionObserver" in window)) {
+   go();
+   return;
+  }
+  new IntersectionObserver(function(en) {
+   en.forEach(function(e) {
+    if (e.isIntersecting) go(); else v.pause();
+   });
+  }, {
+   rootMargin: "120px 0px"
+  }).observe(v);
+ })();
+ var bar = doc.querySelector(".progress");
+ var ticking = false;
+ if (bar) window.addEventListener("scroll", function() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(function() {
+   var max = root.scrollHeight - root.clientHeight;
+   bar.style.width = (max > 0 ? root.scrollTop / max * 100 : 0) + "%";
+   ticking = false;
+  });
+ }, {
+  passive: true
+ });
+ if (window.matchMedia("(pointer: fine)").matches) {
+  doc.addEventListener("mousemove", function(e) {
+   if (reduced) return;
+   all("[data-magnetic]").forEach(function(b) {
+    var r = b.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = e.clientX - cx, dy = e.clientY - cy;
+    var dist = Math.hypot(dx, dy);
+    if (dist < 110 && dist > 0) {
+     var pull = (110 - dist) / 110 * 8;
+     b.style.transform = "translate(" + dx / dist * pull + "px," + dy / dist * pull + "px)";
+    } else if (b.style.transform) {
+     b.style.transform = "";
+    }
+   });
+  }, {
+   passive: true
+  });
+ }
+ var navToggle = doc.getElementById("nav-toggle");
+ var siteNav = doc.getElementById("site-nav");
+ function closeNav() {
+  siteNav.classList.remove("open");
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.setAttribute("aria-label", T.menuOpen);
+ }
+ if (navToggle && siteNav) {
+  navToggle.addEventListener("click", function() {
+   var open = siteNav.classList.toggle("open");
+   navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+   navToggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
+  });
+  all("a", siteNav).forEach(function(a) {
+   a.addEventListener("click", closeNav);
+  });
+ }
+ doc.addEventListener("keydown", function(e) {
+  if (e.key !== "Escape") return;
+  if (siteNav && siteNav.classList.contains("open")) {
+   closeNav();
+   navToggle.focus();
+   return;
+  }
+  if (caseBox && !caseBox.hidden) closeCase();
+ });
+ var markHome = doc.getElementById("mark-home");
+ var markImg = markHome ? markHome.querySelector(".mark-anim") : null;
+ if (markHome && markImg) {
+  var MARK_A = markImg.getAttribute("src"), MARK_B = MARK_A + "?r";
+  var replayMark = function() {
+   if (reduced) return;
+   markImg.src = markImg.getAttribute("src") === MARK_A ? MARK_B : MARK_A;
+  };
+  markHome.addEventListener("mouseenter", replayMark);
+  markHome.addEventListener("click", function() {
+   replayMark();
+   window.scrollTo({
+    top: 0,
+    behavior: reduced ? "auto" : "smooth"
+   });
+  });
+ }
+ doc.addEventListener("contextmenu", function(e) {
+  if (e.target && e.target.tagName === "IMG") e.preventDefault();
+ });
+ doc.addEventListener("dragstart", function(e) {
+  if (e.target && e.target.tagName === "IMG") e.preventDefault();
+ });
+ if ("IntersectionObserver" in window) {
+  var filmOnTop = function(v) {
+   var f = doc.fullscreenElement || doc.webkitFullscreenElement;
+   return !!(f && (f === v || f.contains(v))) || v.webkitDisplayingFullscreen === true || doc.pictureInPictureElement === v;
+  };
+  var filmWatch = new IntersectionObserver(function(entries) {
+   for (var i = 0; i < entries.length; i++) {
+    var v = entries[i].target, r = entries[i].intersectionRatio, last = v._filmLast;
+    v._filmLast = r;
+    if (!v.isConnected) {
+     filmWatch.unobserve(v);
+     v._filmWatched = false;
+     continue;
+    }
+    var leaving = last === undefined ? r === 0 : r < .25 && last >= .25 || r === 0 && last > 0;
+    if (leaving && !v.paused && !filmOnTop(v)) v.pause();
+   }
+  }, {
+   threshold: [ 0, .25 ]
+  });
+  doc.addEventListener("play", function(e) {
+   var v = e.target;
+   if (!v || v.tagName !== "VIDEO" || v._filmWatched || v.closest(".screens-film")) return;
+   v._filmWatched = true;
+   v._filmLast = undefined;
+   filmWatch.observe(v);
+  }, true);
+ }
+ function onLoaded() {
+  var h = doc.querySelector(".hero");
+  if (h) h.classList.add("loaded");
+  doc.body.classList.add("marked");
+ }
+ window.addEventListener("load", onLoaded);
+ setTimeout(onLoaded, 600);
+})();
+
+document.addEventListener("input", function(e) {
+ var box = e.target.closest && e.target.closest(".ba");
+ if (box) box.style.setProperty("--at", e.target.value + "%");
+});
+</script>
+<script>
+(function() {
+ "use strict";
+ var doc = document;
+ var rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+ var reduced = rmQuery.matches;
+ if (rmQuery.addEventListener) rmQuery.addEventListener("change", function(e) {
+  reduced = e.matches;
+ });
+ function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+ }
+ function el(tag, cls) {
+  var n = doc.createElement(tag);
+  if (cls) n.className = cls;
+  return n;
+ }
+ function fmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+ }
+ function outcomesBlock(s) {
+  var o = s.outcomes;
+  var X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3.1 3L12.8 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var barWas = "", barNow = "";
+  if (s.grades) {
+   barWas = '<div class="oc-bar" aria-hidden="true"><i style="flex:1;background:#cfd5dd"></i></div>';
+   barNow = '<div class="oc-bar" aria-hidden="true">' + s.grades.slice().sort(function(a, b) {
+    return b.karat - a.karat;
+   }).map(function(g) {
+    return '<i style="flex:' + g.count + ";background:" + g.color + '"></i>';
+   }).join("") + "</div>";
+  }
+  function line(cls, icon, label, text, bar) {
+   return '<div class="oc-line ' + cls + '">' + icon + '<div class="oc-txt">' + (bar || "") + "<p><b>" + esc(label) + ":</b> " + esc(text) + "</p></div></div>";
+  }
+  var rows = o.rows.map(function(r) {
+   return '<div class="oc-row"><h5 class="oc-t">' + esc(r.title) + "</h5>" + line("oc-was", X, o.wasLabel, r.before, r.bars ? barWas : "") + line("oc-now", OK, o.nowLabel, r.after, r.bars ? barNow : "") + "</div>";
+  }).join("");
+  return '<div class="oc"><h4>' + esc(o.label) + '</h4><p class="oc-used">' + esc(o.used) + '</p><div class="oc-rows">' + rows + "</div></div>";
+ }
+ function num(n) {
+  return '<span class="fig" dir="ltr">' + fmt(n) + "</span>";
+ }
+ function onceInView(node, share, fn) {
+  if (!("IntersectionObserver" in window)) {
+   fn();
+   return;
+  }
+  var io = new IntersectionObserver(function(entries) {
+   if (!entries[0].isIntersecting) return;
+   io.disconnect();
+   fn();
+  }, {
+   threshold: share
+  });
+  io.observe(node);
+ }
+ function countUp(node, to, ms) {
+  if (reduced) {
+   node.textContent = fmt(to);
+   return;
+  }
+  var t0 = 0, done = false;
+  requestAnimationFrame(function step(t) {
+   if (done) return;
+   if (!t0) t0 = t;
+   var k = Math.min(1, (t - t0) / ms);
+   node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+   if (k < 1) requestAnimationFrame(step);
+  });
+  setTimeout(function() {
+   done = true;
+   node.textContent = fmt(to);
+  }, ms + 80);
+ }
+ var sitesBox = doc.querySelector(".sites");
+ if (sitesBox) {
+  var siteMark = function(key, on) {
+   [].forEach.call(sitesBox.querySelectorAll('[data-site="' + key + '"]'), function(n) {
+    n.classList.toggle("on", on);
+   });
+  };
+  [].forEach.call(sitesBox.querySelectorAll(".sites-list a[data-site], .pin"), function(n) {
+   var key = n.getAttribute("data-site");
+   n.addEventListener("mouseenter", function() {
+    siteMark(key, true);
+   });
+   n.addEventListener("mouseleave", function() {
+    siteMark(key, false);
+   });
+   n.addEventListener("focus", function() {
+    siteMark(key, true);
+   });
+   n.addEventListener("blur", function() {
+    siteMark(key, false);
+   });
+  });
+ }
+ var box = doc.getElementById("ai-samples"), dataNode = doc.getElementById("ai-data");
+ if (!box || !dataNode) return;
+ var samples;
+ try {
+  samples = JSON.parse(dataNode.textContent);
+ } catch (e) {
+  return;
+ }
+ var KINDS = {
+  eyar: renderEyar,
+  room: renderRoom
+ };
+ box.innerHTML = "";
+ samples.forEach(function(s) {
+  if (KINDS[s.kind]) box.appendChild(fold(KINDS[s.kind](s), s));
+ });
+ function foldBoard(s) {
+  var rtl = document.documentElement.dir === "rtl", W = 560, X0 = 44, i, g = "", X = [];
+  function x(v) {
+   return rtl ? W - v : v;
+  }
+  for (i = 0; i < 6; i++) {
+   X.push(96 + i * 74);
+   g += '<path class="pk-post" d="M' + x(X[i]) + ' 62V206"/><circle class="pk-num" cx="' + x(X[i]) + '" cy="38" r="14"/><text x="' + x(X[i]) + '" y="43">' + (i + 1) + "</text>";
+  }
+  function dot(i, y, cls, at) {
+   return '<circle class="pk-dot ' + cls + (cls === "ok" || cls === "bad" ? at < 20 ? " l1" : at < 31 ? " l2" : " l3" : "") + '" cx="' + x(X[i]) + '" cy="' + y + '" r="6.5" style="animation-delay:' + (at * 9 / 100 - 9).toFixed(2) + 's"/>';
+  }
+  function lane(y, cls, from, to, last) {
+   var out = '<path class="pk-rail" d="M' + x(X0) + " " + y + "H" + x(X[5] + 40) + '"/>', k;
+   for (k = 0; k < 6; k++) out += '<circle class="pk-off" cx="' + x(X[k]) + '" cy="' + y + '" r="6.5"/>';
+   out += '<g class="pk-lit">';
+   for (k = 0; k <= last; k++) {
+    var at = from + (to - from) * (X[k] - X0) / (X[last] - X0);
+    if (cls === "a" || k < last) out += dot(k, y, "ok", at); else if (cls === "b") out += dot(4, y, "wait", at) + dot(4, y, "ok2", 66) + dot(5, y, "ok2 end", 72); else out += dot(k, y, "bad", at);
+   }
+   return out + '</g><rect class="pk-tok ' + cls + '" x="' + (x(X0) - 11) + '" y="' + (y - 8) + '" width="22" height="16" rx="5"/>';
+  }
+  g += lane(92, "a", 5, 38, 5) + lane(138, "b", 10, 38, 4) + lane(184, "c", 16, 38, 3);
+  return '<svg viewBox="0 0 560 226" aria-hidden="true" style="--s:' + (rtl ? -1 : 1) + '">' + g + "</svg>" + '<div class="pk-key" aria-hidden="true"><span class="ok">' + esc(s.counters.ran) + '</span><span class="wait">' + esc(s.counters.waiting) + '</span><span class="bad">' + esc(s.counters.refused) + "</span></div>";
+ }
+ function fold(card, s) {
+  var head = card.querySelector(".sample-head"), body = document.createElement("div"), peek = document.createElement("div");
+  body.className = "sample-body";
+  body.id = "sample-" + s.kind;
+  body.hidden = true;
+  while (head.nextSibling) body.appendChild(head.nextSibling);
+  peek.className = "sample-peek";
+  peek.innerHTML = '<div class="pk-media pk-' + s.kind + '">' + (s.film ? '<img src="' + esc(s.film.poster) + '" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="ey-play-ico" aria-hidden="true"></span>' : foldBoard(s)) + "</div>" + '<div class="pk-text"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.peek) + "</p>" + '<button type="button" class="btn pk-open" aria-expanded="false" aria-controls="' + body.id + '">' + esc(s.openLabel) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+  function closer() {
+   var b = document.createElement("button");
+   b.type = "button";
+   b.className = "btn btn-small pk-close";
+   b.textContent = s.closeLabel;
+   b.setAttribute("aria-expanded", "true");
+   b.setAttribute("aria-controls", body.id);
+   b.addEventListener("click", function() {
+    set(false);
+   });
+   return b;
+  }
+  var top = closer(), end = closer(), open = peek.querySelector(".pk-open"), media = peek.querySelector(".pk-media");
+  top.hidden = true;
+  head.appendChild(top);
+  card.appendChild(peek);
+  card.appendChild(body);
+  body.appendChild(end);
+  function set(on) {
+   var v = body.querySelector("video");
+   if (!on && v && !v.paused) v.pause();
+   peek.hidden = on;
+   body.hidden = !on;
+   top.hidden = !on;
+   card.classList.toggle("is-open", on);
+   (on ? top : open).focus({
+    preventScroll: true
+   });
+   card.scrollIntoView({
+    block: "start",
+    behavior: reduced ? "auto" : "smooth"
+   });
+   if (on && window.siteCount) window.siteCount("ai/" + s.kind);
+  }
+  open.addEventListener("click", function() {
+   set(true);
+  });
+  media.addEventListener("click", function() {
+   set(true);
+   var p = body.querySelector(".ey-play");
+   if (p) p.click();
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(en) {
+   media.classList.toggle("live", en[en.length - 1].isIntersecting);
+  }).observe(media);
+  return card;
+ }
+ function renderEyar(s) {
+  var card = el("article", "sample sample-eyar");
+  card.setAttribute("aria-labelledby", "eyar-name");
+  var chaps = s.film.chapters.map(function(c) {
+   var ss = c.t % 60;
+   return '<button type="button" class="ey-chap" data-t="' + c.t + '"><span class="ey-chap-t" dir="ltr">' + Math.floor(c.t / 60) + ":" + (ss < 10 ? "0" : "") + ss + "</span>" + esc(c.label) + "</button>";
+  }).join("");
+  var figs = s.figures.map(function(f) {
+   return '<div class="ey-fig"><b dir="ltr" data-n="' + f.value + '">' + fmt(f.value) + "</b><span>" + esc(f.label) + "</span></div>";
+  }).join("");
+  var checks = s.checks.map(function(c, i) {
+   return '<li><button type="button" class="ey-sw" role="switch" aria-checked="false" data-i="' + i + '">' + '<span class="ey-track" aria-hidden="true"><span class="ey-knob"></span></span>' + '<span class="ey-sw-text"><b>' + esc(c.label) + "</b><span>" + esc(c.rule) + "</span></span></button></li>";
+  }).join("");
+  var dots = s.checks.map(function(c) {
+   return "<i><em>" + esc(c.label) + "</em></i>";
+  }).join("");
+  var segs = s.grades.map(function(g, p) {
+   return '<button type="button" class="ey-seg" data-p="' + p + '" aria-pressed="false" style="--w:' + g.count + ";--c:" + g.color + '"' + ' aria-label="' + esc(s.karatWord + " " + g.karat + ": " + fmt(g.count)) + '"><span class="ey-seg-bar" aria-hidden="true"></span><span class="ey-seg-k" aria-hidden="true" dir="ltr">' + g.karat + "</span></button>";
+  }).join("");
+  var facts = s.facts.map(function(f) {
+   return "<div><h5>" + esc(f.label) + "</h5><p>" + esc(f.text) + "</p></div>";
+  }).join("");
+  card.innerHTML = '<div class="sample-head">' + '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224.00 150.00 A96 96 0 0 0 164.74 61.31 L147.90 101.96 A52 52 0 0 1 180.00 150.00 Z" fill="#1F2420"/><path d="M156.47 43.75 A110 110 0 0 0 99.53 43.75 L114.54 99.77 A52 52 0 0 1 141.46 99.77 Z" fill="#B38E33"/><path d="M91.26 61.31 A96 96 0 0 0 32.00 150.00 L76.00 150.00 A52 52 0 0 1 108.10 101.96 Z" fill="#1F2420"/><rect x="32" y="158" width="44" height="54" rx="3" fill="#1F2420"/><rect x="180" y="158" width="44" height="54" rx="3" fill="#1F2420"/></svg>' + '<h3 id="eyar-name">' + esc(s.name) + "</h3>" + '<span class="sample-tag">' + esc(s.status) + "</span>" + '<span class="sample-kicker">' + esc(s.kicker) + "</span>" + "</div>" + '<div class="ey-stage">' + '<div class="film ey-film"><video preload="none" playsinline aria-label="' + esc(s.film.label) + '" poster="' + esc(s.film.poster) + '"><source src="' + esc(s.film.src) + '" type="video/mp4"></video>' + '<button type="button" class="ey-play"><span class="ey-play-ico" aria-hidden="true"></span><span class="ey-play-text"><b>' + esc(s.film.playTitle) + "</b><span>" + esc(s.film.playSub) + "</span></span></button></div>" + '<div class="ey-chapters" role="group" aria-label="' + esc(s.film.chaptersLabel) + '">' + chaps + "</div>" + "</div>" + '<div class="sample-intro"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.line) + "</p></div>" + '<div class="ey-figs">' + figs + "</div>" + '<div class="ey-try">' + '<div class="ey-set"><h4 id="eyar-try">' + esc(s.tryLabel) + "</h4>" + '<ul class="ey-checks" aria-labelledby="eyar-try">' + checks + "</ul>" + '<p class="ey-note">' + esc(s.checksNote) + "</p></div>" + '<div class="ey-read">' + '<div class="ey-hang" aria-hidden="true"><div class="ey-tag"><span class="ey-tag-hole"></span><span class="ey-tag-lbl">' + esc(s.tagLabel) + '</span><b class="ey-tag-num" dir="ltr"></b><span class="ey-tag-dots">' + dots + "</span></div></div>" + '<div class="ey-live" aria-live="polite" aria-atomic="true"><p class="ey-rule"></p></div>' + '<div class="ey-bar" role="group" aria-label="' + esc(s.barLabel) + '">' + segs + "</div>" + '<p class="ey-count" aria-live="polite"></p>' + '<p class="ey-barlabel">' + esc(s.barLabel) + "</p>" + "</div>" + "</div>" + outcomesBlock(s) + '<div class="ey-facts"><h4>' + esc(s.factsLabel) + "</h4>" + facts + "</div>" + '<div class="sample-foot"><p class="role">' + esc(s.role) + "</p><p>" + esc(s.measured) + "</p></div>";
+  var video = card.querySelector("video"), filmBox = card.querySelector(".ey-film");
+  var chapBtns = card.querySelectorAll(".ey-chap");
+  function playFrom(t) {
+   if (t !== null) {
+    if (video.readyState >= 1) {
+     try {
+      video.currentTime = t;
+     } catch (e) {}
+    } else {
+     video.addEventListener("loadedmetadata", function once() {
+      video.removeEventListener("loadedmetadata", once);
+      try {
+       video.currentTime = t;
+      } catch (e) {}
+     });
+    }
+   }
+   var pr = video.play();
+   if (pr && pr.catch) pr.catch(function() {});
+  }
+  video.addEventListener("play", function() {
+   video.controls = true;
+   filmBox.classList.add("playing");
+  });
+  video.addEventListener("timeupdate", function() {
+   var cur = -1, i;
+   for (i = 0; i < chapBtns.length; i++) if (video.currentTime >= +chapBtns[i].getAttribute("data-t")) cur = i;
+   for (i = 0; i < chapBtns.length; i++) {
+    if (i === cur) chapBtns[i].setAttribute("aria-current", "true"); else chapBtns[i].removeAttribute("aria-current");
+   }
+  });
+  card.querySelector(".ey-play").addEventListener("click", function() {
+   playFrom(null);
+  });
+  for (var c = 0; c < chapBtns.length; c++) {
+   chapBtns[c].addEventListener("click", function() {
+    playFrom(+this.getAttribute("data-t"));
+   });
+  }
+  var on = [ false, false, false ];
+  var sw = card.querySelectorAll(".ey-sw"), dotEls = card.querySelectorAll(".ey-tag-dots i"), segBtns = card.querySelectorAll(".ey-seg");
+  var tag = card.querySelector(".ey-tag"), numEl = card.querySelector(".ey-tag-num");
+  var ruleEl = card.querySelector(".ey-rule"), countEl = card.querySelector(".ey-count");
+  var shown = s.grades[0].karat, raf = 0, settle = 0;
+  function tween(to) {
+   if (raf) cancelAnimationFrame(raf);
+   clearTimeout(settle);
+   raf = 0;
+   if (reduced || shown === to) {
+    shown = to;
+    numEl.textContent = to;
+    return;
+   }
+   settle = setTimeout(function() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    shown = to;
+    numEl.textContent = to;
+   }, 400);
+   var from = shown, t0 = 0;
+   raf = requestAnimationFrame(function step(t) {
+    if (!t0) t0 = t;
+    var k = Math.min(1, (t - t0) / 320);
+    shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    numEl.textContent = shown;
+    if (k < 1) raf = requestAnimationFrame(step); else {
+     shown = to;
+     raf = 0;
+    }
+   });
+  }
+  function swing() {
+   if (reduced) return;
+   tag.classList.remove("swing");
+   void tag.offsetWidth;
+   tag.classList.add("swing");
+  }
+  function update(move) {
+   var p = on.filter(Boolean).length, g = s.grades[p];
+   tag.style.setProperty("--ey-n", g.onInk);
+   for (var i = 0; i < sw.length; i++) {
+    sw[i].setAttribute("aria-checked", on[i] ? "true" : "false");
+    dotEls[i].classList.toggle("on", on[i]);
+   }
+   for (var q = 0; q < segBtns.length; q++) segBtns[q].setAttribute("aria-pressed", q === p ? "true" : "false");
+   tween(g.karat);
+   if (move) swing();
+   ruleEl.innerHTML = '<span class="sr-only">' + esc(s.karatWord + " " + g.karat + ". ") + "</span>" + esc(g.rule);
+   countEl.innerHTML = esc(s.countLine).replace("{count}", "<b>" + num(g.count) + "</b>").replace("{total}", num(s.total)).replace("{karat}", num(g.karat));
+  }
+  for (var a = 0; a < sw.length; a++) {
+   sw[a].addEventListener("click", function() {
+    var i = +this.getAttribute("data-i");
+    on[i] = !on[i];
+    update(true);
+   });
+  }
+  for (var b = 0; b < segBtns.length; b++) {
+   segBtns[b].addEventListener("click", function() {
+    var p = +this.getAttribute("data-p");
+    on = [ p > 0, p > 1, p > 2 ];
+    update(true);
+   });
+  }
+  numEl.textContent = shown;
+  update(false);
+  onceInView(card.querySelector(".ey-figs"), .4, function() {
+   var bs = card.querySelectorAll(".ey-fig b");
+   for (var i = 0; i < bs.length; i++) countUp(bs[i], +bs[i].getAttribute("data-n"), 900);
+  });
+  onceInView(card.querySelector(".ey-hang"), .6, swing);
+  return card;
+ }
+ function renderRoom(s) {
+  var card = el("article", "sample sample-room");
+  card.setAttribute("aria-labelledby", "room-name");
+  var G = s.gates.length, X = s.gates.map(function(g, i) {
+   return 6 + i * (88 / (G - 1));
+  });
+  function secsText(n) {
+   if (n === 1) return s.secs.one;
+   if (n === 2) return s.secs.two;
+   return (n <= 10 ? s.secs.few : s.secs.many).replace("{n}", n);
+  }
+  var tabs = s.fields.map(function(f, i) {
+   return '<button type="button" class="rg-field" aria-pressed="' + (i === 0) + '" data-f="' + i + '">' + esc(f.name) + "</button>";
+  }).join("");
+  var gateHead = s.gates.map(function(g, i) {
+   return '<span class="rg-gate" style="--x:' + X[i] + '" title="' + esc(s.gateNotes[i]) + '"><i>' + (i + 1) + '</i><span class="rg-gn">' + esc(g) + "</span></span>";
+  }).join("");
+  var legend = s.gates.map(function(g, i) {
+   return "<li><i>" + (i + 1) + "</i>" + esc(g) + "</li>";
+  }).join("");
+  var posts = X.map(function(x) {
+   return '<i style="--x:' + x + '"></i>';
+  }).join("");
+  var counters = [ "ran", "refused", "waiting", "alerts" ].map(function(k) {
+   return '<span class="rg-c rg-c-' + k + '"><b data-c="' + k + '" dir="ltr">0</b>' + esc(s.counters[k]) + "</span>";
+  }).join("");
+  var figs = s.figures.map(function(f) {
+   return '<div class="ey-fig"><b dir="ltr" data-n="' + f.value + '">' + fmt(f.value) + "</b><span>" + esc(f.label) + "</span></div>";
+  }).join("");
+  var facts = s.facts.map(function(f) {
+   return "<div><h5>" + esc(f.label) + "</h5><p>" + esc(f.text) + "</p></div>";
+  }).join("");
+  card.innerHTML = '<div class="sample-head"><span class="rm-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' + '<h3 id="room-name">' + esc(s.name) + '</h3><span class="sample-tag">' + esc(s.status) + '</span><span class="sample-kicker">' + esc(s.kicker) + "</span></div>" + '<div class="sample-intro"><p class="sample-tagline">' + esc(s.tagline) + '</p><p class="sample-line">' + esc(s.line) + "</p></div>" + '<div class="rg-stage">' + '<div class="rg-top"><div class="rg-name"><i class="rg-beat-dot" aria-hidden="true"></i>' + esc(s.roomTitle) + '<svg class="rg-ecg" viewBox="0 0 160 28" aria-hidden="true"><path d="M0 14 H52 L58 4 L64 24 L70 14 H96 L101 8 L106 20 L110 14 H160"/></svg>' + '<span class="rg-beat">' + esc(s.beatLabel) + ' <time dir="ltr">--:--:--</time></span></div>' + '<div class="rg-counters">' + counters + "</div>" + '<button type="button" class="rg-stop" role="switch" aria-checked="false"><span class="rg-stop-track" aria-hidden="true"><span></span></span>' + esc(s.stopLabel) + "</button></div>" + '<p class="rg-demo">' + esc(s.demoLabel) + "</p>" + '<div class="rg-fields" role="group" aria-label="' + esc(s.fieldsLabel) + '">' + tabs + "</div>" + '<ol class="rg-legend" aria-label="' + esc(s.gatesLabel) + '">' + legend + "</ol>" + '<div class="rg-board"><div class="rg-head"><span></span><div class="rg-gates">' + gateHead + "</div><span></span></div>" + '<div class="rg-body"><div class="rg-posts" aria-hidden="true">' + posts + '</div><div class="rg-lanes" aria-live="polite"></div></div></div>' + '<div class="rg-bottom"><div class="rg-health"><h5>' + esc(s.healthLabel) + '</h5><ul></ul><p class="rg-note">' + esc(s.healthNote) + "</p></div>" + '<div class="rg-log"><h5>' + esc(s.logLabel) + "</h5><ol></ol></div></div>" + '<div class="rg-confirm" hidden><div class="rg-confirm-box" role="dialog" aria-modal="true" aria-labelledby="rg-confirm-title">' + '<p class="rg-confirm-job"></p><h5 id="rg-confirm-title">' + esc(s.confirm.title) + "</h5><dl></dl>" + '<p class="rg-confirm-rule">' + esc(s.confirm.rule) + '</p><div class="rg-confirm-do"><button type="button" class="rg-yes">' + esc(s.confirm.yes) + '</button><button type="button" class="rg-no">' + esc(s.confirm.no) + "</button></div></div></div>" + "</div>" + outcomesBlock(s) + '<div class="ey-figs">' + figs + "</div>" + '<div class="ey-facts"><h4>' + esc(s.factsLabel) + "</h4>" + facts + "</div>" + '<div class="sample-foot"><p class="role">' + esc(s.role) + "</p><p>" + esc(s.measured) + "</p></div>";
+  var stage = card.querySelector(".rg-stage"), lanesBox = card.querySelector(".rg-lanes"), logBox = card.querySelector(".rg-log ol");
+  var healthBox = card.querySelector(".rg-health ul"), confirmBox = card.querySelector(".rg-confirm"), stopBtn = card.querySelector(".rg-stop");
+  var field = 0, stopped = false, auto = true, autoStep = 0, pending = null, raised = {}, timers = [], last = [];
+  var count = {
+   ran: 0,
+   refused: 0,
+   waiting: 0,
+   alerts: 0
+  };
+  function later(fn, ms) {
+   var t = setTimeout(function() {
+    var k = timers.indexOf(t);
+    if (k >= 0) timers.splice(k, 1);
+    fn();
+   }, reduced ? 0 : ms);
+   timers.push(t);
+   return t;
+  }
+  function clock() {
+   var d = new Date;
+   function p(n) {
+    return (n < 10 ? "0" : "") + n;
+   }
+   return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function bump(k, d) {
+   count[k] = Math.max(0, count[k] + d);
+   card.querySelector('[data-c="' + k + '"]').textContent = count[k];
+  }
+  function log(name, text, tone) {
+   var li = doc.createElement("li");
+   if (tone) li.className = "t-" + tone;
+   li.innerHTML = '<time dir="ltr">' + clock() + "</time><b>" + esc(name) + "</b><span>" + esc(text) + "</span>";
+   logBox.insertBefore(li, logBox.firstChild);
+   while (logBox.children.length > 6) logBox.removeChild(logBox.lastChild);
+  }
+  function lane(i) {
+   return lanesBox.children[i];
+  }
+  function job(i) {
+   return s.fields[field].jobs[i];
+  }
+  function state(i) {
+   return lane(i).getAttribute("data-state");
+  }
+  function setState(i, st) {
+   lane(i).setAttribute("data-state", st);
+  }
+  function paint(i) {
+   var busy = state(i) === "running" || state(i) === "waiting", st = lane(i).querySelector(".rg-status");
+   st.textContent = stopped && !busy ? s.states.stopOff : last[i];
+   st.classList.toggle("is-off", stopped && !busy || job(i).kind === "blocked" && state(i) === "idle");
+   lane(i).querySelector(".rg-run").disabled = busy || stopped || job(i).kind === "blocked";
+  }
+  function status(i, text) {
+   last[i] = text;
+   paint(i);
+  }
+  function mark(i, g, st) {
+   var d = lane(i).querySelectorAll(".rg-dot")[g];
+   d.className = "rg-dot" + (st ? " " + st : "");
+  }
+  function moveTo(i, g) {
+   lane(i).querySelector(".rg-token").style.setProperty("--x", g < 0 ? 0 : X[g]);
+  }
+  function drawLanes() {
+   var jobs = s.fields[field].jobs;
+   last = [];
+   lanesBox.innerHTML = jobs.map(function(j, i) {
+    var dots = X.map(function(x, g) {
+     return '<span class="rg-dot' + (j.kind === "blocked" && g === j.gate ? " block" : "") + '" style="--x:' + x + '"></span>';
+    }).join("");
+    return '<div class="rg-lane" data-state="idle"><div class="rg-job"><b>' + esc(j.name) + '</b><span class="rg-level">' + esc(s.levels[j.kind]) + '</span><span class="rg-status" id="rg-st-' + i + '"></span></div><div class="rg-track"><span class="rg-rail"></span>' + dots + '<span class="rg-bar" style="--x:' + X[1] + '"></span><span class="rg-token" style="--x:0"></span></div>' + '<button type="button" class="rg-run" data-i="' + i + '" aria-describedby="rg-st-' + i + '">' + esc(s.runLabel) + "</button></div>";
+   }).join("");
+   jobs.forEach(function(j, i) {
+    status(i, j.kind === "blocked" ? s.states.off.replace("{why}", j.why) : s.states.idle);
+   });
+   healthBox.innerHTML = s.fields[field].health.map(function(r) {
+    return '<li class="h-wait"><i aria-hidden="true"></i><b>' + esc(r.name) + "</b><span>" + esc(r.note) + "</span></li>";
+   }).join("");
+  }
+  function beat() {
+   card.querySelector(".rg-beat time").textContent = clock();
+   stage.classList.remove("beat");
+   void stage.offsetWidth;
+   stage.classList.add("beat");
+   var h = s.fields[field].health;
+   [].forEach.call(healthBox.children, function(li, k) {
+    var r = h[k], cls = "h-" + r.state, txt = r.note + ". " + s.healthStates[r.state], sp = li.querySelector("span");
+    if (li.className !== cls) li.className = cls;
+    if (sp.textContent !== txt) sp.textContent = txt;
+    var key = field + ":" + k;
+    if (r.state === "bad" && !raised[key]) {
+     raised[key] = 1;
+     bump("alerts", 1);
+     log(r.name, s.healthStates.bad + ": " + r.note, "bad");
+    }
+   });
+  }
+  function reset(i) {
+   [].forEach.call(lane(i).querySelectorAll(".rg-dot"), function(d) {
+    d.className = "rg-dot";
+   });
+   moveTo(i, -1);
+  }
+  function run(i, from) {
+   var j = job(i), g = 0;
+   reset(i);
+   setState(i, "running");
+   status(i, from === "cli" ? s.states.cli : s.states.running);
+   log(j.name, from === "cli" ? s.states.cliLog : s.states.reqLog);
+   (function step() {
+    moveTo(i, g);
+    later(function() {
+     var name = s.gates[g];
+     if (g === 1 && stopped) return refuse(i, g, s.states.refused.replace("{gate}", name).replace("{n}", g + 1).replace("{why}", s.states.stopWhy));
+     if (j.kind === "blocked" && g === j.gate) return refuse(i, g, s.states.refused.replace("{gate}", name).replace("{n}", g + 1).replace("{why}", j.why));
+     var skip = g === 4 && j.kind !== "ask";
+     mark(i, g, skip ? "skip" : "pass");
+     log(j.name, skip ? name + ": " + s.notNeeded : g === 4 ? name + ": " + s.yesGiven : name, g === G - 1 ? "good" : "");
+     if (g === G - 1) {
+      setState(i, "ok");
+      status(i, s.states.ok.replace("{s}", secsText(j.secs || 3)));
+      bump("ran", 1);
+      if (auto) later(autoNext, 700);
+      return;
+     }
+     g++;
+     later(step, 90);
+    }, 400);
+   })();
+  }
+  function refuse(i, g, text) {
+   mark(i, g, "fail");
+   setState(i, "refused");
+   status(i, text);
+   bump("refused", 1);
+   log(job(i).name, text, "bad");
+   lane(i).classList.remove("shake");
+   void lane(i).offsetWidth;
+   lane(i).classList.add("shake");
+   if (auto) later(autoNext, 800);
+  }
+  function onKey(e) {
+   if (e.key === "Escape") {
+    stopAuto();
+    closeAsk(false);
+   }
+  }
+  function ask(i) {
+   var j = job(i);
+   reset(i);
+   pending = i;
+   setState(i, "waiting");
+   status(i, s.states.waiting);
+   bump("waiting", 1);
+   log(j.name, s.states.askLog);
+   confirmBox.querySelector(".rg-confirm-job").textContent = j.name;
+   confirmBox.querySelector("dl").innerHTML = j.figures.map(function(f) {
+    return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
+   }).join("");
+   confirmBox.hidden = false;
+   var bx = confirmBox.querySelector(".rg-confirm-box");
+   var top = lane(i).getBoundingClientRect().top - stage.getBoundingClientRect().top;
+   bx.style.marginTop = Math.max(12, top - bx.offsetHeight - 10) + "px";
+   doc.addEventListener("keydown", onKey);
+   if (!auto) {
+    bx.scrollIntoView({
+     block: "nearest",
+     behavior: reduced ? "auto" : "smooth"
+    });
+    confirmBox.querySelector(".rg-yes").focus({
+     preventScroll: true
+    });
+   }
+  }
+  function closeAsk(yes) {
+   if (pending === null) return;
+   var i = pending, j = job(i);
+   pending = null;
+   confirmBox.hidden = true;
+   bump("waiting", -1);
+   doc.removeEventListener("keydown", onKey);
+   if (yes && !stopped) {
+    run(i, "yes");
+    return;
+   }
+   setState(i, "cancelled");
+   status(i, s.states.cancelled);
+   log(j.name, s.states.cancelled);
+  }
+  function autoNext() {
+   if (!auto) return;
+   var jobs = s.fields[field].jobs;
+   if (autoStep >= jobs.length || stopped) {
+    auto = false;
+    return;
+   }
+   var k = autoStep++;
+   later(function() {
+    if (!auto) return;
+    if (jobs[k].kind === "ask") ask(k); else run(k, jobs[k].kind === "blocked" ? "cli" : "ui");
+   }, 500);
+  }
+  function stopAuto() {
+   auto = false;
+  }
+  lanesBox.addEventListener("click", function(e) {
+   var b = e.target.closest ? e.target.closest(".rg-run") : null;
+   if (!b || b.disabled) return;
+   stopAuto();
+   var i = +b.getAttribute("data-i");
+   if (job(i).kind === "ask") ask(i); else run(i, "ui");
+  });
+  confirmBox.querySelector(".rg-yes").addEventListener("click", function() {
+   stopAuto();
+   closeAsk(true);
+  });
+  confirmBox.querySelector(".rg-no").addEventListener("click", function() {
+   stopAuto();
+   closeAsk(false);
+  });
+  stopBtn.addEventListener("click", function() {
+   stopAuto();
+   stopped = !stopped;
+   stopBtn.setAttribute("aria-checked", stopped ? "true" : "false");
+   stage.classList.toggle("is-stopped", stopped);
+   log(s.stopLabel, stopped ? s.states.stopOnLog : s.states.stopOffLog, stopped ? "bad" : "");
+   for (var i = 0; i < lanesBox.children.length; i++) paint(i);
+  });
+  [].forEach.call(card.querySelectorAll(".rg-field"), function(b) {
+   b.addEventListener("click", function() {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    stopAuto();
+    if (pending !== null) closeAsk(false);
+    timers.forEach(clearTimeout);
+    timers = [];
+    field = +b.getAttribute("data-f");
+    [].forEach.call(card.querySelectorAll(".rg-field"), function(x) {
+     x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    drawLanes();
+    beat();
+   });
+  });
+  drawLanes();
+  onceInView(card.querySelector(".rg-board"), .5, function() {
+   beat();
+   setInterval(beat, 6e3);
+   if (reduced) {
+    auto = false;
+    return;
+   }
+   later(autoNext, 700);
+  });
+  onceInView(card.querySelector(".ey-figs"), .4, function() {
+   var bs = card.querySelectorAll(".ey-fig b");
+   for (var i = 0; i < bs.length; i++) countUp(bs[i], +bs[i].getAttribute("data-n"), 900);
+  });
+  return card;
+ }
+})();
 </script>
 </body>
 </html>
