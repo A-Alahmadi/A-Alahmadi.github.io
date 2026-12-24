@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a-alahmadi.github.io/sitemap.xml
